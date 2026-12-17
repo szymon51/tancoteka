@@ -164,15 +164,8 @@ body:not(.lib) #q,body:not(.lib) #filtBtn,body:not(.lib) #addBtn{display:none}
 .stat{background:var(--card);border-radius:14px;padding:14px 16px}
 .stat b{display:block;font:700 34px/1.1 Outfit,sans-serif}
 .stat span{color:var(--mute);font-size:13px}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:24px}
-.day{background:var(--card);border-radius:12px;padding:8px;min-height:110px;display:flex;flex-direction:column;gap:5px}
-.day.today{box-shadow:inset 0 0 0 2px var(--acc)}
-.day h4{margin:0;font-size:12px;color:var(--mute);font-weight:600}
-.day h4 b{color:var(--ink);font-size:16px;margin-left:4px}
 .ev{background:var(--bg2);border-left:3px solid var(--gold);border-radius:6px;padding:4px 6px;font-size:12px;cursor:pointer;text-align:left;width:100%}
 .ev.done{border-color:#5fd49a;opacity:.75}
-.day .addd{margin-top:auto;color:var(--mute);font-size:20px;border-radius:6px}
-.day .addd:hover{background:var(--bg2)}
 .sess{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .sess.done{border-left:4px solid #5fd49a}
 .sess h3{font-size:18px}
@@ -186,7 +179,7 @@ body:not(.lib) #q,body:not(.lib) #filtBtn,body:not(.lib) #addBtn{display:none}
 .stars button.on{color:var(--gold)}
 .src{font-size:12px;color:var(--mute);margin-top:30px}
 .src a{color:var(--mute)}
-@media(max-width:900px){.hero,.cols,.fed{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.week .day:nth-child(n){min-height:80px}}
+@media(max-width:900px){.hero,.cols,.fed{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* nav icons, sync, fab */
 .nav a{display:flex;align-items:center;gap:7px}
 .nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -210,8 +203,6 @@ header{padding-top:env(safe-area-inset-top)}
  body{font-size:15px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
  header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
  #detDlg .ctl>span:first-child{display:none}
- .weekhd h2{flex:1 1 100%;font-size:19px!important}
- .weekhd .btn{flex:1}
  .top{padding:8px 12px;gap:8px}
  .logo{font-size:21px;flex:1}
  .logo svg{width:24px;height:24px}
@@ -277,12 +268,67 @@ header{padding-top:env(safe-area-inset-top)}
  .fed{padding:4px 10px 12px}
  .fed .seg button{font-size:12px;padding:8px 2px}
  .stats{gap:8px}.stat{padding:10px 12px}.stat b{font-size:26px}
- .week{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -12px 18px;padding:0 12px}
- .week .day{flex:0 0 40%;scroll-snap-align:start;min-height:100px}
  .cols{gap:16px}
  .picker{max-height:45vh}
 }
-@media(max-width:700px) and (min-width:420px){.week .day{flex-basis:30%}}
+
+/* month calendar */
+.calhd{display:flex;align-items:center;gap:12px;margin:6px 0 10px;flex-wrap:wrap}
+.calhd h2{font-size:24px;margin:0}
+.calnav{margin-left:auto;display:flex;gap:6px}
+.calnav .btn{min-width:42px}
+.calf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.calf .seg{display:flex;background:var(--card);border-radius:10px;padding:3px}
+.calf .seg button{white-space:nowrap;padding:6px 12px;border-radius:8px;font-size:13px;color:var(--mute)}
+.calf .seg button.on{background:var(--bg2);color:var(--ink)}
+.calf select{width:auto;padding:7px 10px}
+.calleg{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.calleg i,.cdots i,.tdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.calleg i{margin-left:6px}
+i.r,.tdot.r{background:var(--acc)}i.o,.tdot.o{background:var(--gold)}i.s{background:#7fb3ff}i.d{background:#5fd49a}i.t{background:#8a8a99}
+.cal{background:var(--line);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.cwd,.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.cwd span{background:var(--bg2);text-align:center;font-size:12px;color:var(--mute);padding:6px 0;text-transform:uppercase;letter-spacing:.04em}
+.cday{background:var(--card);min-height:112px;padding:6px;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-width:0}
+.cday:hover{background:color-mix(in srgb,var(--card) 85%,var(--ink))}
+.cday.out{background:var(--bg2);opacity:.55}
+.cday.past .cnum{color:var(--mute)}
+.cday.sel{box-shadow:inset 0 0 0 2px var(--gold)}
+.cnum{font-size:13px;font-weight:600;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.cday.today .cnum{background:var(--acc);color:#fff}
+.citems{display:flex;flex-direction:column;gap:3px;min-width:0}
+.citems .ev{padding:2px 6px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left-width:3px}
+.ev.tour{border-color:#8a8a99;background:var(--bg)}
+.ev.tour.rank{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--bg))}
+.ev.tour.okc{border-color:var(--gold)}
+.ev.tour.mine{box-shadow:inset 0 0 0 1px var(--gold)}
+.ev:not(.tour):not(.done){border-color:#7fb3ff}
+.citems .more{font-size:11px;color:var(--mute);text-align:left;padding:0 6px}
+.cdots{display:none;gap:3px;flex-wrap:wrap;justify-content:center}
+.dpanel{background:var(--card);border-radius:14px;padding:14px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.dpanel h3{margin:0;font-size:18px}
+.dpanel .ev{padding:8px 10px;font-size:14px}
+.tlist{display:flex;flex-direction:column;gap:6px}
+.trow{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border-radius:12px;padding:10px 12px;width:100%}
+.dpanel .trow{background:var(--bg2)}
+.trow:hover{background:color-mix(in srgb,var(--card) 85%,var(--ink))}
+.trow>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
+.trow small{color:var(--mute);font-size:12.5px}
+.trow .tag{flex:none}
+.tdate{flex:none;width:46px;text-align:center;display:flex;flex-direction:column;font-size:12px;color:var(--mute);line-height:1.1}
+.tdate b{font:700 22px Outfit,sans-serif;color:var(--ink)}
+.tdl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.tdl dt{color:var(--mute);font-size:13px}.tdl dd{margin:0}
+@media(max-width:700px){
+ .calhd h2{font-size:21px}
+ .calf .seg{width:100%}.calf .seg button{flex:1;padding:7px 4px}
+ .calf select{flex:1}
+ .calleg{display:none}
+ .cal{margin:0 -6px;border-radius:12px}
+ .cday{min-height:54px;padding:4px 2px;align-items:center}
+ .citems{display:none}.cdots{display:flex}
+ .cnum{font-size:14px;width:28px;height:28px}
+}
 
 /* figures birds-eye */
 .famgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
@@ -419,6 +465,10 @@ header{padding-top:env(safe-area-inset-top)}
   <div class="row"><button class="btn pri" id="cleanBtn">Znajdź filmy niezwiązane z tańcem</button></div>
   <p class="hint" style="margin-top:14px">Albo zacznij od zera: usuń wszystkie filmy i wycinki (postępy figur i plan treningów zostają), a potem zaimportuj zakładki ponownie.</p>
   <div class="row"><button class="btn danger" id="wipeBtn">Usuń wszystkie filmy</button><button class="btn" id="forgetBtn">Zapomnij odrzucone przy imporcie</button></div>
+  <h3 style="margin-top:24px">Turnieje PTT</h3>
+  <p class="hint">Kalendarz ma wbudowaną listę z <a href="https://baza.taniec.pl/?v=turnieje" target="_blank" rel="noopener">bazy PTT</a> (<span id="tourInfo"></span>). Aby ją zaktualizować: otwórz bazę, zaznacz całą tabelę turniejów, skopiuj i wklej tutaj.</p>
+  <textarea id="tourPaste" rows="3" placeholder="Wklej tabelę z baza.taniec.pl…"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn" id="tourGo">Aktualizuj turnieje</button></div>
   <h3 style="margin-top:24px">Odśwież tytuły</h3>
   <div class="row"><button class="btn" id="refetchBtn">Pobierz brakujące tytuły z YouTube</button></div>
  </div>
@@ -451,6 +501,11 @@ header{padding-top:env(safe-area-inset-top)}
  <div class="mbody"><div id="cleanBody"></div></div>
  <div class="ifoot"><span class="hint">Usunięte zsynchronizują się na wszystkich urządzeniach.</span><button class="btn pri" id="clGo">Usuń zaznaczone</button></div>
 </dialog>
+<!-- Tournament dialog -->
+<dialog id="tourDlg" class="small">
+ <div class="mhead"><h2 id="tourTitle">Turniej</h2><button class="x" data-close>&times;</button></div>
+ <div class="mbody" id="tourBody"></div>
+</dialog>
 <!-- Session dialog -->
 <dialog id="sesDlg">
  <div class="mhead"><h2 id="sesTitle">Trening</h2><button class="x" data-close>&times;</button></div>
@@ -480,6 +535,267 @@ header{padding-top:env(safe-area-inset-top)}
 </dialog>
 <datalist id="dlStyles"></datalist><datalist id="dlInstr"></datalist><datalist id="dlColl"></datalist>
 <div id="toast"></div>
+<script type="text/plain" id="tourdata">
+#Turnieje PTT – baza.taniec.pl (lista bieżąca + archiwum 2026), stan na 2026-12-17
+#data	numer	nazwa	miejsce	organizator	okręg
+2026-12-19	6266	Opolski Festiwal Tańca Roztańczone Opolskie I OTTT Opole 2026	Opole	FUNDACJA AKTYWNYM BYĆ	opolski
+2026-12-19	6310	RESPECT CUP 2026 – ŚWIĄTECZNA EDYCJA	Skarżysko- Kamienna	RESPECT DANCE Skarżysko-Kam.	świętokrzyski
+2026-12-20	5973	POPÓW DANCE FESTIVAL 2026 pod Honorowym Patronatem Wójta Gminy Popów Jana Kowalika	Popów	ST DOBROWOLSCY - Częstochowa	śląski
+2026-12-20	6142	GWIAZDKOWY Turniej Tańca	Zielona Góra	GRACJA - Zielona Góra	lubuski
+2026-12-20	6185	"O Puchar Burmistrza Dzielnicy WILANÓW"	Warszawa	CLASSIC - Warszawa	mazowiecki
+2026-12-31	6047	Sylwestrowe Finałowe Grand Prix Polski Senior PTT 2026 Finał Ligi Seniorów 2026	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2027-01-17	6299	I Ogólnopolski Turniej Tańca Towarzyskiego MAZOVIA 2027 O Puchar Prezydenta Miasta Siedlce	Siedlce	MAZOVIA - Siedlce	mazowiecki
+2027-01-23	6302	III Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Wójta Gminy Niedrzwica Duża	Krężnica Jara	BALANS - Lublin	lubelski
+2027-01-31	6325	I TURNIEJ IX EDYCJI 2027 MAŁEGO GRAND PRIX o puchar Burmistrza Łomianek (Ogólnopolski turniej PREMIUM)	Łomianki	FAST-STEP Warszawa	mazowiecki
+2027-02-14	6297	Festival Tańca Akcent Cup	Będzin	AKCENT - Będzin	śląski
+2027-02-21	6278	OTTT "O Puchar Burmistrza Miasta i Gminy Pilawa"	Pilawa	UKS KORDASZEWSCY - Garwolin	mazowiecki
+2027-02-27	6261	Grand Prix Polski PTT	Rędziny	ZORBA - Częstochowa	śląski
+2027-02-28	6262	Grand Prix Polski PTT	Rędziny	ZORBA - Częstochowa	śląski
+2027-02-28	6308	Festiwal Tańca Rędziny 2027 - Ogólnopolski Turniej Tańca „…z pasji do tańca…” o Puchar Wójta Gminy Rędziny pod honorowym patronatem Starosty Powiatu Częstochowskiego oraz Śląska Liga Taneczna ZIMA 2027	Rędziny	ZORBA - Częstochowa	śląski
+2027-02-28	6316	NOWORUDZKIE SPOTKANIA TANECZNE	HALA CTS Nowa Ruda - Słupiec	RUDAN - Nowa Ruda	dolnośląski
+2027-03-06	6192	Mistrzostwa Klas Solo PTT V OTTT o Puchar Wójta Gminy Ornontowice	Łaziska Górne	TEAM - Ornontowice	śląski
+2027-03-06	6193	Grand Prix Polski Senior PTT	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2027-03-06	6279	OTTT Garwolin 2027	Garwolin	UKS KORDASZEWSCY - Garwolin	mazowiecki
+2027-03-07	6250	VIII OTTT ROYAL CUP WIELICZKA 2027	Wieliczka	JUST DANCE Wieliczka	małopolski
+2027-03-07	6255	PRUSICE DANCE FESTIVAL	PRUSICE - HALA SPORTOWA	SWING - Wrocław	dolnośląski
+2027-03-07	6280	OTTT Garwolin 2027	Garwolin	UKS KORDASZEWSCY - Garwolin	mazowiecki
+2027-03-13	6194	Polish Cup PTT	Jelcz-Laskowice	TKS STARDANCE - Wrocław	dolnośląski
+2027-03-14	6195	Polish Cup PTT	Jelcz-Laskowice	TKS STARDANCE - Wrocław	dolnośląski
+2027-03-20	6198	Grand Prix Polski PTT Grand Prix Polski Senior PTT	Halinów	CENTRUM TAŃCA WARSZAWA	mazowiecki
+2027-03-20	6281	Ogólnopolski Turniej Tańca Towarzyskiego Pyskowice 2027	Pyskowice	Fundacja Siódma Prowincja - Zabrze	śląski
+2027-03-21	6197	Grand Prix Polski PTT Grand Prix Polski Senior PTT	Halinów	CENTRUM TAŃCA WARSZAWA	mazowiecki
+2027-03-21	6314	VI Puchar Ziemi Oleskiej Aktywnie Rozwijamy Talenty 2027	Olesno	RÓŻA - Olesno	opolski
+2027-04-03	6210	Mistrzostwa Klas PTT	Kraśnik	CKiP Kraśnik	lubelski
+2027-04-03	6323	Ogólnopolski Turniej Tańca Towarzyskiego o puchar Wójta Gminy Baranów		BST - Baranów	wielkopolski
+2027-04-04	6200	Mistrzostwa Klas PTT	Kraśnik	CKiP Kraśnik	lubelski
+2027-04-04	6307	WIOSNA Ogólnopolski Turniej Tańca Towarzyskiego oraz Śląska Liga Taneczna WIOSNA 2027	Rędziny	ZORBA - Częstochowa	śląski
+2027-04-04	6322	VI Sowiogórski Turniej Tańca Towarzyskiego	Bielawa	KUBA DANCE STUDIO - Bielawa	dolnośląski
+2027-04-10	6178	Beskidiana Dance Cup	Bielsko-Biała	NOWY STYL - Bielsko-Biała	śląski
+2027-04-10	6234	Iglica Grand International Cup OPEN TO THE WORLD	Wrocław	IGLICA - Wrocław	dolnośląski
+2027-04-10	6294	I Ogólnopolski Turniej Tańca - Just Dance 2027	Stalowa Wola	JUST DANCE - Stalowa Wola	podkarpacki
+2027-04-11	6267	Ogólnopolski Festiwal Tańca LATINO CUP ŻABNO 2027 o Puchar Burmistrza Żabna Tomasza Kijowskiego oraz Rekreacja Małopolska	Żabno	LATINO - Żabno	małopolski
+2027-04-11	6309	I Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Burmistrza Opola Lubelskiego	Opole Lubelskie	C.I.A. - Józefów nad Wisłą	lubelski
+2027-04-11	6315	OTWARTE MISTRZOSTWA OKRĘGU OPOLSKIEGO XVIII Ogólnopolski Turniej Tańca Towarzyskiego Silesian Cup Dobrzeń Wielki 2027	Dobrzeń Wielki	DANCE TEAM - Dobrzeń Wielki	opolski
+2027-04-17	6202	Akademickie Mistrzostwa Polski PTT	Starogard Gdański	DANCE COMMUNITY-Starogard Gdański	pomorski
+2027-04-17	6329	XXVII Ogólnopolski Turniej Tańca o Puchar Roztocza	Zamość	MYKA - Zamość	lubelski
+2027-04-18	6241	Otwarte Mistrzostwa Okręgu Dolnośląskiego PTT im. Beaty Lichtarskiej & Mistrzostwa Klas OD PTT			dolnośląski
+2027-04-18	6260	31. Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Dyrektora MCK SOKÓŁ w Nowym Sączu	Nowy Sącz	AXIS - Nowy Sącz	małopolski
+2027-04-18	6292	PAJĘCZNO DANCE FESTIVAL Puchar Pajęczna 2027 pod Honorowym Patronatem Burmistrza Pajęczna Dariusza Tokarskiego	Pajęczno	ST DOBROWOLSCY - Częstochowa	łódzki
+2027-04-24	6203	Cracow Dance Festival GPP PTT	Kraków	M-TEAM - Kraków	małopolski
+2027-04-25	6204	Cracow Dance Festival GPP Solo PTT | GPP Senior PTT	Kraków	M-TEAM - Kraków	małopolski
+2027-04-25	6206	Cracow Dance Festival Mistrzostwa i Puchar Klas Senior PTT	Kraków	M-TEAM - Kraków	małopolski
+2027-04-25	6243	Akcent Dance Festival	Będzin	AKCENT - Będzin	śląski
+2027-05-01	6324	Mistrzostwa Okręgu Wielkopolskiego		RETRO - Kępno	wielkopolski
+2027-05-02	6330	Ogólnopolski Festiwal Tańca LATINO CUP RADŁÓW 2027 o Puchar Burmistrza Radłowa Mateusza Borowca, Rekreacja Małopolska	Radłów	LATINO - Żabno	małopolski
+2027-05-08	6263	Mistrzostwa Polski Formacji PTT	Chęciny	IDEA - Kraków	świętokrzyski
+2027-05-08	6275	FAMILY CENTER CUP	Stargard	ALFA-ASTRA - Stargard	zachodniopomorski
+2027-05-09	6277	OGÓLNOPOLSKI TURNIEJ TAŃCA TOWARZYSKIEGO "JELENIA GÓRA OPEN 2027"	JELENIA GÓRA	AKADEMIA TAŃCA TABOR - Jelenia Góra	dolnośląski
+2027-05-09	6283	Ogólnopolski Turniej Tańca, Śląska Liga Taneczna, MAJÓWKA 2027 O Puchar Wójta Gminy Rędziny	Rędziny	ZORBA - Częstochowa	śląski
+2027-05-09	6331	PEFRECT DANCE KRAKÓW 2027	Kraków	PERFECT DANCE - Kraków	małopolski
+2027-05-15	6207	Grand Prix Polski PTT Grand Prix Polski Senior PTT	Zielona Góra	GRACJA - Zielona Góra	lubuski
+2027-05-16	6208	Grand Prix Polski PTT Grand Prix Polski Senior PTT	Zielona Góra	GRACJA - Zielona Góra	lubuski
+2027-05-22	6188	Otwarte Mistrzostwa Okręgu Łódzkiego PTT 2027 I Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Wójta Gminy Kleszczów	Kleszczów	SWIVEL - Gliwice	łódzki
+2027-05-22	6251	III OTTT JUST DANCE FESTIVAL WIELICZKA 2027 oraz FINAŁ REKREACJI MAŁOPOLSKIEJ	Wieliczka	JUST DANCE Wieliczka	małopolski
+2027-05-22	6273	XLVII Turnieju Tańca Towarzyskiego „Wiosna 2027”	Suchy Las	KTT Dziupla - Poznań	wielkopolski
+2027-05-23	6326	II TURNIEJ IX EDYCJI 2027 MAŁEGO GRAND PRIX o puchar Burmistrza Łomianek (Ogólnopolski turniej PREMIUM)	Łomianki	FAST-STEP Warszawa	mazowiecki
+2027-05-23	6284	"Wir Dance Festival" VI Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Wójta Gminy Bojszowy	Bojszowy	WIR - Bieruń	śląski
+2027-05-29	6312	III Ogólnopolski Turniej Tańca Towarzyskiego PUCHAR ASÓW	Sosnowiec	AKADEMIA TAŃCA AS - Sosnowiec	śląski
+2027-05-30	6295	Ogólnopolski Turniej Tańca Towarzyskiego LIDER 2027	Lublin	LIDER - Lublin	lubelski
+2027-06-05	6209	Grand Prix Polski PTT	Gogolin	MAESTRO - Opole	opolski
+2027-06-06	6211	Grand Prix Polski PTT	Gogolin	MAESTRO - Opole	opolski
+2027-06-12	6187	IX Ogólnopolski Turniej Tańca Towarzyskiego "ZATAŃCZ Z INSPIRACJĄ"	Borowa k/Wrocławia	INSPIRACJA - Wrocław	dolnośląski
+2027-06-12	6212	Grand Prix Polski Senior PTT	Szczecin	ASTRA - Szczecin	zachodniopomorski
+2027-06-12	6285	Mysłowicki Festiwal Tańca	Mysłowice	ZAWIROWANI - Mysłowice	śląski
+2027-06-12	6301	III Ogólnopolski Turniej Tańca Towarzyskiego SUKCES 2027	Kraśnik	SUKCES - Kraśnik	lubelski
+2027-06-12	6320	II Ogólnopolski Turniej Tańca Towarzyskiego pod patronatem Starosty Gnieźnieńskiego Tomasza Budasza, Bank Spółdzielczy GNIEZNO CUP		DANCE IMPERIUM - Poznań	wielkopolski
+2027-06-19	6213	Polish Open Championships PTT	Olsztyn	CENTRUM TAŃCA WARSZAWA	warmińsko-mazurski
+2027-06-20	6214	Polish Open Championships PTT	Olsztyn	CENTRUM TAŃCA WARSZAWA	warmińsko-mazurski
+2027-09-25	6215	Grand Prix Polski Senior PTT	Gdynia	TANGO - Gdynia	pomorski
+2027-09-26	6298	Festival Tańca Akcent Cup	Będzin	AKCENT - Będzin	śląski
+2027-10-02	6190	Otwarte Mistrzostwa Okręgu Śląskiego PTT 2027 Otwarty Puchar Okręgu Śląskiego PTT 2027	Zabrze	Mistrzowska Akademia Taneczna - Zabrze	śląski
+2027-10-03	6191	Otwarte Mistrzostwa Okręgu Śląskiego PTT 2027 Otwarty Puchar Okręgu Śląskiego PTT 2027	Zabrze	Mistrzowska Akademia Taneczna - Zabrze	śląski
+2027-10-09	6216	Puchar Klas PTT	Jelcz-Laskowice	TKS STARDANCE - Wrocław	dolnośląski
+2027-10-09	6218	Grand Prix Polski Senior PTT	Milanówek	DCS BRWINÓW	mazowiecki
+2027-10-10	6217	Puchar Klas PTT	Jelcz-Laskowice	TKS STARDANCE - Wrocław	dolnośląski
+2027-10-16	6219	Mistrzostwa Polski PTT ProAm Mistrzostwa Polski PTT w Show	Jachranka	TKS STARDANCE - Wrocław	mazowiecki
+2027-10-16	6286	II Ogólnopolski Turniej Tańca	Zawiercie	DANCE DON'T WAIT - Tychy	śląski
+2027-10-16	6293	XX Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Burmistrza Skwierzyny	Skwierzyna	FANTAZJA - Skwierzyna	lubuski
+2027-10-16	6332	Mistrzostwa Okręgu Podkarpackiego PTT oraz OTTT Dżet 2027 o Puchar Wójta Gminy Kamień	Kamień	DŻET - Rzeszów-Boguchwała	podkarpacki
+2027-10-17	6333	Mistrzostwa Okręgu Podkarpackiego PTT oraz OTTT Dżet 2027 o Puchar Wójta Gminy Kamień	Kamień	DŻET - Rzeszów-Boguchwała	podkarpacki
+2027-10-23	6220	Mistrzostwa Polski PTT w Tańcach Standardowych	Łomianki	FAST-STEP Warszawa	mazowiecki
+2027-10-24	6221	Mistrzostwa Polski PTT w Tańcach Standardowych	Łomianki	FAST-STEP Warszawa	mazowiecki
+2027-10-30	6287	Mysłowicki Festival Tańca	Mysłowice	ZAWIROWANI - Mysłowice	śląski
+2027-11-06	6288	„NitroErg Dance Festival Bieruń 2027” Ogólnopolski Turniej Tańca Towarzyskiego	Bieruń	WIR - Bieruń	śląski
+2027-11-07	6289	„NitroErg Dance Festival Bieruń 2027” Ogólnopolski Turniej Tańca Towarzyskiego	Bieruń	WIR - Bieruń	śląski
+2027-11-07	6327	FESTIWAL TAŃCA O PUCHAR BURMISTRZA JÓZEFOWA (Ogólnopolski turniej PREMIUM)	Józefów	FAST-STEP Warszawa	mazowiecki
+2027-11-11	6290	Ogólnopolski Turniej Tańca Towarzyskiego MAŁY PATRIOTA	Zbrosławice k/Tarnowskich Gór	MISTRAL - Tarnowskie Góry	śląski
+2027-11-13	6222	Grand Prix Polski Senior PTT	Olesno	RÓŻA - Olesno	opolski
+2027-11-14	6246	Akcent Dance Festival	Będzin	AKCENT - Będzin	śląski
+2027-11-14	6296	Ogólnopolski Turniej Tańca Towarzyskiego LIDER 2027	Lublin	LIDER - Lublin	lubelski
+2027-11-14	6321	XII Oleski Festiwal Tańca XLV Ogólnopolski Turniej Tańca Towarzyskiego	Olesno	RÓŻA - Olesno	opolski
+2027-11-20	6223	Mistrzostwa Polski PTT w Tańcach Latynoamerykańskich	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2027-11-21	6224	Mistrzostwa Polski PTT w Tańcach Latynoamerykańskich	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2027-11-27	6227	Mistrzostwa Polski PTT w Kombinacji Stylów	Dąbrowa Górnicza	MARENGO - Dąbrowa Górnicza	śląski
+2027-11-28	6226	Mistrzostwa Polski PTT w Kombinacji Stylów	Dąbrowa Górnicza	MARENGO - Dąbrowa Górnicza	śląski
+2027-12-04	6264	Grand Prix Polski Senior PTT	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2027-12-05	6249	MIKOŁAJKOWY POPÓW DANCE FESTIVAL 2027 Ogólnopolska Gala Taneczna PTT pod honorowym patronatem Wójta Gminy Popów Jana Kowalika	Popów	ST DOBROWOLSCY - Częstochowa	śląski
+2027-12-05	6328	X OTTT FAST-STEP MOTION 2027 o PUCHAR Burmistrza Dzielnicy Wesoła M. St. Warszawy (Ogólnopolski turniej PREMIUM)	Warszawa	FAST-STEP Warszawa	mazowiecki
+2027-12-10	6228	Puchar Wieczystego PTT	Kraków	KUŹNIA TAŃCA - Kraków	małopolski
+2027-12-11	6229	Puchar Wieczystego PTT	Kraków	KUŹNIA TAŃCA - Kraków	małopolski
+2027-12-12	6230	Puchar Wieczystego PTT	Kraków	KUŹNIA TAŃCA - Kraków	małopolski
+2027-12-19	6291	KOZIEGŁOWY DANCE FESTIVAL 2027 Puchar Jury Krakowsko-Częstochowskiej	Koziegłowy	ST DOBROWOLSCY - Częstochowa	śląski
+2026-12-13	6016	Puchar prof. Mariana Wieczystego	Kraków	Fundacja Kuźnia Tańca	małopolski
+2026-12-12	6015	Puchar prof. Mariana Wieczystego	Kraków	Fundacja Kuźnia Tańca	małopolski
+2026-12-11	6318	BAL JUBILEUSZOWY 70-LECIA POLSKIEGO TOWARZYSTWA TANECZNEGO	Hotel Metropolo by Golden Tulip ul. Orzechowa 11, Kraków		małopolski
+2026-12-11	6014	Puchar prof. Mariana Wieczystego	Kraków	Fundacja Kuźnia Tańca	małopolski
+2026-12-10	6311	Puchar prof. Mariana Wieczystego	Kraków	Fundacja Kuźnia Tańca	małopolski
+2026-12-06	6167	Roztańczeni na Święta	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2026-12-06	6164	XII Gala Tańca TOP - ART, Ogólnopolski Mikołajkowy Turniej Tańca Towarzyskiego	Nielisz	TOP - ART - Lublin	lubelski
+2026-12-06	6101	IX OTTT FAST-STEP MOTION 2026 "O PUCHAR BURMISTRZA DZIELNICY WESOŁA M.St. WARSZAWY"	Warszawa	FAST-STEP Warszawa	mazowiecki
+2026-12-05	6274	Ogólnopolski Mikołajkowy Turniej Tańca Towarzyskiego GASIEK '2026	Łańcut	GASIEK - Rzeszów	podkarpacki
+2026-12-05	6174	Mikołajowy Turniej Tańca 4STEP	Żerniki Wrocławskie	4STEP - Siechnice	dolnośląski
+2026-12-05	6074	Turniej Tańca Towarzyskiego MIKOŁAJKI 2026	Myślibórz	ESTERA - Myślibórz	zachodniopomorski
+2026-11-29	6305	„NitroErg Dance Festival Bieruń 2026” Ogólnopolski Turniej Tańca Towarzyskiego, Finał Śląskiej Ligi Tanecznej	Bieruń	WIR - Bieruń	śląski
+2026-11-29	6013	Mistrzostwa Polski PTT w Kombinacji Stylów	Bieruń	WIR - Bieruń	śląski
+2026-11-28	6306	„NitroErg Dance Festival Bieruń 2026” Ogólnopolski Turniej Tańca Towarzyskiego	Bieruń	WIR - Bieruń	śląski
+2026-11-28	6012	Mistrzostwa Polski PTT w Kombinacji Stylów	Bieruń	WIR - Bieruń	śląski
+2026-11-22	6254	Swing with me	Trzebnica	SWING - Wrocław	dolnośląski
+2026-11-22	6182	Ogólnopolski Festiwal Tańca O Puchar Powiśla Dąbrowskiego	Dąbrowa Tarnowska	LATINO - Żabno	małopolski
+2026-11-22	6117	II Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Prezydenta Miasta Kalisza	Hala Widowiskowa-Sportowa OSRiR, ul. Łódzka 19/29, 62-800 Kalisz	ATUT - Kalisz	wielkopolski
+2026-11-22	5975	KOZIEGŁOWY DANCE FESTIVAL PUCHAR JURY KRAKOWSKO-CZĘSTOCHOWSKIEJ pod Honorowym Patronatem Burmistrza Gminy i Miasta Koziegłowy Jacka Ślęczki	Koziegłowy	ST DOBROWOLSCY - Częstochowa	śląski
+2026-11-21	6010	Mistrzostwa Polski w Tańcach Latynoamerykańskich PTT	Gdynia	TANGO - Gdynia	pomorski
+2026-11-15	6253	I OGÓLNOPOLSKI TURNIEJ TAŃCA TOWARZYSKIEGO O KRZYWĄ WIEŻĘ BURMISTRZA ZĄBKOWIC ŚLĄSKICH	ZĄBKOWICE ŚL.	ZIELIŃSKA - Ząbkowice	dolnośląski
+2026-11-15	6125	STARDANCE PREMIUM 2026	Tarnów	STARDANCE - Tarnów	małopolski
+2026-11-15	6237	V OTTT Emotion Cup 2026	Góra Kalwaria	EMOTION - Góra Kalwaria	mazowiecki
+2026-11-15	6086	Festival Tańca Akcent Cup	Będzin	AKCENT - Będzin	śląski
+2026-11-15	6063	Ogólnopolski Turniej Tańca Towarzyskiego LIDER 2026	Lublin	LIDER - Lublin	lubelski
+2026-11-14	6300	Podkarpacki Bal Tańca z Okazji 70-lecia PTT	Hotel "Cztery Pory Roku" Głogów Małopolski	Zarząd Okręgu Podkarpackiego PTT	podkarpacki
+2026-11-14	6303	Ogólnopolski Turniej Tańca Klas H, G, F, E oraz Rekreacji Okręgu Podkarpackiego PTT ,,Zatańcz z Nami- AKSEL- zaprasza”	Hotel Cztery Pory Roku-sala Vouque -Głogów Młp. k/Rzeszowa	AKSEL - Rzeszów	podkarpacki
+2026-11-11	6268	Ogólnopolski Turniej Tańca Towarzyskiego MAŁY PATRIOTA, Śląska Liga Taneczna, Turniej Formacji Tanecznych	Zbrosławice k/Tarnowskich Gór	MISTRAL - Tarnowskie Góry	śląski
+2026-11-08	6179	Oleski Festiwal Tańca ROZTAŃCZONE OPOLSKIE XLIII Ogólnopolski Turniej Tańca Towarzyskiego	Olesno	RÓŻA - Olesno	opolski
+2026-11-08	6168	Autumn Dance Festival 2026	Prusice	BAS DANCE - Wrocław	dolnośląski
+2026-11-08	6123	Ogólnopolski Turniej Tańca Towarzyskiego IDANCE 2026 o Puchar Burmistrza Bełżyc	Bełżyce	TKS IDance - Lublin	lubelski
+2026-11-08	6100	FESTIWAL TAŃCA "O PUCHAR BURMISTRZA JÓZEFOWA"	Józefów	FAST-STEP Warszawa	mazowiecki
+2026-11-07	6070	II TOP DANCE CUP	Mosina	TOP DANCE STUDIO - Poznań	wielkopolski
+2026-11-07	6027	II Ogólnopolski Turniej Tańca Towarzyskiego Puchar Asów 2026	Sosnowiec	AKADEMIA TAŃCA AS - Sosnowiec	śląski
+2026-11-07	6009	Grand Prix Polski Senior PTT	Olesno	RÓŻA - Olesno	opolski
+2026-10-31	6233	WDO World Championships, Grand Slam Ballroom & Latina, UP Side Down Cup, Premium PTT	CKS Ossa	CANTINERO - Tomaszów Maz.	łódzki
+2026-10-30	6232	WDO World Championships, Grand Slam Ballroom & Latina, UP Side Down Cup, Premium PTT	CKS Ossa	CANTINERO - Tomaszów Maz.	łódzki
+2026-10-25	6270	Ogólnopolski Turniej Tańca Towarzyskiego „Dobre, bo polskie”	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2026-10-25	6008	Mistrzostwa Polski w Tańcach Standardowych PTT	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2026-10-24	6269	Ogólnopolski Turniej Tańca Towarzyskiego „Dobre, bo polskie”	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2026-10-24	6007	Mistrzostwa Polski w Tańcach Standardowych PTT	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2026-10-18	6256	OTTT o Puchar Trójmiasta Ogrodów	Milanówek	DCS BRWINÓW	mazowiecki
+2026-10-18	6165	XIX Turnieju Tańca O pierścień św. Kingi	Bochnia	SKT Regis Bochnia	małopolski
+2026-10-18	6085	Festival Tańca Akcent Cup	Będzin	AKCENT - Będzin	śląski
+2026-10-17	6176	FAMILY CENTER CUP	Stargard	ALFA-ASTRA - Stargard	zachodniopomorski
+2026-10-17	6046	Grand Prix Polski Senior PTT "Trójmiasto Ogrodów"	Milanówek	DCS BRWINÓW	mazowiecki
+2026-10-17	6005	Mistrzostwa Polski ProAm PTT, Mistrzostwa Polski PTT w Show, Mistrzostwa Polski PTT w Show Solo Dance	Jachranka	CENTRUM TAŃCA WARSZAWA	mazowiecki
+2026-10-11	6259	JESIEŃ 2026	Zielona Góra	GRACJA - Zielona Góra	lubuski
+2026-10-11	6082	Otwarte Mistrzostwa Okręgu Mazowieckiego PTT	Łomianki	FAST-STEP Warszawa	mazowiecki
+2026-10-10	6238	Golden Swivel & MAT Cup Śląska Liga Taneczna	Zabrze	Mistrzowska Akademia Taneczna - Zabrze	śląski
+2026-10-10	6081	Otwarte Mistrzostwa Okręgu Mazowieckiego PTT	Łomianki	FAST-STEP Warszawa	mazowiecki
+2026-10-10	6044	Puchar Klas FEDCBA	Zielona Góra	GRACJA - Zielona Góra	lubuski
+2026-10-04	6272	V OTTT, o Puchar Burmistrza Miasta i Gminy Łagów	Łagów	Akademia Tańca Kielce	świętokrzyski
+2026-10-04	6183	OGÓLNOPOLSKI, INTEGRACYJNY TURNIEJ TAŃCA TOWARZYSKIEGO O PUCHAR BURMISTRZA PROCHOWIC	PROCHOWICE, SZKOŁA PODSTAWOWA NR 1, UL. MŁYŃSKA 3	IMPULS - Prochowice	dolnośląski
+2026-10-03	6159	Mistrzostwa Okręgu Podkarpackiego Polskiego Towarzystwa Tanecznego, Otwarte Mistrzostwa Okręgu Podkarpackiego w kategoriach Seniorskich, XVIII Ogólnopolski Turniej Tańca Towarzyskiego pod patronatem Wójta Gminy Radymno 2026.	Radymno k. Przemyśla	GOLDEN DANCE - Przemyśl	podkarpacki
+2026-10-03	6105	I Ogólnopolski Turniej Tańca DANCE DON'T WAIT. Śląska Liga Taneczna	Zawiercie	DANCE DON'T WAIT - Tychy	śląski
+2026-10-03	6104	II Charytatywny Turniej Tańca Towarzyskiego o Puchar Wójta Komorniki	Komorniki	SENIOR DANCE STUDIO - Poznań	wielkopolski
+2026-09-27	6240	Otwarte Mistrzostwa Okręgu Łódzkiego PTT - Viva Dance Cup 2026	Aleksandrów Łódzki	Viva Dance Łódź	łódzki
+2026-09-27	6236	Ogólnopolski Turniej Tańca Towarzyskiego Leliwa 2026	Tarnów	Stowarzyszenie Taneczne TARNÓW	małopolski
+2026-09-27	6171	Ogólnopolski Turniej Tańca Towarzyskiego ZAMEK 2026	Lublin	ZAMEK - Lublin	lubelski
+2026-09-26	6235	Otwarte Mistrzostwa Okręgu Małopolskiego PTT, Ogólnopolski Turniej Tańca Towarzyskiego Leliwa 2026	Tarnów	Stowarzyszenie Taneczne TARNÓW	małopolski
+2026-09-26	6181	ŚLĄSKI BAL TAŃCA	Zabrze	Zarząd Okręgu Śląskiego PTT	śląski
+2026-09-26	6170	Otwarte Mistrzostwa Okręgu Lubelskiego PTT, Ogólnopolski Turniej Tańca Towarzyskiego ZAMEK 2026	Lublin	ZAMEK - Lublin	lubelski
+2026-09-19	6032	Polish Dance Festival OPEN TO THE WORLD	Ożarów Mazowiecki	POLISH CLUB - Warszawa	mazowiecki
+2026-06-21	6161	Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Burmistrza dzielnicy Wilanów	Warszawa	CLASSIC - Warszawa	mazowiecki
+2026-06-21	6156	XXXII Ogólnopolski Turniej Tańca Towarzyskiego "Samba 2026"	Tarnobrzeg	SAMBA - Tarnobrzeg	podkarpacki
+2026-06-20	6141	POWITANIE LATA Ogólnopolski Turniej Tańca Towarzyskiego	Zielona Góra	GRACJA - Zielona Góra	lubuski
+2026-06-20	6160	ST MOTION & FLOW SUMMER DANCE FESTIVAL; OTTT; Śląska Liga Taneczna; TURNIEJ FORMACJI TANECZNYCH	HALA POGOŃ - Zabrze	Mistrzowska Akademia Taneczna - Zabrze	śląski
+2026-06-14	6002	POLISH OPEN CHAMPIONSHIPS PTT	Błonie	FAST-STEP Warszawa	mazowiecki
+2026-06-13	6001	POLISH OPEN CHAMPIONSHIPS PTT	Błonie	FAST-STEP Warszawa	mazowiecki
+2026-06-07	6153	OTTT o Puchar Burmistrza Radzymina	Radzymin	CENTRUM TAŃCA WARSZAWA	mazowiecki
+2026-06-07	6145	XI Ogólnopolski Turniej Tańca o Nagrodę Wójta Gminy Cmolas	Cmolas	ELIDA - Mielec	podkarpacki
+2026-06-07	6000	Grand Prix Polski PTT, Grand Prix Polski Senior PTT	Gogolin	MAESTRO - Opole	opolski
+2026-06-06	6143	SOLNY Ogólnopolski Turniej Tańca Towarzyskiego Nowa Sól 2026	Nowa Sól	Dream Step - Nowa Sól	lubuski
+2026-06-06	5999	Grand Prix Polski PTT	Gogolin	MAESTRO - Opole	opolski
+2026-06-04	6138	Roztańczeni na Lato	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2026-05-31	6067	FAMILY CENTER CUP	Stargard	ALFA-ASTRA - Stargard	zachodniopomorski
+2026-05-31	6060	II OTTT o Puchar Burmistrza Miasta Kraśnik	Kraśnik	SUKCES - Kraśnik	lubelski
+2026-05-31	6048	Ogólnopolski Turniej Tańca Towarzyskiego "JELENIA GÓRA OPEN 2026"	Jelenia Góra	AKADEMIA TAŃCA TABOR - Jelenia Góra	dolnośląski
+2026-05-31	6077	PERFECT DANCE KRAKÓW 2026	Kraków	PERFECT DANCE - Kraków	małopolski
+2026-05-30	6118	Mistrzowski Festiwal Tańca, Otwarte Mistrzostwa Okręgu Wielkopolskiego	Hala Sportowo-Widowiskowa TRAPEZ, ul. Zygmunta Starego 1, 64-100 Leszno	MARGO - Leszno	wielkopolski
+2026-05-30	6018	“WIR Dance Festival” V Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Wójta Gminy Bojszowy	Bojszowy	WIR - Bieruń	śląski
+2026-05-30	5824	XVII OTTT Silesian Cup Dobrzeń Wielki 2026	Dobrzeń Wielki	DANCE TEAM - Dobrzeń Wielki	opolski
+2026-05-24	6147	Mistrzostwa Klas Solo PTT	Łódź	Viva Dance Łódź	łódzki
+2026-05-24	6114	AKSEL Dance Festival 2026; Rzeszów Open Cup, Rzeszów- Europejskie Miasto Sportu 2026	Rzeszów	AKSEL - Rzeszów	podkarpacki
+2026-05-24	6109	II OTTT JUST DANCE FESTIVAL Wieliczka 2026, Rekreacja Małopolska - Finał	Wieliczka	JUST DANCE Wieliczka	małopolski
+2026-05-24	5974	PORAJ DANCE FESTIVAL 2026 Ogólnopolska Gala Taneczna PTT pod honorowym patronatem Wójta Gminy Poraj Katarzyny Kaźmierczak	Poraj	ST DOBROWOLSCY - Częstochowa	śląski
+2026-05-24	5956	V edycja BAS Dance Festival 2026	Trzebnica	BAS DANCE - Wrocław	dolnośląski
+2026-05-23	6148	Turniej Tańca "ŚWIĘTO BZÓW"	Siedlisko k/Nowej Soli	KTT URBAN - Tadeusz i Greta Urban Nowa Sól	lubuski
+2026-05-23	6113	AKSEL-Dance-Festival 2026; Rzeszów Open Cup; OPEN TO THE WORLD Dance Gala of the Stars; WDO GRAND SLAM Amateur Ballroom & Latin	Rzeszów	AKSEL - Rzeszów	podkarpacki
+2026-05-23	6099	MAŁE GRAND PRIX "O PUCHAR BURMISTRZA ŁOMIANEK"	Łomianki	FAST-STEP Warszawa	mazowiecki
+2026-05-23	6042	Mistrzostwa Polski Formacji PTT	Łódź	Viva Dance Łódź	łódzki
+2026-05-17	6140	Otwarte Mistrzostwa Okręgu Lubuskiego KONWALIOWY Turniej Tańca	Zielona Góra	GRACJA - Zielona Góra	lubuski
+2026-05-17	6144	Otwarte Mistrzostwa Wrocławia	Wrocław	TKS STARDANCE - Wrocław	dolnośląski
+2026-05-16	6151	X Mysłowicki Festiwal Tańca	Mysłowice	ZAWIROWANI - Mysłowice	śląski
+2026-05-16	6157	KONWALIOWY Turniej Tańca	Zielona Góra	GRACJA - Zielona Góra	lubuski
+2026-05-16	6127	XXVI Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Roztocza	Zamość	MYKA - Zamość	lubelski
+2026-05-16	6041	Grand Prix Polski Senior PTT	Zielona Góra	GRACJA - Zielona Góra	lubuski
+2026-05-16	5997	Grand Prix Polski PTT XLVI Turniej Tańca Towarzyskiego „Wiosna 2026”	Gminny Ośrodek Sportu w Suchym Lesie ul. Szkolna 20	KTT Dziupla - Poznań	wielkopolski
+2026-05-10	6112	V Sowiogórski Turniej Tańca Towarzyskiego	Bielawa	KUBA DANCE STUDIO - Bielawa	dolnośląski
+2026-05-10	6134	IV Ogólnopolski Turniej Tańca Towarzyskiego "O Puchar Burmistrza Błonia"	Błonie	S.T. Krystian Krzemiński - BŁONIE	mazowiecki
+2026-05-10	6061	Ogólnopolski Turniej Tańca Towarzyskiego LIDER 2026	Lublin	LIDER - Lublin	lubelski
+2026-05-10	6021	Otwarte Mistrzostwa Okręgu Śląskiego PTT Otwarty Puchar Okręgu Śląskiego PTT Śląska Liga Taneczna MAJÓWKA 2026 o Puchar Wójta Gminy Rędziny	Rędziny k. Częstochowy	ZORBA - Częstochowa	śląski
+2026-05-09	6116	I Ogólnopolski Turniej Tańca Towarzyskiego pod patronatem Starosty Gnieźnieńskiego Tomasza Budasza, Bank Spółdzielczy GNIEZNO CUP	Hala Widowiskowo-Sportowa im. Mieczysława Łopatki, ul. Sportowa 3, 62-200 Gniezno	DANCE IMPERIUM - Poznań	wielkopolski
+2026-05-09	6040	Grand Prix Polski Senior PTT	Błonie	S.T. Krystian Krzemiński - BŁONIE	mazowiecki
+2026-05-09	6020	Otwarte Mistrzostwa Okręgu Śląskiego PTT Otwarty Puchar Okręgu Śląskiego PTT Śląska Liga Taneczna MAJÓWKA 2026 o Puchar Wójta Gminy Rędziny	Rędziny k. Częstochowy	ZORBA - Częstochowa	śląski
+2026-05-03	6146	Mistrzostwa Okręgów Pomorskiego, Kujawsko-Pomorskiego, Podlaskiego, Wamińsko-Mazurskiego i Zachodniopomorskiego PTT 2026 Bursztynowy Turniej Tańca Towarzyskiego PTT 2026 Liga Seniorów PTT	Gdynia, ul. Cechowa 22	TANGO - Gdynia	pomorski
+2026-05-02	6150	IV OTTT o Puchar Burmistrza Miasta i Gminy Morawica	Hala sportowa „Bilcza” ul. Szkolna 1, 26-026 Bilcza	Akademia Tańca Kielce	świętokrzyski
+2026-05-02	6057	Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Burmistrza Miasta i Gminy Kępno „Kępińska Majówka”	Hala Widowiskowo-Sportowa ul. Sportowa 9, 63-600 Kępno	RETRO - Kępno	wielkopolski
+2026-04-26	6124	Festival Tańca Akcent Cup	Będzin	AKCENT - Będzin	śląski
+2026-04-26	5996	Cracow Dance Festival 2026, Grand Prix Polski PTT, Grand Prix Polski Seniorów PTT, Rekreacja Małopolska PTT	Kraków	M-TEAM - Kraków	małopolski
+2026-04-25	6073	Turniej Tańca Towarzyskiego WIOSNA 2026	Myślibórz	ESTERA - Myślibórz	zachodniopomorski
+2026-04-25	5995	Cracow Dance Festival 2026, Grand Prix Polski PTT	Kraków	M-TEAM - Kraków	małopolski
+2026-04-19	6080	VIII OTTT "O Złote Jabłko"	Warka	EMOTION - WARKA	mazowiecki
+2026-04-19	6072	I Międzynarodowy Turniej Tańca Towarzyskiego Kraśnik 2026	Kraśnik	CKiP Kraśnik	lubelski
+2026-04-18	6071	I Międzynarodowy Turniej Tańca Towarzyskiego Kraśnik 2026	Kraśnik	CKiP Kraśnik	lubelski
+2026-04-18	6037	Mistrzostwa i Puchar Klas Seniorów PTT Ogólnopolski Turniej Tańca Towarzyskiego Hugo Cup	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2026-04-18	5981	VIII Ogólnopolski Turniej Tańca Towarzyskiego "ZATAŃCZ Z INSPIRACJĄ"	Borowa k/Wrocławia	INSPIRACJA - Wrocław	dolnośląski
+2026-04-12	6066	II OTTT Rising Stars Dance Festival „O Puchar Wójta Gminy Stare Babice”	Zielonki-Parcela	RS - WARSZAWA	mazowiecki
+2026-04-12	6031	30. Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Dyrektora MCK SOKÓŁ w Nowym Sączu	Nowy Sącz	AXIS - Nowy Sącz	małopolski
+2026-04-12	6028	I OGÓLNOPOLSKA GALA TANECZNA PTT o PUCHAR PAJĘCZNA pod Patronatem Burmistrza Pajęczna Dariusza Tokarskiego	Pajęczno	ST DOBROWOLSCY - Częstochowa	łódzki
+2026-04-11	6096	OTTT Dżet 2026	Kamień	DŻET - Rzeszów-Boguchwała	podkarpacki
+2026-04-11	6083	Beskidiana Dance Cup - Ogólnopolski Turniej Tańca Towarzyskiego pod honorowym patronatem Prezydenta Miasta Bielska-Białej Jarosława Klimaszewskiego	Bielsko-Biała	NOWY STYL - Bielsko-Biała	śląski
+2026-04-11	6051	Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Wójta Gminy Baranów	63-604 Baranów koło Kępna, ul. Orlika 2	BST - Baranów	wielkopolski
+2026-03-29	6098	Grand Prix Polski Senior PTT AQUAPARK Wrocław Dance Festival 2026	Wrocław	BAS DANCE - Wrocław	dolnośląski
+2026-03-29	6095	X OTTT "Gala 2026" pod patronatem Prezydenta Miasta Mielca	Mielec	GALA - Mielec
+2026-03-29	6084	Ogólnopolski Turniej Tańca Towarzyskiego Akcent Cup pod Honorowym Patronatem Prezydenta Miasta Będzina Pana Łukasza Komoniewskiego	Będzin	AKCENT - Będzin	śląski
+2026-03-29	5994	Akademickie Mistrzostwa Polski PTT - Grand Prix Polski PTT - Festiwal Tańca Halinów 2026 - OTTT Puchar Burmistrza Halinowa - Rekreacja Okręgu Mazowieckiego PTT	Halinów	CENTRUM TAŃCA WARSZAWA	mazowiecki
+2026-03-29	5977	PRUSICE DANCE FESTIVAL 2026	Prusice - HALA SPORTOWA	SWING - Wrocław	dolnośląski
+2026-03-29	5961	Ogólnopolski Festiwal Tańca LATINO CUP ŻABNO 2026 o Puchar Burmistrza Żabna Tomasza Kijowskiego oraz Rekreacja Małopolska	Żabno	LATINO - Żabno	małopolski
+2026-03-28	6055	XXV Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Roztocza	Zamość	MYKA - Zamość	lubelski
+2026-03-28	5993	Grand Prix Polski PTT - Festiwal Tańca Halinów 2026 - OTTT Puchar Burmistrza Halinowa	Halinów	CENTRUM TAŃCA WARSZAWA	mazowiecki
+2026-03-22	6103	OTTT Garwolin 2026	Garwolin	UKS KORDASZEWSCY - Garwolin	mazowiecki
+2026-03-21	6102	OTTT Garwolin 2026	Garwolin	UKS KORDASZEWSCY - Garwolin	mazowiecki
+2026-03-21	6065	Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Burmistrza Skwierzyny	Skwierzyna	FANTAZJA - Skwierzyna	lubuski
+2026-03-21	6053	Otwarte Mistrzostwa Okręgu Dolnośląskiego PTT im. Beaty Lichtarskiej & Mistrzostwa Klas OD PTT pod patronatem Burmistrza Siechnic	Siechnice	4STEP - Siechnice	dolnośląski
+2026-03-21	6034	SMOOTH - Ogólnopolski Turniej Tańca Towarzyskiego oraz Śląska Liga Taneczna WIOSNA 2026	Rędziny k.Częstochowy	ZORBA - Częstochowa	śląski
+2026-03-15	6106	Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Wójta Gminy Żółkiewka TOP - ART 2026	Żółkiewka	TOP - ART - Lublin	lubelski
+2026-03-15	6097	WIKA CUP- zmiana rozpoczęcia o pół godziny wcześniej na godz. 13.30!!!	Olsztyn	WIKA - Olsztyn	warmińsko-mazurski
+2026-03-15	6033	V Puchar Ziemi Oleskiej „ Aktywnie Rozwijamy Talenty”	Gorzów Śląski	RÓŻA - Olesno	opolski
+2026-03-14	5991	Polish Cup PTT	Jelcz-Laskowice	TKS STARDANCE - Wrocław	dolnośląski
+2026-03-08	5982	41 NOWORUDZKIE SPOTKANIA TANECZNE	hala sportowa CTS - Nowa Ruda	RUDAN - Nowa Ruda	dolnośląski
+2026-03-07	5990	Grand Prix Polski Senior PTT i Liga Seniorów PTT - Roztańczeni na wiosnę	Kędzierzyn-Koźle	MISTRAL - Tarnowskie Góry	opolski
+2026-03-07	5988	Mistrzostwa Klas PTT oraz IV Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Wójta Gminy Ornontowice	Łaziska Górne	TEAM - Ornontowice	śląski
+2026-03-01	6107	II Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Burmistrza Grodziska Mazowieckiego	Grodzisk Mazowiecki	FLASH - Grodzisk Mazowiecki	mazowiecki
+2026-03-01	5987	Festiwal Tańca Rędziny 2026 - Ogólnopolski Turniej Tańca „…z pasji do tańca…” o Puchar Wójta Gminy Rędziny pod honorowym patronatem Starosty Powiatu Częstochowskiego oraz Śląska Liga Taneczna ZIMA 2026	Rędziny k.Częstochowy	ZORBA - Częstochowa	śląski
+2026-02-28	6092	Walne Zebranie Sprawozdawcze Okręgu Zachodniopomorskiego PTT	Szkoła Tańca Astra, Szczecin al. Wyzwolenia 85	Okręg Zachodniopomorski PTT	zachodniopomorski
+2026-02-28	6056	VII OTTT ROYAL CUP Wieliczka 2026 Premium i Rekreacja Małopolska	Wieliczka	JUST DANCE Wieliczka	małopolski
+2026-02-28	5986	GRAND PRIX POLSKI PTT - Festiwal Tańca Rędziny 2026 Ogólnopolski Turniej Tańca „…z pasji do tańca…” o Puchar Wójta Gminy Rędziny pod honorowym patronatem Starosty Powiatu Częstochowskiego	Rędziny k.Częstochowy	ZORBA - Częstochowa	śląski
+2026-02-15	6075	OTTT "O Puchar Burmistrza Miasta i Gminy Pilawa"	Pilawa	UKS KORDASZEWSCY - Garwolin	mazowiecki
+2026-02-07	6030	II Ogólnopolski Turniej Tańca Towarzyskiego o Puchar Wójta Gminy Niedrzwica Duża	Krężnica Jara	BALANS - Lublin	lubelski
+</script>
 <script type="text/plain" id="figdata">
 # Repertuar BASIC PTT – klasy F, E, D (Wykaz Figur, Uchwała ZG PTT nr 66/2015, obowiązuje od 01.09.2015)
 # Źródło: https://taniec.pl/wp-content/uploads/2024/12/wykaz_figur_-obowiazujacy_od_01.09.2015r.pdf
@@ -934,9 +1250,11 @@ function merge(r){
  const figs={...db.figs};for(const[k,f]of Object.entries(r.figs||{}))if(!figs[k]||(f.upd||0)>(figs[k].upd||0))figs[k]=f;db.figs=figs;
  if(r.clsAt>(db.clsAt||0)){db.cls=r.cls;db.clsAt=r.clsAt}
  db.deleted=del;
+ if(r.tours&&(r.tours.at||0)>(db.tours?.at||0))db.tours=r.tours;
+ try{buildTours()}catch(e){}
  db.ignored={...(r.ignored||{}),...(db.ignored||{})};
 }
-const canon=d=>JSON.stringify({v:d.videos,c:d.clips,s:d.sessions,f:Object.keys(d.figs||{}).sort().map(k=>[k,d.figs[k]]),x:d.deleted,l:d.cls,i:Object.keys(d.ignored||{}).sort()});
+const canon=d=>JSON.stringify({v:d.videos,c:d.clips,s:d.sessions,f:Object.keys(d.figs||{}).sort().map(k=>[k,d.figs[k]]),x:d.deleted,l:d.cls,i:Object.keys(d.ignored||{}).sort(),t:d.tours?.at||0});
 async function syncNow(manual){
  if(!SY)return;if(syncBusy){syncAgain=true;return}
  syncBusy=true;syncErr='';syncUi();
@@ -999,7 +1317,7 @@ document.addEventListener('click',async e=>{
  if(id==='pairCopy'){const link=location.origin+location.pathname+'#pair='+b64e(JSON.stringify({repo:SY.repo,token:SY.token}));try{await navigator.clipboard.writeText(link);toast('Skopiowano link parujący')}catch(err){prompt?.('Skopiuj link:',link)}}
  if(e.target.closest('#syncBtn'))openSettings();
 });
-function openSettings(){renderSyncBox();$('moreDlg').showModal()}
+function openSettings(){renderSyncBox();tourInfo();$('moreDlg').showModal()}
 function refreshAll(){const a=document.activeElement,typing=a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.id!=='q';render();if(typing)return;if(!$('vFig').hidden)renderFig();if(!$('vPlan').hidden)renderPlan()}
 
 const V=id=>db.videos.find(v=>v.id===id);
@@ -1482,15 +1800,91 @@ function figRow(f){
 }
 
 /* ---- plan ---- */
-let weekOff=0,editS=null;
+/* ---- PTT tournaments ---- */
+const parseTours=txt=>{const out=[];for(const l of txt.split('\n')){if(!l.trim()||l[0]==='#')continue;const c=l.split('\t').map(x=>x.trim());
+ for(let i=0;i<c.length-2;i++)if(/^\d{4}-\d\d-\d\d$/.test(c[i])&&/^\d{3,6}$/.test(c[i+1])){out.push({date:c[i],num:c[i+1],name:(c[i+2]||'').replace(/\s+/g,' '),place:c[i+3]||'',org:c[i+4]||'',ok:c[i+5]||''});break}}return out};
+const TOUR0=parseTours($('tourdata').textContent);
+const TOUR_AT=Date.parse('2026-12-17');
+let TOURS=[];
+function buildTours(){const m=new Map;for(const t of TOUR0)m.set(t.num,t);if(db.tours?.rows)for(const r of db.tours.rows){const[date,num,name,place,org,ok]=r;m.set(num,{date,num,name,place,org,ok})}
+ TOURS=[...m.values()].map(t=>Object.assign(t,tourKind(t.name))).sort((a,b)=>a.date.localeCompare(b.date)||a.num.localeCompare(b.num))}
+function tourKind(n){const l=[];
+ if(/grand prix polski(?! senior)|\bgpp\b(?! senior)/i.test(n))l.push('GPP');
+ if(/(grand prix polski|gpp) senior/i.test(n))l.push('GPP Senior');
+ if(/mistrzostwa polski|akademickie mistrzostwa/i.test(n))l.push(/akademickie/i.test(n)?'AMP':'MP');
+ if(/mistrzostwa (i puchar )?klas/i.test(n))l.push('MK');
+ if(/puchar klas/i.test(n)&&!/mistrzostwa i puchar klas/i.test(n))l.push('PK');
+ if(/polish open/i.test(n))l.push('Polish Open');
+ if(/polish cup/i.test(n))l.push('Polish Cup');
+ if(/wieczystego/i.test(n))l.push('Puchar Wieczystego');
+ const rank=l.length>0;
+ if(/mistrzostw\w* okręg|mistrzostwa wrocławia/i.test(n))l.push('Mistrz. okręgu');
+ const other=/walne zebranie|\bbal\b|bal tańca/i.test(n)&&!rank;
+ return{tags:[...new Set(l)],rank,other,okc:!rank&&l.length>0}}
+const placeShort=t=>(t.place||t.org||'').split(/[,(]/)[0].replace(/\s*-\s*hala.*$/i,'').trim().slice(0,22)||'Turniej';
+const tourLabel=t=>t.tags.length?t.tags[0]+(t.tags[0].length<12?' · '+placeShort(t):''):placeShort(t);
+const CK=KEY+'.cal';
+let CAL={ok:'',mode:'all'};try{Object.assign(CAL,JSON.parse(localStorage.getItem(CK))||{})}catch(e){}
+const saveCal=()=>localStorage.setItem(CK,JSON.stringify({ok:CAL.ok,mode:CAL.mode}));
+let calM=null,calSel=null;
+const tourVis=t=>CAL.mode!=='none'&&(!CAL.ok||t.ok===CAL.ok)&&(CAL.mode!=='rank'||t.rank)&&!(t.other&&CAL.mode==='rank');
+const tourSes=t=>db.sessions.find(s=>s.tour===t.num);
+const MONTHS=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+const tourChip=t=>`<button class="ev tour ${t.rank?'rank':t.okc?'okc':''} ${tourSes(t)?'mine':''}" data-tour="${t.num}" title="${esc(t.name)}">${tourSes(t)?'★ ':'🏆 '}${esc(tourLabel(t))}</button>`;
+const sesChip=s=>`<button class="ev ${s.done?'done':''}" data-sedit="${s.id}">${s.time?esc(s.time)+' ':''}${s.tour?'★ '+esc(TOURS.find(x=>x.num===s.tour)?tourLabel(TOURS.find(x=>x.num===s.tour)):s.goal):esc(s.type)}${(s.dances||[]).length?` <span class="hint">${s.dances.join(', ')}</span>`:''}</button>`;
+function calendarHtml(t){
+ if(!calM)calM=t.slice(0,7);
+ const[y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
+ const last=new Date(y,m,0),cells=Math.ceil((((first.getDay()+6)%7)+last.getDate())/7)*7;
+ const days=[...Array(cells)].map((_,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);return dS(d)});
+ if(!calSel||calSel.slice(0,7)!==calM)calSel=t.slice(0,7)===calM?t:null;
+ const byDay=new Map;for(const x of TOURS)if(tourVis(x)&&x.date>=days[0]&&x.date<=days.at(-1)){(byDay.get(x.date)||byDay.set(x.date,[]).get(x.date)).push(x)}
+ const sesBy=new Map;for(const s of db.sessions)if(s.date>=days[0]&&s.date<=days.at(-1))(sesBy.get(s.date)||sesBy.set(s.date,[]).get(s.date)).push(s);
+ const oks=[...new Set(TOURS.map(x=>x.ok).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
+ const nT=TOURS.filter(x=>x.date.startsWith(calM)&&tourVis(x)).length;
+ const cell=d=>{const ts=byDay.get(d)||[],ss=(sesBy.get(d)||[]).sort((a,b)=>(a.time||'').localeCompare(b.time||''));const out=d.slice(0,7)!==calM;
+  const items=[...ss.map(sesChip),...ts.filter(x=>!tourSes(x)).sort((a,b)=>b.rank-a.rank).map(tourChip)],max=3;
+  return`<div class="cday ${out?'out':''} ${d===t?'today':''} ${d===calSel?'sel':''} ${d<t?'past':''}" data-cday="${d}"><div class="cnum">${pD(d).getDate()}</div>
+   <div class="citems">${items.slice(0,max).join('')}${items.length>max?`<button class="more" data-cday="${d}">+${items.length-max} więcej</button>`:''}</div>
+   <div class="cdots">${ss.map(s=>`<i class="${s.done?'d':'s'}"></i>`).join('')}${ts.map(x=>`<i class="${x.rank?'r':x.okc?'o':'t'}"></i>`).join('')}</div></div>`};
+ let panel='';
+ if(calSel){const ts=TOURS.filter(x=>x.date===calSel&&tourVis(x)),ss=db.sessions.filter(s=>s.date===calSel);
+  panel=`<div class="dpanel"><div class="row"><h3 style="margin-right:auto">${pD(calSel).toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</h3><button class="btn sm pri" data-snew="${calSel}">+ Trening</button></div>
+  ${ss.map(sesChip).join('')}${ts.map(x=>`<button class="trow" data-tour="${x.num}"><span class="tdot ${x.rank?'r':x.okc?'o':''}"></span><span><b>${esc(x.name)}</b><small>${esc([x.place,x.ok].filter(Boolean).join(' · '))}${x.tags.length?' · '+x.tags.join(', '):''}</small></span></button>`).join('')}${!ss.length&&!ts.length?'<p class="hint" style="margin:0">Nic w tym dniu.</p>':''}</div>`}
+ return`<div class="calhd"><h2>${MONTHS[m-1]} ${y}</h2><span class="hint">${nT} turniej${nT===1?'':nT%10>=2&&nT%10<=4&&(nT%100<10||nT%100>=20)?'e':'ów'}</span>
+  <div class="calnav"><button class="btn sm" data-cm="-1" aria-label="Poprzedni miesiąc">‹</button><button class="btn sm" data-cm="0">Dziś</button><button class="btn sm" data-cm="1" aria-label="Następny miesiąc">›</button></div></div>
+ <div class="calf"><div class="seg" role="tablist">${[['all','Wszystkie turnieje'],['rank','Rangowe PTT'],['none','Bez turniejów']].map(([k,n])=>`<button class="${CAL.mode===k?'on':''}" data-cmode="${k}">${n}</button>`).join('')}</div>
+  <select id="calOk" aria-label="Okręg"><option value="">Wszystkie okręgi</option>${oks.map(o=>`<option ${CAL.ok===o?'selected':''}>${esc(o)}</option>`).join('')}</select>
+  <span class="calleg"><i class="r"></i>GPP, MP, Klasy, Polish Open/Cup <i class="o"></i>Mistrz. okręgu <i class="t"></i>Inne <i class="s"></i>Twoje treningi</span></div>
+ <div class="cal"><div class="cwd">${['pon','wt','śr','czw','pt','sob','nd'].map(d=>`<span>${d}</span>`).join('')}</div><div class="cgrid">${days.map(cell).join('')}</div></div>${panel}`;
+}
+function upcomingTours(t){const l=TOURS.filter(x=>x.date>=t&&tourVis(x)).slice(0,8);
+ return l.length?`<h2 style="font-size:22px;margin:22px 0 10px">Najbliższe turnieje</h2><div class="tlist">${l.map(x=>`<button class="trow" data-tour="${x.num}"><span class="tdate"><b>${pD(x.date).getDate()}</b>${pD(x.date).toLocaleDateString('pl-PL',{month:'short'})}</span><span><b>${esc(x.name)}</b><small>${esc([x.place,x.ok].filter(Boolean).join(' · '))}</small></span>${x.tags.length?`<span class="tag ${x.rank?'s':''}">${esc(x.tags[0])}</span>`:''}${tourSes(x)?'<span class="tag i">★ w planie</span>':''}</button>`).join('')}</div>`:''}
+function openTour(num){const x=TOURS.find(t=>t.num===num);if(!x)return;const s=tourSes(x);
+ $('tourTitle').textContent=x.tags[0]||'Turniej';
+ $('tourBody').innerHTML=`<h3 style="font-size:20px;margin:0 0 10px">${esc(x.name)}</h3>
+ ${x.tags.length?`<div class="meta" style="margin-bottom:10px">${x.tags.map(g=>`<span class="tag s">${esc(g)}</span>`).join('')}</div>`:''}
+ <dl class="tdl"><dt>Data</dt><dd>${pD(x.date).toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</dd>
+ ${x.place?`<dt>Miejsce</dt><dd>${esc(x.place)} <a href="https://maps.apple.com/?q=${encodeURIComponent(x.place)}" target="_blank" rel="noopener">mapa ↗</a></dd>`:''}
+ ${x.org?`<dt>Organizator</dt><dd>${esc(x.org)}</dd>`:''}${x.ok?`<dt>Okręg</dt><dd>${esc(x.ok)}</dd>`:''}<dt>Nr w bazie PTT</dt><dd>${esc(x.num)}</dd></dl>
+ <p class="hint">Kategorie, klasy i regulamin znajdziesz w bazie PTT (szukaj numeru ${esc(x.num)}).</p>
+ <div class="row" style="margin-top:12px">${s?`<button class="btn pri" data-sedit="${s.id}" data-close>★ W planie – otwórz</button>`:`<button class="btn pri" data-tadd="${x.num}">+ Dodaj do mojego planu</button>`}<a class="btn" href="https://baza.taniec.pl/?v=turnieje" target="_blank" rel="noopener">Baza PTT ↗</a><button class="btn" data-cgo="${x.date}" data-close>Pokaż w kalendarzu</button></div>`;
+ $('tourDlg').showModal()}
+function addTour(num){const x=TOURS.find(t=>t.num===num);if(!x||tourSes(x))return;
+ db.sessions.push({id:uid(),date:x.date,time:'',dur:480,type:'Turniej',who:x.place,dances:[],figs:[],goal:x.name,done:false,rate:0,notes:'',tour:x.num});save();$('tourDlg').close();renderPlan();toast('Dodano do planu')}
+function tourInfo(){const e=$('tourInfo');if(!e)return;const fut=TOURS.filter(x=>x.date>=todayS());e.textContent=`${TOURS.length} turniejów, przyszłe do ${fut.length?pD(fut.at(-1).date).toLocaleDateString('pl-PL',{month:'long',year:'numeric'}):'—'}; stan z ${new Date(Math.max(TOUR_AT,db.tours?.at||0)).toLocaleDateString('pl-PL')}`}
+$('tourGo').onclick=()=>{const l=parseTours($('tourPaste').value);if(!l.length){toast('Nie znalazłem turniejów – skopiuj całą tabelę z bazy PTT');return}
+ const m=new Map((db.tours?.rows||[]).map(r=>[r[1],r]));for(const x of l)m.set(x.num,[x.date,x.num,x.name,x.place,x.org,x.ok]);
+ db.tours={at:Date.now(),rows:[...m.values()]};save();buildTours();tourInfo();$('tourPaste').value='';renderPlan();toast(`Wczytano ${l.length} turniejów`)};
+buildTours();
+
+let editS=null;
 const sesDur=s=>+s.dur||0;
 function renderPlan(){
  const t=todayS(),now=new Date(),mStart=dS(new Date(now.getFullYear(),now.getMonth(),1));
  const done=db.sessions.filter(s=>s.done),month=done.filter(s=>s.date>=mStart);
  let streak=0;{const wk=d=>{const x=pD(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return dS(x)};const ws=new Set(done.map(s=>wk(s.date)));const c=new Date();c.setDate(c.getDate()-((c.getDay()+6)%7));if(!ws.has(dS(c)))c.setDate(c.getDate()-7);while(ws.has(dS(c))){streak++;c.setDate(c.getDate()-7)}}
  const learning=Object.values(db.figs).filter(f=>f.s===1).length;
- const mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+weekOff*7);
- const days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(d.getDate()+i);return dS(d)});
  const up=db.sessions.filter(s=>!s.done&&s.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  const overdue=db.sessions.filter(s=>!s.done&&s.date<t).sort((a,b)=>b.date.localeCompare(a.date));
  const past=done.slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,30);
@@ -1500,10 +1894,10 @@ function renderPlan(){
   <div class="row">${!s.done?`<button class="btn sm pri" data-sdone="${s.id}">✓ Odbyty</button>`:''}<button class="btn sm" data-sedit="${s.id}">${s.done?'Szczegóły':'Edytuj'}</button></div></div>`;
  $('vPlan').innerHTML=`<section class="hero"><div><h1>Plan treningów</h1><p class="hint" style="font-size:15px">Planuj, odhaczaj i notuj, nad czym pracujesz.</p><button class="btn pri" data-snew="${t}" style="margin-top:10px">+ Zaplanuj trening</button></div>
   <div class="stats" style="margin:0"><div class="stat"><b>${month.length}</b><span>treningi w tym miesiącu</span></div><div class="stat"><b>${(month.reduce((a,s)=>a+sesDur(s),0)/60).toFixed(1).replace('.0','')}</b><span>godzin w tym miesiącu</span></div><div class="stat"><b>${streak}</b><span>tyg. z rzędu z treningiem</span></div><div class="stat"><b>${learning}</b><span>figur w nauce</span></div></div></section>
- <div class="row weekhd" style="margin-bottom:10px"><h2 style="font-size:22px;margin-right:auto">${pD(days[0]).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})} – ${pD(days[6]).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})}</h2><button class="btn sm" data-wk="-1">‹ Poprzedni</button><button class="btn sm" data-wk="0">Ten tydzień</button><button class="btn sm" data-wk="1">Następny ›</button></div>
- <div class="week">${days.map(d=>`<div class="day ${d===t?'today':''}"><h4>${pD(d).toLocaleDateString('pl-PL',{weekday:'short'})}<b>${pD(d).getDate()}</b></h4>${db.sessions.filter(s=>s.date===d).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map(s=>`<button class="ev ${s.done?'done':''}" data-sedit="${s.id}">${s.time?esc(s.time)+' ':''}${esc(s.type)}<br><span class="hint">${(s.dances||[]).join(', ')}</span></button>`).join('')}<button class="addd" data-snew="${d}" aria-label="Dodaj trening">+</button></div>`).join('')}</div>
- <div class="cols"><div><h2 style="font-size:22px;margin-bottom:10px">Nadchodzące</h2><div class="list">${overdue.map(card).join('')}${up.map(card).join('')||(overdue.length?'':'<p class="hint">Nic nie zaplanowano.</p>')}</div></div>
- <div><h2 style="font-size:22px;margin-bottom:10px">Historia</h2><div class="list">${past.map(card).join('')||'<p class="hint">Brak odbytych treningów.</p>'}</div></div></div>`;
+ ${calendarHtml(t)}
+ ${upcomingTours(t)}
+ <div class="cols"><div><h2 style="font-size:22px;margin:22px 0 10px">Nadchodzące treningi</h2><div class="list">${overdue.map(card).join('')}${up.map(card).join('')||(overdue.length?'':'<p class="hint">Nic nie zaplanowano.</p>')}</div></div>
+ <div><h2 style="font-size:22px;margin:22px 0 10px">Historia</h2><div class="list">${past.map(card).join('')||'<p class="hint">Brak odbytych treningów.</p>'}</div></div></div>`;
 }
 let sF=new Set,sD=new Set,sR=0;
 function openSes(id,date,markDone){
@@ -1538,7 +1932,7 @@ $('sesDlg').addEventListener('close',()=>{$('sDel').textContent='Usuń';delete $
 
 /* ---- training events ---- */
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-dtog],[data-dall],[data-cls],[data-fstyle],[data-jump],[data-fset],[data-fopen],[data-unmat],[data-snew],[data-sedit],[data-sdone],[data-wk]');if(!b)return;const d=b.dataset;
+ const b=e.target.closest('[data-dtog],[data-dall],[data-cls],[data-fstyle],[data-jump],[data-fset],[data-fopen],[data-unmat],[data-snew],[data-sedit],[data-sdone],[data-cm],[data-cmode],[data-cday],[data-tour],[data-tadd],[data-cgo]');if(!b)return;const d=b.dataset;
  if(d.dtog){FF.exp.has(d.dtog)?FF.exp.delete(d.dtog):FF.exp.add(d.dtog);saveExp();renderFig()}
  else if(d.dall){FF.exp=d.dall==='1'?new Set(ORDER):new Set;saveExp();renderFig()}
  else if(d.cls){db.cls=d.cls;db.clsAt=Date.now();save();renderFig()}
@@ -1550,7 +1944,12 @@ document.addEventListener('click',e=>{
  else if(d.snew)openSes(null,d.snew);
  else if(d.sedit)openSes(d.sedit);
  else if(d.sdone)openSes(d.sdone,null,true);
- else if(d.wk){weekOff=d.wk==='0'?0:weekOff+ +d.wk;renderPlan()}
+ else if(d.cm){if(d.cm==='0'){calM=null;calSel=null}else{const[y,m]=calM.split('-').map(Number),x=new Date(y,m-1+ +d.cm,1);calM=dS(x).slice(0,7)}renderPlan()}
+ else if(d.cmode){CAL.mode=d.cmode;saveCal();renderPlan()}
+ else if(d.tour)openTour(d.tour);
+ else if(d.tadd)addTour(d.tadd);
+ else if(d.cgo){calM=d.cgo.slice(0,7);calSel=d.cgo;if(!location.hash.startsWith('#plan'))location.hash='#plan';renderPlan()}
+ else if(d.cday){if(e.target.closest('.ev'))return;calSel=d.cday;if(d.cday.slice(0,7)!==calM)calM=d.cday.slice(0,7);renderPlan();if(matchMedia('(max-width:700px)').matches)document.querySelector('.dpanel')?.scrollIntoView({behavior:'smooth',block:'nearest'})}
 });
 document.addEventListener('input',e=>{
  if(e.target.id==='fq'){FF.q=e.target.value;renderFig();const q=$('fq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
@@ -1558,6 +1957,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='fst'){FF.st=e.target.value;renderFig()}
+ if(e.target.id==='calOk'){CAL.ok=e.target.value;saveCal();renderPlan()}
  if(e.target.dataset?.addmat&&e.target.value){const k=e.target.dataset.addmat;setF(k,{mat:[...fs(k).mat,e.target.value]});renderFig()}
  if(e.target.dataset?.fnote)renderFig();
 });
