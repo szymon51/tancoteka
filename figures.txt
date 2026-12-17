@@ -1,0 +1,385 @@
+# Repertuar BASIC PTT – klasy F, E, D (Wykaz Figur, Uchwała ZG PTT nr 66/2015, obowiązuje od 01.09.2015)
+# Źródło: https://taniec.pl/wp-content/uploads/2024/12/wykaz_figur_-obowiazujacy_od_01.09.2015r.pdf
+# Format: figura | źródło | rozliczenie alternatywne
+@WA Walc angielski
+Back Whisk | H, I
+Backward Lock Step (Back Lock) | H, I
+Chasse from Promenade Position | H, I
+Closed Wing | H, I
+Contra Check | H, I
+Cross Hesitation after Open Impetus Turn (Open Impetus and Cross Hesitation) | H, I
+Double Reverse Spin | H, I | 12&3, 123&
+Drag Hesitation | H, I
+Fallaway Natural Turn | H
+Fallaway Reverse and Slip Pivot | H, I | 12&3, 123&, 1&23, 1231
+Fallaway Whisk (after 1–3 Natural Turn) | H, I
+Forward Lock Step | H
+Hesitation Change | H, I
+Hover Corté | I | 123, 123123
+Impetus Turn (Closed) | H
+Left Whisk | H, I | 123, 1
+LF Closed Change (Reverse to Natural) | H, I
+Natural Spin Turn | H, I
+Natural Turn | H, I
+Open Impetus Turn | H, I
+Open Telemark and Wing | H, I
+Open Telemark into Cross Hesitation (Open Telemark and Cross Hesitation) | H, I
+Outside Change | H, I
+Outside Spin | H, I
+Passing Natural Turn (from PP) | H
+Progressive Chasse | H
+Progressive Chasse to Right | H, I
+Quick Natural Spin Turn | H
+Quick Natural Weave from PP (Running Weave) | H
+Quick Wing | H
+Reverse Corte | H, I
+Reverse Pivot | H, I | &, 1, 2, 3
+Reverse Turn | H, I
+RF Closed Change (Natural to Reverse) | H, I
+Running Cross Chasse | H
+Running Finish | H
+Running Spin Turn | H
+Telemark (Closed Telemark) | H, I
+Turning Lock | H, I
+Turning Lock to Right | H, I
+Underturned Outside Spin | H, I
+Weave from PP (after Open Impetus Turn) | H, I
+Weave from PP (after Whisk) | H, I
+Weave in Waltz Time (Basic Weave) | H, I
+Whisk | H, I
+Wing Following Open Impetus Turn (Open Impetus and Wing) | H, I
+@T Tango
+Back Corté | H, I
+Back Open Promenade | H, I
+Back Whisk | H
+Basic Reverse Turn | H, I | QQSQQS, QQ&QQS
+Brush Tap | H, I
+Chase | H, I
+Closed Promenade | H, I
+Contra Check | I
+Drop (or Tilt) Oversway | H, I
+Fallaway Four Step | H, I
+Fallaway Promenade | H, I
+Fallaway Reverse and Slip Pivot | H, I | QQQQ, QQS&
+Five Step | H, I | QQQQS, QQS&S
+Four Step | H, I
+Four Step Change | H, I | QQQQ, QQ&S
+Foxtrot Twist Turn in PP | H
+Mini Five Step | H
+Natural Promenade Turn | H, I
+Natural Promenade Turn to Rock Turn | H, I
+Natural Twist Turn | H, I
+Open Finish | I
+Open Promenade | H, I
+Open Reverse, Lady in Line (Closed Finish) | H, I
+Open Reverse, Lady Outside (Open Finish) | H, I
+Open Telemark | H | QQS, QQQ
+Outside Spin | H | QQS, &QQ
+Outside Swivel (after 1 and 2 of Rev. Turn) | H, I
+Outside Swivel (Turning Left) followed by steps 2 and 3 of Promenade Link (after Open Finish ended DW) | H, I
+Outside Swivel (Turning Left) followed by steps 2 and 3 of Promenade Link (after Open Promenade) | H, I
+Oversway | H, I
+Passing Natural Turn | H | QQS, &QQ
+(Natural) Rock Turn | H, I
+Progressive Link | H, I
+Progressive Side Step | H, I
+Progressive Side Step Reverse Turn | H, I
+Promenade Link | H, I
+Reverse Pivot | H
+Rock on Left Foot | H, I
+Rock on Right Foot | H, I
+Syncopated Reverse Turn | H
+Whisk | H
+@WW Walc wiedeński
+Closed Changes (Forwards and Backwards) | S-H, I
+Check from Reverse Fleckerl to Natural Fleckerl | I
+Contra Check | S-H, I
+Natural Fleckerl | S-H, I
+Natural Turn | S-H, I
+Reverse Fleckerl | S-H, I
+Reverse Turn | S-H, I
+@F Fokstrot
+Alternative Endings to The Extended Reverse Wave (OP on L side; With Hairpin Feather; Tipple Chasse to Open Impetus; At a corner) | H | SSQQQQ, SQQSSQQ, SSQQQQQQ
+Change of Direction | H
+Back Feather | H, I
+Back Whisk | H
+Bounce Fallaway with Weave Ending | I
+Closed Impetus and Feather Finish | I
+Curved Feather | H
+Curved Feather to Back Feather | I
+Curved Three Step | H
+Double Reverse Spin | H | SQ&Q, QQ&Q
+Double Top Spin | H
+Extended Reverse Wave | H
+Fallaway Reverse Slip Pivot | H, I | SQQQ, SQQS, SQQ&, SQ&Q, S&QQ, QQQQ
+Feather Step | H, I
+Hover Cross | H, I
+Hover Feather | H, I
+Hover Telemark | H, I
+Impetus Turn (Open) | H, I
+Natural Hover Telemark | H, I | SQQSQQ, S&SSQQ
+Natural Telemark | H, I
+Natural Turn | H, I
+Natural Twist Turn (with Natural Weave Ending / Closed Impetus and Feather Finish Ending / Open Impetus Ending) | H, I | SQ&QSQQ
+Natural Weave | H, I
+Natural Zig-Zag from PP | H, I
+Open Telemark Feather Ending | H, I
+Open Telemark Natural Turn Outside Swivel Feather Ending | H, I
+Outside Change | H
+Outside Spin | H | SQQ, &QQ
+Passing Natural Turn (from PP) | H
+Quick Natural Weave | H
+Quick Open Reverse | H | SQ&QQQ, Q&QSQQ
+Reverse Pivot | H | S, Q, &
+Reverse Turn | H, I
+Reverse Wave | H, I
+Telemark (Closed) | H, I
+Three Step | H
+Tipple Chasse | H
+Top Spin, Top Spin at a Corner (danced after a Feather Finish) | H, I
+Weave (after 1-4 Reverse Wave) (Basic Weave) | H, I
+Weave from PP (after Open Impetus) | H
+Whisk | H
+@Q Quickstep
+Back Whisk | H
+Backward Lock Step (Back Lock) | H, I
+Change of Direction | H, I
+Chasse Reverse Turn | H, I
+Closed Impetus | H, I
+Closed Telemark | H, I | SSS, SQQ, QQS
+Cross Chasse | H, I
+Cross Swivel | H, I
+Curved Feather | H
+Double Reverse Spin | H, I
+Fallaway Reverse and Slip Pivot | H
+Fish–Tail | H, I
+Forward Lock (Step) | H, I
+Four Quick Run | H, I
+Hover Corté | H
+Natural Pivot Turn | H, I
+Natural Spin Turn | H, I
+Natural Turn (at a Corner) | H, I
+Natural Turn Back Lock Running Finish | H, I
+Natural Turn with Hesitation | H, I
+Open Impetus | H
+Open Telemark | H
+Outside Change | H
+Outside Spin | H | SSS, &QQ
+Passing Natural Turn (from PP) | H
+Progressive Chasse | H, I
+Progressive Chasse to Right | H, I
+Quarter Turn to Left (Heel Pivot) | H, I
+Quarter Turn to Right | H, I
+Quick Open Reverse | H, I
+Reverse Pivot | H, I | S, Q, &
+Rumba Cross (after 1-5 of Nat. Turn ended facing LOD) | H, I
+Running Cross Chasse | H
+Running Finish | H, I | SQQ, QQS
+Running Right Turn | H, I | SQQSSSSQQS, SQQSSQQSQQ
+Running Spin Turn | H
+Six Quick Run | H
+Tipple Chasse to Right (after 1-3 Nat. Turn at a Corner) | H, I
+Tipple Chasse to Right (after step 4 of a Back Lock) (along side of room) | H, I
+Tipple Chasse to the Left | H
+Tipsy Followed by 2-4 of Forward Lock Step | H
+Tipsy to L | I
+Tipsy to R | I
+Turning Lock to Right | H | QQQQ, QQSS
+Underturned Tipple Chasse to Right | I
+V-6 (after 1-3 of Nat. Turn) | H, I
+Whisk | H
+Zig-Zag Back Lock Running Finish | H, I
+@S Samba
+Argentine Crosses (Development: Underarm Turn) | I, S, SU
+Backward Rocks (on RF and LF) | I, L, S
+Bota Fogos to PP and CPP (Promenade Botafogos) | I, L, S
+Carioca Runs | L
+Closed Rocks (on RF and LF) | I, L, S
+Closed Volta | I, SU
+Contra Bota Fogos (Development: Hand Changes) | I, L, S
+Corta Jaca | I, L, S | SQQQQQQSQQQQQQQQQQ
+Criss Cross Bota Fogos (Shadow Bota Fogos) | I, S
+Criss Cross Voltas (Travelling Voltas to R and L) | I, L, S
+Cruzado Walks and Locks (in Shadow Position) | L, S
+Drag | L
+Foot Changes (8 methods / 4 methods) | I, S, L
+Maypole (Continuous Volta Spot Turn to R and L) | I, L, SU
+Natural Basic Movement (Alternative) | I, L, S | 12, 1&2
+Natural Roll | I, L, S
+Open Rocks (to R and L) | I, L, S
+Outside Basic Movement | I, SU | 12, 1&2
+Plait | I, L, S
+Progressive Basic Movement | I, L, S | 12, 1&2
+Promenade and Counter Promenade Runs | L, S
+Reverse Basic Movement | I, L, S | 12, 1&2
+Reverse Roll | S
+Reverse Turn | I, L, S | 1&2, SQQ
+Rhythm Bounce (on LF and RF) | S, SU
+Rolling of the Arm | I, S, SU | 1&2, 123, 1&2/QQQQ
+Roundabout (to R and L) | I, L, SU
+Samba Locks: in Open PP, in Open CPP | S, L, SU
+Samba Walks in PP Position (RF and LF) (Promenade Samba Walks) | I, L, S
+Samba Walks in Right Shadow Position | I, L, S
+Shadow Travelling Volta | S
+Shadow Circular Volta (to R and L) | I, L, S
+Side Basic Movement | S | 12, 1&2
+Side Samba Chasse | L
+Side Samba Walk | I, L, S
+Simple Volta to R or L | SU
+Solo Spot Volta | I, S
+Stationary Samba Walk | I, L, S
+Three Step Turn | L, S, SU
+Travelling Bota Fogos Back | I, S
+Travelling Bota Fogos Forward | I, S
+Travelling Bota Fogos Forward in Right Shadow Position | I, S
+Volta Movement (Travelling, Circular, Spot, Development (Slow), Dropped) | I, S, L
+Whisk to Right and Left (Underarm Turn – Volta Spot Turn to R and L for Lady) | I, L, S
+@CC Cha-cha
+Advanced Hip Twist (Developments: Press Line, RH Hold) | I, C
+Aida (Development: following Curl, Spiral) | I, L, C
+Aida (4 Endings) (Fallaway; Development: following Curl) | I, C, L
+Alemana (Development: R to R Hand Hold) | I, L, C
+Chase | C
+Close Hip Twist Spiral (Development: Open Hip Twist Spiral) | I, L, C
+Closed Basic (Closed Basic Movement) | L, I, C
+Closed Hip Twist | I, C
+Closed Hip Twist (Basic) | L, SU
+Closed Hip Twist (Advanced) | L, SU
+Cross Basic | I, L, C
+Cross Basic (Development: with Spiral) | I, L, C | 234&1, guapacha
+Cuban Breaks (L Foot, R Foot, Split) | I, L, C
+Cuban Rocks | I, L, C
+Fan (Fan Development) | I, L, C | 234&1, guapacha (6-10)
+Follow My Leader | I, L, C
+Foot Changes (7 methods I / 4 methods C / 3 methods L) | I, C, L
+Hand to Hand (To Right and Left SP) | I, L, R
+Hockey Stick | I, L, C
+Natural Opening Out Movement (Opening Out to Right) | I, C, SU
+Natural Top (Development: Underarm Turn) | I, L, C
+New York (To LSP or RSP) (Check from OCPP or OPP) | I, L, C
+Open Basic (Open Basic Movement) | L, I, C
+Open Hip Twist | I, L, C
+Opening Out from Reverse Top | I, C, SU
+Reverse Top | I, C, SU
+Shoulder to Shoulder (Left Side and Right Side) (Development) | I, L, C
+Side Steps (To Left or Right) | I, SU
+Spiral Turns (Spiral, Curl and Rope Spinning) | I, L, C
+Spot Turns to L or R (Including Switch and Underarm Turns) (Developments) | I, L, C
+Sweetheart | I, C, SU
+Syncopated Open Hip Twist | L
+The Cha Cha Cha Chasse and alternatives (Chasse, Compact Chasse, Forward/Backward Lock, Forward and Backwards Run, Ronde Chasse, Hip Twist Chasse, Slip Chasse, 1-3 Cuban Break) | L, I, C
+The Cha Cha Cha Chasse and alternatives (Runaway Chasse) | C
+There and Back | C
+Three Cha Cha Chas | I, L, R
+Time Steps (Basic in Place, Side Basic) | L, I, C, SU | 234&1, guapacha
+Turkish Towel | I, C
+@R Rumba
+Advanced Opening Out Movement | L
+Aida (4 Endings) (Fallaway; Development: following Curl) | I, R, L
+Alemana | I, L, R
+Alemana (Development: R to R Hand Hold) | I, L, R
+Basic Movements (Closed, Open, In Place and Alternative) (Developments) | I, L
+Closed Hip Twist | I, L, R
+Cuban Rocks, Syncopated Cuban Rocks | I, L, R
+Cucarachas (LF and RF) | I, L, R
+Fan | L
+Fan Development | I, R | 2341, &341 (4-6)
+Fencing (Spin Endings) | I, SU, R
+Hand to Hand (To Right and Left SP) | I, L, R
+Hip Twists (Advanced, Continuous and Circular) (Continuous Circular Hip Twist) | I, L, R
+Hockey Stick | I, L, R
+Natural Opening Out Movement | I, R
+Natural Top (Development: Underarm Turn) | I, L, R
+New York (To LSP or RSP) (Check from OCPP or OPP) | I, L, R
+Open Hip Twist | I, L, R
+Opening Out from Reverse Top | I, SU, R
+Opening Out to Right and Left | I, L, R
+Progressive Walks Forward in Right Shadow Position (Kiki Walks) | I, L, R
+Progressive Walks Forward or Backward | I, L, R
+Reverse Top | I, L, R
+Runaway Alemana | L
+Shoulder to Shoulder (Left Side and Right Side) Development | R, SU
+Side Steps (To Left or Right) | I, R, SU
+Sliding Doors (Development: Alternative Hold) | I, L, R
+Spiral Turns (Spiral, Curl and Rope Spinning) (Developments: Kiki Walks) | I, L, R
+Spiral Turns Developments (Kiki Walks) | R
+Spot Turns to L or R (Including Switch and Underarm Turns) (Developments) | I, L, R
+Syncopated Cuban Rocks | I, L, R
+Syncopated Open Hip Twist | L
+Three Alemanas (Development: knee flexed) | I, L, R
+Three Threes (Three Threes with Fan Endings) | I, SU, R | 2341, &341 (4-6)
+@PD Paso doble
+Additional „Endings” to Chasse Cape (Type of Counter Promenade Close and Chasse; Syncopated Chasse; Lady's Spin to R) | P
+Alternative Entries to PP | L
+Appel | I, L, P | &
+Banderillas | I, L, P
+Basic Movement | I, L, P
+Chasse Cape (Development: Outside Turn) | I, L, P
+Chasses to Right or Left (Elevation; Syncopated Chasse) | I, L, P
+Coup de Pique (Couplet, Syncopated, alternative methods) | I, L, P
+Deplacement (Attack) | I, L, P
+Drag | P, SU
+Ecart (Fallaway Whisk) | I, L, P
+Endings to Syncopated Separation (2-4 Attack and Sur Place; Syncopated Chasse to Right; Drag) | I, P
+Fallaway Ending to Separation (Separation to Fallaway Whisk) | I, P, SU
+Fallaway Reverse (Turn) | I, L, P
+Flamenco Taps | I, L, P | 12&34, 1&2&34
+Fregolina (Farol) | I, P, SU
+Grand Circle | I, L, P
+Huit (Cape) | I, L, P
+La Passe | I, L, P
+Left Foot Variation | I, L, P
+Open Telemark | I, L, P, SU
+Promenade | P, L
+Promenade and Counter Promenade (Promenades) | I, L, P
+Promenade Link (Promenade Close) | I, P, L
+Separation | I, L, P
+Separation with Lady's Caping Walks | P
+Separation with Lady's Caping Walks (to Fallaway Whisk) | SU
+Sixteen | I, L, P
+Spanish Lines (in Inverted PP and Inverted CPP) | I, L, P
+Sur Place | I, L, P | 1, &
+Syncopated Separation | I, L, P
+Travelling Spins from CPP (Development: Double Spin) | I, L, P | 12121212&2&12, 12121&21&21212
+Travelling Spins from PP (Double Spin) | I, L, P | 1212&1&212
+Twist Turn | L, P
+Twists | I, L, P
+@JV Jive
+American Spin | I, L, J
+Ball Change | I, L, J
+Ball Change – with Flick or Hesitation | I, L, J, SU
+Basic in Fallaway (Fallaway Rock) (Development) | L, J, I
+Basic in Place | I, L, J
+Break (Advanced Link) | I, J, SU
+Catapult | J
+Change of Hands Behind Back | I, L, J
+Change of Place L to R | I, L, J
+Change of Place L to R Development (Overturned) | I, L, J
+Change of Place R to L | I, L, J
+Change of Place R to L Development (Double Spin) | I, L, J
+Chicken Walks | I, L, J | QQQQ, SSSS, SSQQQQ
+Chugging | J
+Curly Whip | I, L, J
+Fallaway Throwaway (Overturned Fallaway Throwaway) | I, L, J
+Fallaway Throwaway Development | I, L, J
+Fallaway Throwaway Overturned Fallaway Throwaway Development | I, L, J
+Flicks into Break | SU
+Hip Bump (Left Shoulder Shove) | J, SU
+Link | I
+Link (Link Rock) | I, L, J
+Miami Special | J
+Mooch | J
+Mooch Development ("Boppy" Hops Flick Cross action) |  | &Q&Q&Q&Q, &QQ&QQ
+Promenade Walks (Slow and Quick) (Development: Merengue) | I, L, J | Q&Q, QQ
+Reverse Whip | I, L, J
+Rolling of the Arm (Spin Ending to Rolling of the Arm) | I, L, J
+Shoulder Spin | J
+Simple Spin | I, J, SU
+Spanish Arms (Spin Ending to Spanish Arms) | I, L, J
+Stalking Walks, Flicks and Break (Flicks into Break) | I, J
+Stop and Go | I, L, J
+The Laird Break | L
+Toe Heel Swivels | I, J, SU | QQQQQQ, QQSQQS
+Whip (Double Cross Whip) | I, L, J
+Whip Throwaway | I, L, J
+Windmill | I, L, J

@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tańcoteka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141016;--bg2:#1e1822;--card:#251d2a;--line:#3a2f40;--ink:#f4eef2;--mute:#a99caf;--acc:#ff4f5e;--gold:#f0b94d;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+textarea{resize:vertical;min-height:70px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:40px;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}
+.btn.on{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{max-width:1400px;margin:auto;display:flex;gap:12px;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:700;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.logo b{color:var(--acc)}
+#q{flex:1 1 260px;border-radius:999px;padding-left:18px}
+.wrap{max-width:1400px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;padding:20px 16px 60px}
+aside{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
+aside h3{font-size:13px;color:var(--mute);font-family:Inter;font-weight:600;margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:4px 11px;font-size:13px;min-height:30px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip small{opacity:.6;margin-left:4px}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{flex:1;padding:6px 8px;border-radius:8px;font-size:13px}
+.seg button.on{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.bar .count{color:var(--mute);margin-right:auto}
+.bar select{width:auto;padding:7px 10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.group{margin-bottom:34px}
+.group h2{font-size:22px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline}
+.group h2 small{font:13px Inter;color:var(--mute)}
+.card{background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;border:1px solid transparent;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--line)}
+.thumb{position:relative;aspect-ratio:16/9;background:#000 center/cover}
+.thumb .badge{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.8);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600}
+.thumb .kind{position:absolute;top:8px;left:8px;background:var(--gold);color:#1a1206;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.thumb .fav{position:absolute;top:6px;right:8px;font-size:20px;color:var(--gold);text-shadow:0 1px 3px #000}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cbody h3{font-size:17px;font-weight:600}
+.cbody p{margin:0;color:var(--mute);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
+.tag{font-size:12px;border-radius:6px;padding:2px 7px;background:var(--bg2);color:var(--mute)}
+.tag.s{background:color-mix(in srgb,var(--acc) 22%,transparent);color:#ffb3b9}
+.tag.i{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:50px 24px;text-align:center;color:var(--mute)}
+.empty h2{color:var(--ink);font-size:30px;margin-bottom:10px}
+.empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+/* modal */
+dialog{border:0;padding:0;background:var(--bg2);color:var(--ink);border-radius:18px;width:min(1240px,96vw);max-height:94vh;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(8,5,10,.75)}
+dialog.small{width:min(620px,96vw)}
+.mhead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mhead h2{font-size:20px;flex:1}
+.x{font-size:26px;line-height:1;width:40px;height:40px;border-radius:10px}
+.x:hover{background:var(--card)}
+.mbody{padding:18px;overflow:auto;max-height:calc(94vh - 70px)}
+.det{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px}
+.player{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;position:relative}
+.player iframe,.player>div{width:100%;height:100%;border:0;display:block}
+.player.mirror iframe{transform:scaleX(-1)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.ctl span{color:var(--mute);font-size:13px;margin-right:2px}
+.fallback{display:grid;place-items:center;height:100%;text-align:center;padding:20px;color:var(--mute)}
+.fallback a{color:var(--gold)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{padding:10px 12px;border-bottom:2px solid transparent;color:var(--mute);font-weight:500}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
+.tagin{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px}
+.tagin input{border:0;flex:1 1 120px;padding:5px;background:none}
+.tagin .chip{background:var(--card);display:inline-flex;align-items:center;gap:4px}
+.tagin .chip button{opacity:.6;font-size:15px;padding:0 2px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:var(--card);border-radius:10px;padding:10px 12px}
+.item .t{color:var(--gold);font-weight:600;font-size:13px;margin-right:6px}
+.item .when{color:var(--mute);font-size:12px}
+.item .acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.item p{margin:4px 0 0;white-space:pre-wrap}
+.clipnew{background:var(--card);border-radius:12px;padding:12px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inl{display:flex;gap:6px;align-items:center}
+.hint{color:var(--mute);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.link{color:var(--gold);text-decoration:underline;cursor:pointer}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
+#toast.show{opacity:1}
+.danger{color:#ff8a93}
+#filtBtn{display:none}
+@media(max-width:900px){
+ .wrap{grid-template-columns:1fr}
+ aside{position:static;max-height:none;display:none;background:var(--bg2);border-radius:14px;padding:4px 14px 14px}
+ aside.open{display:block}
+ #filtBtn{display:inline-block}
+ .det{grid-template-columns:1fr}
+}
+
+/* nav & training */
+.nav{max-width:1400px;margin:auto;display:flex;gap:4px;padding:0 16px;overflow-x:auto}
+.nav a{padding:10px 14px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.nav a.on{color:var(--ink);border-color:var(--acc)}
+body:not(.lib) #q,body:not(.lib) #filtBtn,body:not(.lib) #addBtn{display:none}
+.view{max-width:1400px;margin:auto;padding:20px 16px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center;background:linear-gradient(120deg,#3a1420,#251d2a 70%);border-radius:20px;padding:24px;margin-bottom:22px}
+.hero h1{font-size:clamp(28px,4vw,44px)}
+.big{font:700 56px/1 Outfit,sans-serif;color:var(--gold)}
+.pbars{display:flex;flex-direction:column;gap:7px}
+.pb{display:grid;grid-template-columns:118px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.pb .tr{height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;display:flex}
+.pb .tr i{display:block;height:100%}
+.pb b{text-align:right;font-weight:600}
+.s1{background:#7a6a86}.s2{background:var(--gold)}.s3{background:var(--acc)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.fbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.fbar input{max-width:320px}
+.fbar select{width:auto}
+.dance{margin-bottom:28px}
+.dance h2{font-size:24px;display:flex;gap:12px;align-items:center;margin-bottom:10px;scroll-margin-top:130px}
+.dance h2 small{font:14px Inter;color:var(--mute)}
+.dance h2 .tr{flex:1;max-width:240px;height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;display:flex}
+.dance h2 .tr i{height:100%}
+.figs{background:var(--card);border-radius:14px;overflow:hidden}
+.fig{border-top:1px solid var(--line)}
+.fig:first-child{border-top:0}
+.frow{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer}
+.frow:hover{background:rgba(255,255,255,.03)}
+.frow .nm{flex:1}
+.frow .nm small{color:var(--mute);margin-left:6px;font-size:12px}
+.frow .ic{color:var(--mute);font-size:12px;white-space:nowrap}
+.st{display:flex;gap:3px}
+.st button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--mute)}
+.st button.on.v1{background:#7a6a86;color:#fff;border-color:#7a6a86}
+.st button.on.v2{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.st button.on.v3{background:var(--acc);color:#fff;border-color:var(--acc)}
+.fed{padding:4px 12px 14px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.mat{display:flex;gap:8px;align-items:center;background:var(--bg2);border-radius:8px;padding:6px;margin-top:6px}
+.mat img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:5px;background:#000}
+.mat span{flex:1;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:700 34px/1.1 Outfit,sans-serif}
+.stat span{color:var(--mute);font-size:13px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.day{background:var(--card);border-radius:12px;padding:8px;min-height:110px;display:flex;flex-direction:column;gap:5px}
+.day.today{box-shadow:inset 0 0 0 2px var(--acc)}
+.day h4{margin:0;font-size:12px;color:var(--mute);font-weight:600}
+.day h4 b{color:var(--ink);font-size:16px;margin-left:4px}
+.ev{background:var(--bg2);border-left:3px solid var(--gold);border-radius:6px;padding:4px 6px;font-size:12px;cursor:pointer;text-align:left;width:100%}
+.ev.done{border-color:#5fd49a;opacity:.75}
+.day .addd{margin-top:auto;color:var(--mute);font-size:20px;border-radius:6px}
+.day .addd:hover{background:var(--bg2)}
+.sess{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.sess.done{border-left:4px solid #5fd49a}
+.sess h3{font-size:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.picker{max-height:260px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px}
+.picker label{display:flex;gap:8px;align-items:center;padding:4px 6px;font-size:14px;border-radius:6px;cursor:pointer}
+.picker label:hover{background:var(--card)}
+.picker input{width:auto}
+.picker h5{margin:8px 6px 2px;color:var(--gold);font-size:12px}
+.stars button{font-size:24px;color:var(--line)}
+.stars button.on{color:var(--gold)}
+.src{font-size:12px;color:var(--mute);margin-top:30px}
+.src a{color:var(--mute)}
+@media(max-width:900px){.hero,.cols,.fed{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.week .day:nth-child(n){min-height:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="17" cy="5" r="3" fill="#ff4f5e"/><path d="M17 9l-3 8 5 4-2 9M14 17l-6 4M17 11l7-3" stroke="#f0b94d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tańco<b>teka</b></span></div>
+ <input id="q" type="search" placeholder="Szukaj: tytuł, opis, instruktor, komentarz…">
+ <button class="btn" id="filtBtn">Filtry</button>
+ <button class="btn" id="moreBtn">Import / kopia</button>
+ <button class="btn pri" id="addBtn">+ Dodaj film</button>
+</div>
+<nav class="nav"><a href="#biblioteka" data-view="lib">Biblioteka</a><a href="#figury" data-view="fig">Figury PTT</a><a href="#plan" data-view="plan">Plan treningów</a></nav>
+</header>
+<div id="vFig" class="view" hidden></div>
+<div id="vPlan" class="view" hidden></div>
+
+<div class="wrap" id="vLib">
+ <aside id="side"></aside>
+ <main>
+  <div class="bar">
+   <span class="count" id="count"></span>
+   <div class="seg" id="kindSeg"><button data-k="all">Wszystko</button><button data-k="video">Filmy</button><button data-k="clip">Wycinki</button></div>
+   <select id="groupBy" aria-label="Grupuj"><option value="">Bez grupowania</option><option value="style">Grupuj: styl</option><option value="instructor">Grupuj: instruktor</option><option value="collection">Grupuj: kolekcja</option></select>
+   <select id="sort" aria-label="Sortuj"><option value="new">Najnowsze</option><option value="old">Najstarsze</option><option value="az">A–Z</option><option value="seen">Ostatnio oglądane</option></select>
+  </div>
+  <div id="list"></div>
+ </main>
+</div>
+
+<!-- Add dialog -->
+<dialog id="addDlg" class="small">
+ <div class="mhead"><h2>Dodaj filmy</h2><button class="x" data-close>&times;</button></div>
+ <form class="mbody" id="addForm">
+  <label class="f" for="addUrls">Link(i) do YouTube — jeden lub wiele, każdy w nowej linii</label>
+  <textarea id="addUrls" rows="4" placeholder="https://www.youtube.com/watch?v=…"></textarea>
+  <div class="two">
+   <div><label class="f" for="addStyle">Styl (opcjonalnie)</label><input id="addStyle" list="dlStyles" placeholder="np. Cha-cha"></div>
+   <div><label class="f" for="addInstr">Instruktor (opcjonalnie)</label><input id="addInstr" list="dlInstr" placeholder="np. Anna Kowalska"></div>
+  </div>
+  <label class="f" for="addColl">Kolekcja (opcjonalnie)</label><input id="addColl" list="dlColl" placeholder="np. Kurs zimowy">
+  <p class="hint">Tytuł i kanał pobiorą się automatycznie, a styl zgadnę z tytułu. Wszystko możesz potem zmienić.</p>
+  <div class="row" style="justify-content:flex-end"><button type="submit" class="btn pri">Dodaj</button></div>
+ </form>
+</dialog>
+
+<!-- Import dialog -->
+<dialog id="moreDlg" class="small">
+ <div class="mhead"><h2>Import i kopia zapasowa</h2><button class="x" data-close>&times;</button></div>
+ <div class="mbody">
+  <h3>Zakładki z Safari</h3>
+  <p class="hint">Na Macu w Safari: <b>Plik → Eksportuj → Zakładki…</b> Zapisany plik <i>Safari Bookmarks.html</i> wybierz poniżej. Wczytam tylko linki do YouTube, a nazwy folderów zamienię na kolekcje.</p>
+  <input type="file" id="bmFile" accept=".html,.htm,text/html">
+  <div id="bmPrev"></div>
+  <h3 style="margin-top:24px">Kopia zapasowa</h3>
+  <p class="hint">Dane są zapisane w tej przeglądarce. Zrób kopię, żeby przenieść je na inne urządzenie.</p>
+  <div class="row"><button class="btn" id="expBtn">Pobierz kopię (.json)</button><button class="btn" id="copyBtn">Kopiuj do schowka</button><label class="btn" for="impFile">Wczytaj kopię…</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+  <h3 style="margin-top:24px">Odśwież tytuły</h3>
+  <div class="row"><button class="btn" id="refetchBtn">Pobierz brakujące tytuły z YouTube</button></div>
+ </div>
+</dialog>
+
+<!-- Detail dialog -->
+<dialog id="detDlg">
+ <div class="mhead"><button class="x" id="favBtn" title="Ulubione" style="font-size:22px">☆</button><h2 id="detTitle"></h2><button class="x" data-close>&times;</button></div>
+ <div class="mbody">
+  <div class="det">
+   <div>
+    <div class="player" id="playerBox"><div id="yt"></div></div>
+    <div class="ctl" id="ctl"></div>
+   </div>
+   <div id="panel"></div>
+  </div>
+ </div>
+</dialog>
+
+
+<!-- Session dialog -->
+<dialog id="sesDlg">
+ <div class="mhead"><h2 id="sesTitle">Trening</h2><button class="x" data-close>&times;</button></div>
+ <form class="mbody" id="sesForm">
+  <div class="cols">
+   <div>
+    <div class="two"><div><label class="f" for="sDate">Data</label><input type="date" id="sDate" required></div><div><label class="f" for="sTime">Godzina</label><input type="time" id="sTime"></div></div>
+    <div class="two"><div><label class="f" for="sDur">Czas (min)</label><input type="number" id="sDur" min="5" step="5" value="60"></div><div><label class="f" for="sType">Rodzaj</label><select id="sType"><option>Trening własny</option><option>Lekcja indywidualna</option><option>Zajęcia grupowe</option><option>Turniej</option><option>Inne</option></select></div></div>
+    <label class="f" for="sWho">Z kim / instruktor</label><input id="sWho" list="dlInstr" placeholder="opcjonalnie">
+    <label class="f">Tańce</label><div class="chips" id="sDances"></div>
+    <label class="f" for="sGoal">Cel / plan</label><textarea id="sGoal" rows="3" placeholder="Np. czyste hokejki, praca stóp w samba walks"></textarea>
+    <div id="sDoneBox">
+     <label class="f"><input type="checkbox" id="sDone" style="width:auto"> Trening odbyty</label>
+     <div id="sAfter"><label class="f">Ocena</label><div class="stars" id="sRate"></div>
+     <label class="f" for="sNotes">Notatki po treningu</label><textarea id="sNotes" rows="3" placeholder="Co poszło dobrze, co poprawić…"></textarea></div>
+    </div>
+   </div>
+   <div>
+    <label class="f">Figury do pracy <span id="sFigCount"></span></label>
+    <div class="row" style="margin-bottom:6px"><button type="button" class="btn sm" id="sSuggest">+ Dodaj figury „w nauce”</button><button type="button" class="btn sm" id="sClearF">Wyczyść</button></div>
+    <input id="sFigQ" placeholder="Filtruj figury…" style="margin-bottom:6px">
+    <div class="picker" id="sFigs"></div>
+   </div>
+  </div>
+  <div class="row" style="margin-top:16px"><button type="button" class="btn sm danger" id="sDel">Usuń</button><button type="button" class="btn sm" id="sDup">Duplikuj na za tydzień</button><button class="btn pri" style="margin-left:auto">Zapisz</button></div>
+ </form>
+</dialog>
+<datalist id="dlStyles"></datalist><datalist id="dlInstr"></datalist><datalist id="dlColl"></datalist>
+<div id="toast"></div>
+<script type="text/plain" id="figdata">
+# Repertuar BASIC PTT – klasy F, E, D (Wykaz Figur, Uchwała ZG PTT nr 66/2015, obowiązuje od 01.09.2015)
+# Źródło: https://taniec.pl/wp-content/uploads/2024/12/wykaz_figur_-obowiazujacy_od_01.09.2015r.pdf
+# Format: figura | źródło | rozliczenie alternatywne
+@WA Walc angielski
+Back Whisk | H, I
+Backward Lock Step (Back Lock) | H, I
+Chasse from Promenade Position | H, I
+Closed Wing | H, I
+Contra Check | H, I
+Cross Hesitation after Open Impetus Turn (Open Impetus and Cross Hesitation) | H, I
+Double Reverse Spin | H, I | 12&3, 123&
+Drag Hesitation | H, I
+Fallaway Natural Turn | H
+Fallaway Reverse and Slip Pivot | H, I | 12&3, 123&, 1&23, 1231
+Fallaway Whisk (after 1–3 Natural Turn) | H, I
+Forward Lock Step | H
+Hesitation Change | H, I
+Hover Corté | I | 123, 123123
+Impetus Turn (Closed) | H
+Left Whisk | H, I | 123, 1
+LF Closed Change (Reverse to Natural) | H, I
+Natural Spin Turn | H, I
+Natural Turn | H, I
+Open Impetus Turn | H, I
+Open Telemark and Wing | H, I
+Open Telemark into Cross Hesitation (Open Telemark and Cross Hesitation) | H, I
+Outside Change | H, I
+Outside Spin | H, I
+Passing Natural Turn (from PP) | H
+Progressive Chasse | H
+Progressive Chasse to Right | H, I
+Quick Natural Spin Turn | H
+Quick Natural Weave from PP (Running Weave) | H
+Quick Wing | H
+Reverse Corte | H, I
+Reverse Pivot | H, I | &, 1, 2, 3
+Reverse Turn | H, I
+RF Closed Change (Natural to Reverse) | H, I
+Running Cross Chasse | H
+Running Finish | H
+Running Spin Turn | H
+Telemark (Closed Telemark) | H, I
+Turning Lock | H, I
+Turning Lock to Right | H, I
+Underturned Outside Spin | H, I
+Weave from PP (after Open Impetus Turn) | H, I
+Weave from PP (after Whisk) | H, I
+Weave in Waltz Time (Basic Weave) | H, I
+Whisk | H, I
+Wing Following Open Impetus Turn (Open Impetus and Wing) | H, I
+@T Tango
+Back Corté | H, I
+Back Open Promenade | H, I
+Back Whisk | H
+Basic Reverse Turn | H, I | QQSQQS, QQ&QQS
+Brush Tap | H, I
+Chase | H, I
+Closed Promenade | H, I
+Contra Check | I
+Drop (or Tilt) Oversway | H, I
+Fallaway Four Step | H, I
+Fallaway Promenade | H, I
+Fallaway Reverse and Slip Pivot | H, I | QQQQ, QQS&
+Five Step | H, I | QQQQS, QQS&S
+Four Step | H, I
+Four Step Change | H, I | QQQQ, QQ&S
+Foxtrot Twist Turn in PP | H
+Mini Five Step | H
+Natural Promenade Turn | H, I
+Natural Promenade Turn to Rock Turn | H, I
+Natural Twist Turn | H, I
+Open Finish | I
+Open Promenade | H, I
+Open Reverse, Lady in Line (Closed Finish) | H, I
+Open Reverse, Lady Outside (Open Finish) | H, I
+Open Telemark | H | QQS, QQQ
+Outside Spin | H | QQS, &QQ
+Outside Swivel (after 1 and 2 of Rev. Turn) | H, I
+Outside Swivel (Turning Left) followed by steps 2 and 3 of Promenade Link (after Open Finish ended DW) | H, I
+Outside Swivel (Turning Left) followed by steps 2 and 3 of Promenade Link (after Open Promenade) | H, I
+Oversway | H, I
+Passing Natural Turn | H | QQS, &QQ
+(Natural) Rock Turn | H, I
+Progressive Link | H, I
+Progressive Side Step | H, I
+Progressive Side Step Reverse Turn | H, I
+Promenade Link | H, I
+Reverse Pivot | H
+Rock on Left Foot | H, I
+Rock on Right Foot | H, I
+Syncopated Reverse Turn | H
+Whisk | H
+@WW Walc wiedeński
+Closed Changes (Forwards and Backwards) | S-H, I
+Check from Reverse Fleckerl to Natural Fleckerl | I
+Contra Check | S-H, I
+Natural Fleckerl | S-H, I
+Natural Turn | S-H, I
+Reverse Fleckerl | S-H, I
+Reverse Turn | S-H, I
+@F Fokstrot
+Alternative Endings to The Extended Reverse Wave (OP on L side; With Hairpin Feather; Tipple Chasse to Open Impetus; At a corner) | H | SSQQQQ, SQQSSQQ, SSQQQQQQ
+Change of Direction | H
+Back Feather | H, I
+Back Whisk | H
+Bounce Fallaway with Weave Ending | I
+Closed Impetus and Feather Finish | I
+Curved Feather | H
+Curved Feather to Back Feather | I
+Curved Three Step | H
+Double Reverse Spin | H | SQ&Q, QQ&Q
+Double Top Spin | H
+Extended Reverse Wave | H
+Fallaway Reverse Slip Pivot | H, I | SQQQ, SQQS, SQQ&, SQ&Q, S&QQ, QQQQ
+Feather Step | H, I
+Hover Cross | H, I
+Hover Feather | H, I
+Hover Telemark | H, I
+Impetus Turn (Open) | H, I
+Natural Hover Telemark | H, I | SQQSQQ, S&SSQQ
+Natural Telemark | H, I
+Natural Turn | H, I
+Natural Twist Turn (with Natural Weave Ending / Closed Impetus and Feather Finish Ending / Open Impetus Ending) | H, I | SQ&QSQQ
+Natural Weave | H, I
+Natural Zig-Zag from PP | H, I
+Open Telemark Feather Ending | H, I
+Open Telemark Natural Turn Outside Swivel Feather Ending | H, I
+Outside Change | H
+Outside Spin | H | SQQ, &QQ
+Passing Natural Turn (from PP) | H
+Quick Natural Weave | H
+Quick Open Reverse | H | SQ&QQQ, Q&QSQQ
+Reverse Pivot | H | S, Q, &
+Reverse Turn | H, I
+Reverse Wave | H, I
+Telemark (Closed) | H, I
+Three Step | H
+Tipple Chasse | H
+Top Spin, Top Spin at a Corner (danced after a Feather Finish) | H, I
+Weave (after 1-4 Reverse Wave) (Basic Weave) | H, I
+Weave from PP (after Open Impetus) | H
+Whisk | H
+@Q Quickstep
+Back Whisk | H
+Backward Lock Step (Back Lock) | H, I
+Change of Direction | H, I
+Chasse Reverse Turn | H, I
+Closed Impetus | H, I
+Closed Telemark | H, I | SSS, SQQ, QQS
+Cross Chasse | H, I
+Cross Swivel | H, I
+Curved Feather | H
+Double Reverse Spin | H, I
+Fallaway Reverse and Slip Pivot | H
+Fish–Tail | H, I
+Forward Lock (Step) | H, I
+Four Quick Run | H, I
+Hover Corté | H
+Natural Pivot Turn | H, I
+Natural Spin Turn | H, I
+Natural Turn (at a Corner) | H, I
+Natural Turn Back Lock Running Finish | H, I
+Natural Turn with Hesitation | H, I
+Open Impetus | H
+Open Telemark | H
+Outside Change | H
+Outside Spin | H | SSS, &QQ
+Passing Natural Turn (from PP) | H
+Progressive Chasse | H, I
+Progressive Chasse to Right | H, I
+Quarter Turn to Left (Heel Pivot) | H, I
+Quarter Turn to Right | H, I
+Quick Open Reverse | H, I
+Reverse Pivot | H, I | S, Q, &
+Rumba Cross (after 1-5 of Nat. Turn ended facing LOD) | H, I
+Running Cross Chasse | H
+Running Finish | H, I | SQQ, QQS
+Running Right Turn | H, I | SQQSSSSQQS, SQQSSQQSQQ
+Running Spin Turn | H
+Six Quick Run | H
+Tipple Chasse to Right (after 1-3 Nat. Turn at a Corner) | H, I
+Tipple Chasse to Right (after step 4 of a Back Lock) (along side of room) | H, I
+Tipple Chasse to the Left | H
+Tipsy Followed by 2-4 of Forward Lock Step | H
+Tipsy to L | I
+Tipsy to R | I
+Turning Lock to Right | H | QQQQ, QQSS
+Underturned Tipple Chasse to Right | I
+V-6 (after 1-3 of Nat. Turn) | H, I
+Whisk | H
+Zig-Zag Back Lock Running Finish | H, I
+@S Samba
+Argentine Crosses (Development: Underarm Turn) | I, S, SU
+Backward Rocks (on RF and LF) | I, L, S
+Bota Fogos to PP and CPP (Promenade Botafogos) | I, L, S
+Carioca Runs | L
+Closed Rocks (on RF and LF) | I, L, S
+Closed Volta | I, SU
+Contra Bota Fogos (Development: Hand Changes) | I, L, S
+Corta Jaca | I, L, S | SQQQQQQSQQQQQQQQQQ
+Criss Cross Bota Fogos (Shadow Bota Fogos) | I, S
+Criss Cross Voltas (Travelling Voltas to R and L) | I, L, S
+Cruzado Walks and Locks (in Shadow Position) | L, S
+Drag | L
+Foot Changes (8 methods / 4 methods) | I, S, L
+Maypole (Continuous Volta Spot Turn to R and L) | I, L, SU
+Natural Basic Movement (Alternative) | I, L, S | 12, 1&2
+Natural Roll | I, L, S
+Open Rocks (to R and L) | I, L, S
+Outside Basic Movement | I, SU | 12, 1&2
+Plait | I, L, S
+Progressive Basic Movement | I, L, S | 12, 1&2
+Promenade and Counter Promenade Runs | L, S
+Reverse Basic Movement | I, L, S | 12, 1&2
+Reverse Roll | S
+Reverse Turn | I, L, S | 1&2, SQQ
+Rhythm Bounce (on LF and RF) | S, SU
+Rolling of the Arm | I, S, SU | 1&2, 123, 1&2/QQQQ
+Roundabout (to R and L) | I, L, SU
+Samba Locks: in Open PP, in Open CPP | S, L, SU
+Samba Walks in PP Position (RF and LF) (Promenade Samba Walks) | I, L, S
+Samba Walks in Right Shadow Position | I, L, S
+Shadow Travelling Volta | S
+Shadow Circular Volta (to R and L) | I, L, S
+Side Basic Movement | S | 12, 1&2
+Side Samba Chasse | L
+Side Samba Walk | I, L, S
+Simple Volta to R or L | SU
+Solo Spot Volta | I, S
+Stationary Samba Walk | I, L, S
+Three Step Turn | L, S, SU
+Travelling Bota Fogos Back | I, S
+Travelling Bota Fogos Forward | I, S
+Travelling Bota Fogos Forward in Right Shadow Position | I, S
+Volta Movement (Travelling, Circular, Spot, Development (Slow), Dropped) | I, S, L
+Whisk to Right and Left (Underarm Turn – Volta Spot Turn to R and L for Lady) | I, L, S
+@CC Cha-cha
+Advanced Hip Twist (Developments: Press Line, RH Hold) | I, C
+Aida (Development: following Curl, Spiral) | I, L, C
+Aida (4 Endings) (Fallaway; Development: following Curl) | I, C, L
+Alemana (Development: R to R Hand Hold) | I, L, C
+Chase | C
+Close Hip Twist Spiral (Development: Open Hip Twist Spiral) | I, L, C
+Closed Basic (Closed Basic Movement) | L, I, C
+Closed Hip Twist | I, C
+Closed Hip Twist (Basic) | L, SU
+Closed Hip Twist (Advanced) | L, SU
+Cross Basic | I, L, C
+Cross Basic (Development: with Spiral) | I, L, C | 234&1, guapacha
+Cuban Breaks (L Foot, R Foot, Split) | I, L, C
+Cuban Rocks | I, L, C
+Fan (Fan Development) | I, L, C | 234&1, guapacha (6-10)
+Follow My Leader | I, L, C
+Foot Changes (7 methods I / 4 methods C / 3 methods L) | I, C, L
+Hand to Hand (To Right and Left SP) | I, L, R
+Hockey Stick | I, L, C
+Natural Opening Out Movement (Opening Out to Right) | I, C, SU
+Natural Top (Development: Underarm Turn) | I, L, C
+New York (To LSP or RSP) (Check from OCPP or OPP) | I, L, C
+Open Basic (Open Basic Movement) | L, I, C
+Open Hip Twist | I, L, C
+Opening Out from Reverse Top | I, C, SU
+Reverse Top | I, C, SU
+Shoulder to Shoulder (Left Side and Right Side) (Development) | I, L, C
+Side Steps (To Left or Right) | I, SU
+Spiral Turns (Spiral, Curl and Rope Spinning) | I, L, C
+Spot Turns to L or R (Including Switch and Underarm Turns) (Developments) | I, L, C
+Sweetheart | I, C, SU
+Syncopated Open Hip Twist | L
+The Cha Cha Cha Chasse and alternatives (Chasse, Compact Chasse, Forward/Backward Lock, Forward and Backwards Run, Ronde Chasse, Hip Twist Chasse, Slip Chasse, 1-3 Cuban Break) | L, I, C
+The Cha Cha Cha Chasse and alternatives (Runaway Chasse) | C
+There and Back | C
+Three Cha Cha Chas | I, L, R
+Time Steps (Basic in Place, Side Basic) | L, I, C, SU | 234&1, guapacha
+Turkish Towel | I, C
+@R Rumba
+Advanced Opening Out Movement | L
+Aida (4 Endings) (Fallaway; Development: following Curl) | I, R, L
+Alemana | I, L, R
+Alemana (Development: R to R Hand Hold) | I, L, R
+Basic Movements (Closed, Open, In Place and Alternative) (Developments) | I, L
+Closed Hip Twist | I, L, R
+Cuban Rocks, Syncopated Cuban Rocks | I, L, R
+Cucarachas (LF and RF) | I, L, R
+Fan | L
+Fan Development | I, R | 2341, &341 (4-6)
+Fencing (Spin Endings) | I, SU, R
+Hand to Hand (To Right and Left SP) | I, L, R
+Hip Twists (Advanced, Continuous and Circular) (Continuous Circular Hip Twist) | I, L, R
+Hockey Stick | I, L, R
+Natural Opening Out Movement | I, R
+Natural Top (Development: Underarm Turn) | I, L, R
+New York (To LSP or RSP) (Check from OCPP or OPP) | I, L, R
+Open Hip Twist | I, L, R
+Opening Out from Reverse Top | I, SU, R
+Opening Out to Right and Left | I, L, R
+Progressive Walks Forward in Right Shadow Position (Kiki Walks) | I, L, R
+Progressive Walks Forward or Backward | I, L, R
+Reverse Top | I, L, R
+Runaway Alemana | L
+Shoulder to Shoulder (Left Side and Right Side) Development | R, SU
+Side Steps (To Left or Right) | I, R, SU
+Sliding Doors (Development: Alternative Hold) | I, L, R
+Spiral Turns (Spiral, Curl and Rope Spinning) (Developments: Kiki Walks) | I, L, R
+Spiral Turns Developments (Kiki Walks) | R
+Spot Turns to L or R (Including Switch and Underarm Turns) (Developments) | I, L, R
+Syncopated Cuban Rocks | I, L, R
+Syncopated Open Hip Twist | L
+Three Alemanas (Development: knee flexed) | I, L, R
+Three Threes (Three Threes with Fan Endings) | I, SU, R | 2341, &341 (4-6)
+@PD Paso doble
+Additional „Endings” to Chasse Cape (Type of Counter Promenade Close and Chasse; Syncopated Chasse; Lady's Spin to R) | P
+Alternative Entries to PP | L
+Appel | I, L, P | &
+Banderillas | I, L, P
+Basic Movement | I, L, P
+Chasse Cape (Development: Outside Turn) | I, L, P
+Chasses to Right or Left (Elevation; Syncopated Chasse) | I, L, P
+Coup de Pique (Couplet, Syncopated, alternative methods) | I, L, P
+Deplacement (Attack) | I, L, P
+Drag | P, SU
+Ecart (Fallaway Whisk) | I, L, P
+Endings to Syncopated Separation (2-4 Attack and Sur Place; Syncopated Chasse to Right; Drag) | I, P
+Fallaway Ending to Separation (Separation to Fallaway Whisk) | I, P, SU
+Fallaway Reverse (Turn) | I, L, P
+Flamenco Taps | I, L, P | 12&34, 1&2&34
+Fregolina (Farol) | I, P, SU
+Grand Circle | I, L, P
+Huit (Cape) | I, L, P
+La Passe | I, L, P
+Left Foot Variation | I, L, P
+Open Telemark | I, L, P, SU
+Promenade | P, L
+Promenade and Counter Promenade (Promenades) | I, L, P
+Promenade Link (Promenade Close) | I, P, L
+Separation | I, L, P
+Separation with Lady's Caping Walks | P
+Separation with Lady's Caping Walks (to Fallaway Whisk) | SU
+Sixteen | I, L, P
+Spanish Lines (in Inverted PP and Inverted CPP) | I, L, P
+Sur Place | I, L, P | 1, &
+Syncopated Separation | I, L, P
+Travelling Spins from CPP (Development: Double Spin) | I, L, P | 12121212&2&12, 12121&21&21212
+Travelling Spins from PP (Double Spin) | I, L, P | 1212&1&212
+Twist Turn | L, P
+Twists | I, L, P
+@JV Jive
+American Spin | I, L, J
+Ball Change | I, L, J
+Ball Change – with Flick or Hesitation | I, L, J, SU
+Basic in Fallaway (Fallaway Rock) (Development) | L, J, I
+Basic in Place | I, L, J
+Break (Advanced Link) | I, J, SU
+Catapult | J
+Change of Hands Behind Back | I, L, J
+Change of Place L to R | I, L, J
+Change of Place L to R Development (Overturned) | I, L, J
+Change of Place R to L | I, L, J
+Change of Place R to L Development (Double Spin) | I, L, J
+Chicken Walks | I, L, J | QQQQ, SSSS, SSQQQQ
+Chugging | J
+Curly Whip | I, L, J
+Fallaway Throwaway (Overturned Fallaway Throwaway) | I, L, J
+Fallaway Throwaway Development | I, L, J
+Fallaway Throwaway Overturned Fallaway Throwaway Development | I, L, J
+Flicks into Break | SU
+Hip Bump (Left Shoulder Shove) | J, SU
+Link | I
+Link (Link Rock) | I, L, J
+Miami Special | J
+Mooch | J
+Mooch Development ("Boppy" Hops Flick Cross action) |  | &Q&Q&Q&Q, &QQ&QQ
+Promenade Walks (Slow and Quick) (Development: Merengue) | I, L, J | Q&Q, QQ
+Reverse Whip | I, L, J
+Rolling of the Arm (Spin Ending to Rolling of the Arm) | I, L, J
+Shoulder Spin | J
+Simple Spin | I, J, SU
+Spanish Arms (Spin Ending to Spanish Arms) | I, L, J
+Stalking Walks, Flicks and Break (Flicks into Break) | I, J
+Stop and Go | I, L, J
+The Laird Break | L
+Toe Heel Swivels | I, J, SU | QQQQQQ, QQSQQS
+Whip (Double Cross Whip) | I, L, J
+Whip Throwaway | I, L, J
+Windmill | I, L, J
+</script>
+
+<script>
+{
+const KEY='tancoteka.v1';
+const STYLES=[['Cha-cha',/cha[\s-]?cha/i],['Rumba',/rumba/i],['Samba',/samba/i],['Jive',/jive/i],['Paso doble',/paso/i],['Walc angielski',/(slow|angielski|english)\s*walt?c|walc\s*angielski|slow\s*waltz/i],['Walc wiedeński',/wiede|viennese/i],['Tango',/tango(?!.*argent)/i],['Tango argentyńskie',/argentin|argenty/i],['Foxtrot',/fox\s*trot|slow\s*fox|foxtrot/i],['Quickstep',/quick\s*step/i],['Salsa',/salsa/i],['Bachata',/bachata/i],['Kizomba',/kizomba/i],['Zouk',/zouk/i],['West Coast Swing',/west\s*coast|wcs\b/i],['Lindy hop',/lindy/i],['Disco fox',/disco\s*fox/i]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=s=>{s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+const parseT=v=>{v=String(v).trim();if(!v)return null;const p=v.split(':').map(Number);if(p.some(isNaN))return null;return p.reduce((a,b)=>a*60+b,0)};
+const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const ytId=u=>{u=String(u).trim();let m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/|youtube-nocookie\.com\/embed\/)([\w-]{11})/);if(m)return m[1];if(/^[\w-]{11}$/.test(u))return u;return null};
+const ytStart=u=>{const m=String(u).match(/[?&#](?:t|start)=([\dhms]+)/);if(!m)return 0;const v=m[1];if(/^\d+$/.test(v))return+v;const g=k=>+(v.match(new RegExp('(\\d+)'+k))||[0,0])[1];return g('h')*3600+g('m')*60+g('s')};
+const guessStyles=t=>STYLES.filter(([,r])=>r.test(t)).map(([n])=>n);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)};
+const ago=ts=>new Date(ts).toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
+
+/* ---------- data ---------- */
+let db={videos:[],clips:[]};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.videos)db=d}catch(e){}
+db.clips||=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Nie udało się zapisać w przeglądarce')}};
+const V=id=>db.videos.find(v=>v.id===id);
+const C=id=>db.clips.find(c=>c.id===id);
+const norm=v=>Object.assign({styles:[],instructors:[],collections:[],comments:[],desc:'',fav:false},v);
+db.videos=db.videos.map(norm);db.clips=db.clips.map(c=>Object.assign({collections:[],comments:[],desc:'',fav:false},c));
+
+async function meta(id){
+ const u=encodeURIComponent('https://www.youtube.com/watch?v='+id);
+ for(const ep of[`https://www.youtube.com/oembed?format=json&url=${u}`,`https://noembed.com/embed?url=${u}`]){
+  try{const r=await fetch(ep);if(!r.ok)continue;const j=await r.json();if(j.title)return{title:j.title,author:j.author_name||''}}catch(e){}
+ }
+ return null;
+}
+async function fillMeta(v){
+ const m=await meta(v.ytId);if(!m)return;
+ v.origTitle=m.title;v.channel=m.author;
+ if(!v.title||v.title===v.ytId)v.title=m.title;
+ if(!v.styles.length)v.styles=guessStyles(m.title);
+ save();render();
+}
+function addVideo(url,o={}){
+ const id=ytId(url);if(!id)return null;
+ if(db.videos.some(v=>v.ytId===id))return'dup';
+ const v=norm({id:uid(),ytId:id,url:'https://www.youtube.com/watch?v='+id,title:o.title||'',added:Date.now(),
+  styles:o.styles||[],instructors:o.instructors||[],collections:o.collections||[]});
+ if(v.title)v.styles=v.styles.length?v.styles:guessStyles(v.title);
+ db.videos.unshift(v);fillMeta(v);return v;
+}
+
+/* ---------- filters & listing ---------- */
+let F={q:'',kind:'all',styles:new Set,instructors:new Set,collections:new Set,fav:false,sort:'new',group:''};
+try{const s=JSON.parse(localStorage.getItem(KEY+'.ui'));if(s){F.kind=s.kind||'all';F.sort=s.sort||'new';F.group=s.group||''}}catch(e){}
+const saveUi=()=>{try{localStorage.setItem(KEY+'.ui',JSON.stringify({kind:F.kind,sort:F.sort,group:F.group}))}catch(e){}};
+
+const itemOf=x=>{ // unify videos & clips
+ if(x.videoId){const v=V(x.videoId)||norm({});return{type:'clip',o:x,v,title:x.title||('Wycinek: '+(v.title||'')),desc:x.desc,styles:v.styles,instructors:v.instructors,collections:[...new Set([...x.collections,...v.collections])],fav:x.fav,added:x.added,seen:x.seen||0,ytId:v.ytId,comments:x.comments}}
+ return{type:'video',o:x,v:x,title:x.title||x.origTitle||'Bez tytułu',desc:x.desc,styles:x.styles,instructors:x.instructors,collections:x.collections,fav:x.fav,added:x.added,seen:x.seen||0,ytId:x.ytId,comments:x.comments}
+};
+function allItems(){return[...db.videos.map(itemOf),...db.clips.filter(c=>V(c.videoId)).map(itemOf)]}
+function filtered(){
+ const words=F.q.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').split(/\s+/).filter(Boolean);
+ let a=allItems().filter(i=>{
+  if(F.kind!=='all'&&i.type!==F.kind)return false;
+  if(F.fav&&!i.fav)return false;
+  for(const[k,s]of[['styles',F.styles],['instructors',F.instructors],['collections',F.collections]])if(s.size&&!i[k].some(x=>s.has(x)))return false;
+  if(words.length){
+   const hay=[i.title,i.desc,i.v.origTitle,i.v.channel,...i.styles,...i.instructors,...i.collections,...i.comments.map(c=>c.text),...(i.type==='video'?db.clips.filter(c=>c.videoId===i.o.id).map(c=>c.title+' '+c.desc):[])].join(' ').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+   if(!words.every(w=>hay.includes(w)))return false;
+  }
+  return true});
+ const s={new:(x,y)=>y.added-x.added,old:(x,y)=>x.added-y.added,az:(x,y)=>x.title.localeCompare(y.title,'pl'),seen:(x,y)=>y.seen-x.seen}[F.sort];
+ return a.sort(s);
+}
+const counts=k=>{const m=new Map;for(const i of allItems())for(const x of i[k])m.set(x,(m.get(x)||0)+1);return[...m].sort((a,b)=>a[0].localeCompare(b[0],'pl'))};
+
+function card(i){
+ const o=i.o;const badge=i.type==='clip'?`${fmt(o.start)}–${fmt(o.end)}`:'';
+ return`<article class="card" data-open="${i.type}:${esc(o.id)}" tabindex="0">
+  <div class="thumb" style="background-image:url('${thumb(esc(i.ytId))}')">
+   ${i.type==='clip'?'<span class="kind">✂ Wycinek</span>':''}${i.fav?'<span class="fav">★</span>':''}${badge?`<span class="badge">${badge}</span>`:''}
+  </div>
+  <div class="cbody"><h3>${esc(i.title)}</h3>${i.desc?`<p>${esc(i.desc)}</p>`:(i.type==='clip'?`<p>z: ${esc(i.v.title)}</p>`:'')}
+   <div class="meta">${i.styles.map(s=>`<span class="tag s">${esc(s)}</span>`).join('')}${i.instructors.map(s=>`<span class="tag i">${esc(s)}</span>`).join('')}${i.comments.length?`<span class="tag">💬 ${i.comments.length}</span>`:''}${i.type==='video'&&db.clips.some(c=>c.videoId===o.id)?`<span class="tag">✂ ${db.clips.filter(c=>c.videoId===o.id).length}</span>`:''}</div>
+  </div></article>`;
+}
+function render(){
+ // sidebar
+ const sec=(t,k,set)=>{const c=counts(k);return c.length?`<h3>${t}</h3><div class="chips">${c.map(([n,x])=>`<button class="chip ${set.has(n)?'on':''}" data-f="${k}" data-v="${esc(n)}">${esc(n)}<small>${x}</small></button>`).join('')}</div>`:''};
+ const any=F.styles.size||F.instructors.size||F.collections.size||F.fav;
+ $('side').innerHTML=`<h3>Pokaż</h3><div class="chips"><button class="chip ${F.fav?'on':''}" data-fav>★ Ulubione</button>${any?'<button class="chip" data-clear>Wyczyść filtry</button>':''}</div>`
+  +sec('Styl tańca','styles',F.styles)+sec('Instruktor','instructors',F.instructors)+sec('Kolekcje','collections',F.collections);
+ for(const[id,k]of[['dlStyles','styles'],['dlInstr','instructors'],['dlColl','collections']]){const have=counts(k).map(x=>x[0]);const extra=k==='styles'?STYLES.map(s=>s[0]):[];$(id).innerHTML=[...new Set([...have,...extra])].map(n=>`<option value="${esc(n)}">`).join('')}
+ document.querySelectorAll('#kindSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===F.kind));
+ $('sort').value=F.sort;$('groupBy').value=F.group;
+ const items=filtered();
+ $('count').textContent=`${items.length} ${items.length===1?'pozycja':(items.length%10>=2&&items.length%10<=4&&(items.length%100<10||items.length%100>=20)?'pozycje':'pozycji')}`;
+ if(!db.videos.length){$('list').innerHTML=`<div class="empty"><h2>Twoja biblioteka tańca</h2><p>Wklej link do filmu z YouTube albo zaimportuj zakładki z Safari.<br>Potem nadaj własne tytuły, opisy, style i instruktorów, dodawaj komentarze i wycinaj fragmenty.</p><div class="row"><button class="btn pri" data-act="add">+ Dodaj film</button><button class="btn" data-act="import">Importuj zakładki Safari</button></div></div>`;return}
+ if(!items.length){$('list').innerHTML=`<div class="empty"><h2>Nic nie znaleziono</h2><p>Zmień wyszukiwanie lub filtry.</p></div>`;return}
+ if(!F.group){$('list').innerHTML=`<div class="grid">${items.map(card).join('')}</div>`;return}
+ const k={style:'styles',instructor:'instructors',collection:'collections'}[F.group];
+ const g=new Map;for(const i of items){const ks=i[k].length?i[k]:['— bez przypisania —'];for(const x of ks){if(!g.has(x))g.set(x,[]);g.get(x).push(i)}}
+ $('list').innerHTML=[...g].sort((a,b)=>a[0].startsWith('—')?1:b[0].startsWith('—')?-1:a[0].localeCompare(b[0],'pl')).map(([n,a])=>`<section class="group"><h2>${esc(n)}<small>${a.length}</small></h2><div class="grid">${a.map(card).join('')}</div></section>`).join('');
+}
+
+/* ---------- player ---------- */
+let player=null,loop=null,ytApi=null,rate=1,tick=null;
+const ytReady=()=>ytApi||(ytApi=new Promise((res,rej)=>{if(window.YT&&YT.Player)return res();window.onYouTubeIframeAPIReady=res;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=rej;document.head.append(s);setTimeout(()=>rej('timeout'),12000)}));
+async function mountPlayer(id,start=0){
+ stopPlayer();$('playerBox').innerHTML='<div id="yt"></div>';
+ const fb=`<div class="fallback"><div>Nie mogę odtworzyć filmu tutaj.<br>${location.protocol==='file:'?'Otwórz aplikację przez adres http(s) (patrz instrukcja) — YouTube nie działa z pliku lokalnego.<br>':''}<a href="https://www.youtube.com/watch?v=${esc(id)}&t=${Math.floor(start)}s" target="_blank" rel="noopener">Otwórz na YouTube ↗</a></div></div>`;
+ try{await ytReady()}catch(e){$('playerBox').innerHTML=fb;return}
+ player=new YT.Player('yt',{videoId:id,playerVars:{start:Math.floor(start),rel:0,playsinline:1,modestbranding:1},events:{onReady:e=>{e.target.setPlaybackRate(rate)},onError:()=>{$('playerBox').innerHTML=fb;player=null}}});
+ tick=setInterval(()=>{if(!player?.getCurrentTime)return;const t=player.getCurrentTime();if(loop&&(t>=loop[1]||t<loop[0]-1))player.seekTo(loop[0],true);const n=$('nowT');if(n)n.textContent=fmt(t)},250);
+}
+function stopPlayer(){clearInterval(tick);loop=null;try{player?.destroy()}catch(e){}player=null}
+const now=()=>player?.getCurrentTime?player.getCurrentTime():0;
+const seek=t=>{if(player?.seekTo){player.seekTo(t,true);player.playVideo()}};
+function playRange(a,b){loop=[a,b];seek(a);renderCtl()}
+function renderCtl(){
+ $('ctl').innerHTML=`<span>Tempo</span>${[.25,.5,.75,1].map(r=>`<button class="btn sm ${rate===r?'on':''}" data-rate="${r}">${r===1?'1×':r+'×'}</button>`).join('')}
+  <button class="btn sm ${$('playerBox').classList.contains('mirror')?'on':''}" data-mirror title="Odbicie lustrzane – łatwiej powtarzać kroki">⇋ Lustro</button>
+  <button class="btn sm" data-back>−5 s</button>
+  ${loop?`<button class="btn sm on" data-unloop>Pętla ${fmt(loop[0])}–${fmt(loop[1])} ✕</button>`:''}
+  <span style="margin-left:auto">⏱ <b id="nowT">0:00</b></span>`;
+}
+
+/* ---------- detail ---------- */
+let cur=null,tab='info';
+function openItem(type,id,t0){
+ const o=type==='clip'?C(id):V(id);if(!o)return;
+ cur={type,o};o.seen=Date.now();save();
+ tab=type==='clip'?'info':(tab==='clips'||tab==='comments'?tab:'info');
+ const v=type==='clip'?V(o.videoId):o;
+ $('detDlg').showModal();
+ mountPlayer(v.ytId,t0??(type==='clip'?o.start:0));
+ if(type==='clip')loop=[o.start,o.end];
+ renderCtl();renderDet();
+}
+function tagInput(id,arr,list){return`<div class="tagin" data-tags="${id}">${arr.map((x,n)=>`<span class="chip">${esc(x)}<button type="button" data-rmtag="${id}" data-n="${n}" aria-label="Usuń">×</button></span>`).join('')}<input list="${list}" data-addtag="${id}" placeholder="dodaj i Enter"></div>`}
+function renderDet(){
+ const{type,o}=cur;const v=type==='clip'?V(o.videoId):o;const it=itemOf(o);
+ $('detTitle').textContent=it.title;$('favBtn').textContent=o.fav?'★':'☆';$('favBtn').style.color=o.fav?'var(--gold)':'';
+ const clips=type==='video'?db.clips.filter(c=>c.videoId===o.id).sort((a,b)=>a.start-b.start):[];
+ const tabs=[['info','Opis'],['comments',`Komentarze (${o.comments.length})`],...(type==='video'?[['clips',`Wycinki (${clips.length})`]]:[])];
+ let h=`<div class="tabs">${tabs.map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>`;
+ if(tab==='info'){
+  h+=`<label class="f" for="eTitle">Tytuł</label><input id="eTitle" data-edit="title" value="${esc(o.title)}" placeholder="${esc(it.title)}">
+  <label class="f" for="eDesc">Opis</label><textarea id="eDesc" data-edit="desc" rows="4" placeholder="Co tu jest? Np. podstawa, figury, na co uważać…">${esc(o.desc)}</textarea>`;
+  if(type==='clip'){
+   h+=`<label class="f">Fragment</label><div class="two"><div class="inl"><input id="eStart" value="${fmt(o.start)}" aria-label="Start"><button class="btn sm" data-setnow="eStart">teraz</button></div><div class="inl"><input id="eEnd" value="${fmt(o.end)}" aria-label="Koniec"><button class="btn sm" data-setnow="eEnd">teraz</button></div></div>
+   <div class="row" style="margin-top:8px"><button class="btn sm" data-saverange>Zapisz zakres</button><button class="btn sm" data-loopclip>▶ Odtwórz w pętli</button></div>
+   <label class="f">Kolekcje wycinka</label>${tagInput('collections',o.collections,'dlColl')}
+   <p class="hint" style="margin-top:14px">Z filmu: <span class="link" data-open="video:${esc(v.id)}">${esc(v.title)}</span> · styl i instruktor dziedziczone z filmu.</p>`;
+  }else{
+   h+=`<label class="f">Styl tańca</label>${tagInput('styles',o.styles,'dlStyles')}
+   <label class="f">Instruktor</label>${tagInput('instructors',o.instructors,'dlInstr')}
+   <label class="f">Kolekcje / grupy</label>${tagInput('collections',o.collections,'dlColl')}
+   <p class="hint" style="margin-top:14px">${o.origTitle?`Oryginalny tytuł: ${esc(o.origTitle)}<br>`:''}${o.channel?`Kanał: ${esc(o.channel)} ${o.instructors.includes(o.channel)?'':`<span class="link" data-chan>(dodaj jako instruktora)</span>`}<br>`:''}Dodano ${ago(o.added)} · <a class="link" href="${esc(o.url)}" target="_blank" rel="noopener">YouTube ↗</a></p>`;
+  }
+  {const key=type+':'+o.id;const lf=Object.entries(db.figs||{}).filter(([k,f])=>f.mat?.includes(key));if(lf.length)h+=`<label class="f">Podpięte figury</label><div class="chips">${lf.map(([k])=>`<a class="chip" href="#figury" data-close-det>${esc(k.replace('|',' · '))}</a>`).join('')}</div>`}
+  h+=`<div class="row" style="margin-top:18px"><button class="btn sm danger" data-del>Usuń ${type==='clip'?'wycinek':'film'}</button></div>`;
+ }
+ if(tab==='comments'){
+  h+=`<form id="cForm"><textarea id="cText" rows="3" placeholder="Twoja notatka…"></textarea><div class="row" style="margin-top:6px"><label class="hint"><input type="checkbox" id="cTime" checked style="width:auto"> przypnij do aktualnego czasu</label><button class="btn sm pri" style="margin-left:auto">Dodaj komentarz</button></div></form>
+  <div class="list" style="margin-top:14px">${o.comments.slice().sort((a,b)=>(a.t??-1)-(b.t??-1)||a.at-b.at).map(c=>`<div class="item">${c.t!=null?`<button class="t" data-seek="${c.t}">▶ ${fmt(c.t)}</button>`:''}<span class="when">${ago(c.at)}</span><p>${esc(c.text)}</p><div class="acts"><button class="btn sm" data-delc="${esc(c.id)}">Usuń</button></div></div>`).join('')||'<p class="hint">Brak komentarzy.</p>'}</div>`;
+ }
+ if(tab==='clips'){
+  h+=`<div class="clipnew"><b>Nowy wycinek</b><p class="hint" style="margin:4px 0 8px">Puść film i kliknij „Start” i „Koniec” w odpowiednich momentach.</p>
+   <div class="two"><div class="inl"><input id="nStart" placeholder="start 0:00" aria-label="Start"><button class="btn sm" data-setnow="nStart">Start</button></div><div class="inl"><input id="nEnd" placeholder="koniec" aria-label="Koniec"><button class="btn sm" data-setnow="nEnd">Koniec</button></div></div>
+   <input id="nTitle" placeholder="Nazwa, np. „Hokejka – liczenie”" style="margin-top:8px">
+   <textarea id="nDesc" rows="2" placeholder="Opis (opcjonalnie)" style="margin-top:8px;min-height:50px"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn sm" data-preview>▶ Podgląd</button><button class="btn sm pri" data-saveclip style="margin-left:auto">Zapisz wycinek</button></div></div>
+  <div class="list">${clips.map(c=>`<div class="item"><button class="t" data-range="${c.start},${c.end}">▶ ${fmt(c.start)}–${fmt(c.end)}</button><b>${esc(c.title||'Wycinek')}</b>${c.desc?`<p>${esc(c.desc)}</p>`:''}<div class="acts"><button class="btn sm" data-open="clip:${esc(c.id)}">Otwórz / edytuj</button></div></div>`).join('')||'<p class="hint">Brak wycinków.</p>'}</div>`;
+ }
+ $('panel').innerHTML=h;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-open],.link');if(!t)return;const d=t.dataset;
+ if(t.matches('[data-close]')){t.closest('dialog').close();return}
+ if(d.open){const[a,b]=d.open.split(':');if($('detDlg').open&&cur)stopPlayer();openItem(a,b);return}
+ if(d.act==='add'){openAdd();return}
+ if(d.act==='import'){$('moreDlg').showModal();return}
+ if(d.f){const s=F[d.f];s.has(d.v)?s.delete(d.v):s.add(d.v);render();return}
+ if('fav'in d){F.fav=!F.fav;render();return}
+ if('clear'in d){F.styles.clear();F.instructors.clear();F.collections.clear();F.fav=false;render();return}
+ if(d.k){F.kind=d.k;saveUi();render();return}
+ if(!cur)return;const o=cur.o;
+ if(d.tab){tab=d.tab;renderDet();return}
+ if(d.rate){rate=+d.rate;player?.setPlaybackRate?.(rate);renderCtl();return}
+ if('mirror'in d){$('playerBox').classList.toggle('mirror');renderCtl();return}
+ if('back'in d){seek(Math.max(0,now()-5));return}
+ if('unloop'in d){loop=null;renderCtl();return}
+ if(d.seek){loop=null;seek(+d.seek);renderCtl();return}
+ if(d.range){const[a,b]=d.range.split(',').map(Number);playRange(a,b);return}
+ if(d.setnow){$(d.setnow).value=fmt(now());return}
+ if(d.rmtag){o[d.rmtag].splice(+d.n,1);save();renderDet();render();return}
+ if('chan'in d){o.instructors.push(o.channel);save();renderDet();render();return}
+ if('preview'in d){const a=parseT($('nStart').value),b=parseT($('nEnd').value);if(a==null||b==null||b<=a)return toast('Ustaw poprawny start i koniec');playRange(a,b);return}
+ if('saveclip'in d){const a=parseT($('nStart').value),b=parseT($('nEnd').value);if(a==null||b==null||b<=a)return toast('Ustaw poprawny start i koniec');
+  db.clips.push({id:uid(),videoId:o.id,start:a,end:b,title:$('nTitle').value.trim()||`Fragment ${fmt(a)}`,desc:$('nDesc').value.trim(),collections:[],comments:[],fav:false,added:Date.now()});save();renderDet();render();toast('Zapisano wycinek');return}
+ if('saverange'in d){const a=parseT($('eStart').value),b=parseT($('eEnd').value);if(a==null||b==null||b<=a)return toast('Niepoprawny zakres');o.start=a;o.end=b;save();playRange(a,b);render();toast('Zapisano');return}
+ if('loopclip'in d){playRange(o.start,o.end);return}
+ if(d.delc){o.comments=o.comments.filter(c=>c.id!==d.delc);save();renderDet();render();return}
+ if('del'in d){
+  if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Na pewno? Kliknij ponownie';return}
+  if(cur.type==='clip')db.clips=db.clips.filter(c=>c.id!==o.id);else{db.videos=db.videos.filter(v=>v.id!==o.id);db.clips=db.clips.filter(c=>c.videoId!==o.id)}
+  save();$('detDlg').close();render();toast('Usunięto');return}
+});
+$('favBtn').onclick=()=>{if(!cur)return;cur.o.fav=!cur.o.fav;save();renderDet();render()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.matches('.card')){e.target.click();return}
+ const ti=e.target.closest('[data-addtag]');
+ if(ti&&(e.key==='Enter'||e.key===',')){e.preventDefault();addTag(ti)}
+});
+const addTag=ti=>{const val=ti.value.trim().replace(/,$/,'');if(!val||!cur)return;const k=ti.dataset.addtag;if(!cur.o[k].includes(val))cur.o[k].push(val);save();renderDet();render();document.querySelector(`[data-addtag="${k}"]`)?.focus()};
+document.addEventListener('change',e=>{if(e.target.matches('[data-addtag]'))addTag(e.target)});
+document.addEventListener('input',e=>{
+ const ed=e.target.dataset?.edit;
+ if(ed&&cur){cur.o[ed]=e.target.value;save();clearTimeout(render.h);render.h=setTimeout(render,300);if(ed==='title')$('detTitle').textContent=e.target.value||itemOf(cur.o).title}
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='cForm')return;e.preventDefault();const txt=$('cText').value.trim();if(!txt)return;
+ cur.o.comments.push({id:uid(),text:txt,t:$('cTime').checked&&player?Math.floor(now()):null,at:Date.now()});save();renderDet();render();
+});
+$('detDlg').addEventListener('close',()=>{stopPlayer();cur=null;$('playerBox').classList.remove('mirror')});
+$('list').addEventListener('click',e=>{});
+$('q').addEventListener('input',e=>{F.q=e.target.value;render()});
+$('sort').onchange=e=>{F.sort=e.target.value;saveUi();render()};
+$('groupBy').onchange=e=>{F.group=e.target.value;saveUi();render()};
+$('filtBtn').onclick=()=>$('side').classList.toggle('open');
+$('moreBtn').onclick=()=>$('moreDlg').showModal();
+
+function openAdd(){$('addForm').reset();$('addDlg').showModal();$('addUrls').focus()}
+$('addBtn').onclick=openAdd;
+$('addForm').onsubmit=e=>{
+ e.preventDefault();const lines=$('addUrls').value.split(/[\s,]+/).filter(Boolean);
+ const o={styles:[$('addStyle').value.trim()].filter(Boolean),instructors:[$('addInstr').value.trim()].filter(Boolean),collections:[$('addColl').value.trim()].filter(Boolean)};
+ let ok=0,dup=0,bad=0,last=null;for(const l of lines){const r=addVideo(l,o);if(r==='dup')dup++;else if(r){ok++;last=r}else bad++}
+ save();render();$('addDlg').close();
+ toast(`Dodano ${ok}`+(dup?` · już było ${dup}`:'')+(bad?` · nierozpoznane ${bad}`:''));
+ if(ok===1&&last)openItem('video',last.id);
+};
+
+/* Safari bookmarks */
+let bmFound=[];
+$('bmFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;const doc=new DOMParser().parseFromString(await f.text(),'text/html');
+ bmFound=[];const seen=new Set;
+ for(const a of doc.querySelectorAll('a[href]')){const id=ytId(a.getAttribute('href'));if(!id||seen.has(id))continue;seen.add(id);
+  const folders=[];let dl=a.closest('dl');while(dl){const h=dl.previousElementSibling;if(h&&/^H3$/i.test(h.tagName))folders.unshift(h.textContent.trim());else{const dt=dl.parentElement?.closest('dt');const h2=dt?.querySelector(':scope>h3');if(h2&&h2.nextElementSibling===dl)folders.unshift(h2.textContent.trim())}dl=dl.parentElement?.closest('dl')}
+  const skip=/^(bookmarksbar|bookmarks bar|pasek zakładek|ulubione|favorites|favourites|zakładki|bookmarks|bookmarks menu|menu zakładek|com\.apple\.readinglist|reading list|lista czytelnicza)$/i;
+  bmFound.push({id,title:a.textContent.trim(),folder:[...new Set(folders)].filter(x=>!skip.test(x)).pop()||''})}
+ const nw=bmFound.filter(b=>!db.videos.some(v=>v.ytId===b.id));
+ const fold=[...new Set(nw.map(b=>b.folder).filter(Boolean))];
+ $('bmPrev').innerHTML=`<p>Znaleziono <b>${bmFound.length}</b> filmów YouTube, nowych: <b>${nw.length}</b>${fold.length?`, folderów: ${fold.length} (${fold.slice(0,6).map(esc).join(', ')}${fold.length>6?'…':''})`:''}.</p>
+  ${nw.length?`<label class="hint"><input type="checkbox" id="bmFold" checked style="width:auto"> foldery jako kolekcje</label> <button class="btn pri" id="bmGo" style="margin-top:8px">Importuj ${nw.length}</button>`:''}`;
+ const go=$('bmGo');if(go)go.onclick=async()=>{const useF=$('bmFold').checked;let n=0;
+  const added=[];for(const b of nw){const t=b.title&&!/^https?:/.test(b.title)?b.title.replace(/\s*[-–]\s*YouTube\s*$/i,''):'';const v=addVideoQuiet(b.id,{title:t,collections:useF&&b.folder?[b.folder]:[]});if(v){added.push(v);n++}}
+  save();render();$('moreDlg').close();toast(`Zaimportowano ${n} filmów`);
+  for(const v of added){await fillMeta(v)} // sequential to be gentle
+ };
+};
+function addVideoQuiet(id,o){if(db.videos.some(v=>v.ytId===id))return null;const v=norm({id:uid(),ytId:id,url:'https://www.youtube.com/watch?v='+id,title:o.title||'',added:Date.now(),collections:o.collections||[]});v.styles=guessStyles(v.title);db.videos.unshift(v);return v}
+
+/* backup */
+const backup=()=>JSON.stringify({app:'tancoteka',v:1,date:new Date().toLocaleString('pl-PL'),...db},null,1);
+$('expBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));const d=new Date();a.download=`tancoteka-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(backup());toast('Skopiowano')}catch(e){toast('Schowek niedostępny')}};
+$('impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.videos))throw 0;
+ let n=0;for(const v of d.videos){if(!db.videos.some(x=>x.ytId===v.ytId)){db.videos.push(norm(v));n++}else{}}
+ for(const c of d.clips||[])if(!C(c.id)&&V(c.videoId))db.clips.push(Object.assign({collections:[],comments:[],desc:''},c));
+ for(const[k,f]of Object.entries(d.figs||{}))if(!db.figs[k]||(f.upd||0)>(db.figs[k].upd||0))db.figs[k]=f;for(const x of d.sessions||[])if(!db.sessions.some(y=>y.id===x.id))db.sessions.push(x);if(d.cls)db.cls=d.cls;save();render();route();$('moreDlg').close();toast(`Wczytano ${n} nowych filmów`)}catch(err){toast('To nie jest poprawna kopia')}e.target.value=''};
+$('refetchBtn').onclick=async()=>{const m=db.videos.filter(v=>!v.origTitle);toast(`Pobieram ${m.length}…`);for(const v of m)await fillMeta(v);toast('Gotowe')};
+
+render();
+
+/* ================= TRENING ================= */
+const DANCES={WA:['Walc angielski','ST'],T:['Tango','ST'],WW:['Walc wiedeński','ST'],F:['Fokstrot','ST'],Q:['Quickstep','ST'],CC:['Cha-cha','LA'],S:['Samba','LA'],R:['Rumba','LA'],PD:['Paso doble','LA'],JV:['Jive','LA']};
+const ORDER=['WA','T','WW','F','Q','S','CC','R','PD','JV'];
+const CLASS={F:['WA','WW','Q','CC','S','JV'],E:['WA','T','WW','Q','CC','S','R','JV'],D:['WA','T','WW','F','Q','CC','S','R','PD','JV']};
+const STN=['Nie znam','Poznaję','Umiem','Opanowane'];
+const FIGS=[];{let d=null;for(const l of $('figdata').textContent.split('\n')){if(!l.trim()||l[0]==='#')continue;if(l[0]==='@'){d=l.slice(1).split(' ')[0];continue}const[n,src,cnt]=l.split('|').map(x=>(x||'').trim());FIGS.push({d,n,src,cnt,k:d+'|'+n})}}
+const FK=k=>FIGS.find(f=>f.k===k);
+db.figs||={};db.sessions||=[];db.cls||='D';
+const fs=k=>db.figs[k]||{s:0,notes:'',mat:[]};
+const setF=(k,p)=>{db.figs[k]=Object.assign(fs(k),p,{upd:Date.now()});save()};
+const todayS=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dS=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dLabel=s=>pD(s).toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'short'});
+const prog=ks=>{if(!ks.length)return[0,0,0,0];const c=[0,0,0,0];for(const k of ks)c[fs(k).s]++;return c};
+const barI=(c,n)=>[1,2,3].map(s=>`<i class="s${s}" style="width:${n?c[s]/n*100:0}%"></i>`).reverse().join('');
+const pct=c=>{const n=c.reduce((a,b)=>a+b,0);return n?Math.round((c[1]+c[2]*2+c[3]*3)/(n*3)*100):0};
+const practiced=k=>db.sessions.filter(s=>s.done&&s.figs?.includes(k));
+
+let FF={q:'',st:'all',style:'all',open:null};
+function renderFig(){
+ const dances=CLASS[db.cls].filter(d=>FF.style==='all'||DANCES[d][1]===FF.style).sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+ const allK=FIGS.filter(f=>CLASS[db.cls].includes(f.d)).map(f=>f.k);const tot=prog(allK);
+ const q=FF.q.toLowerCase();
+ let h=`<section class="hero"><div><h1>Repertuar PTT – klasa ${db.cls}</h1><p class="hint" style="font-size:15px">Młodzież + Dorośli (16+) · repertuar BASIC</p><div class="big">${pct(tot)}%</div><p class="hint">${tot[2]+tot[3]} z ${allK.length} figur umiesz · ${tot[1]} w nauce</p>
+  <div class="seg" style="max-width:260px;margin-top:12px">${['F','E','D'].map(c=>`<button data-cls="${c}" class="${db.cls===c?'on':''}">Klasa ${c}</button>`).join('')}</div></div>
+  <div><div class="pbars">${CLASS[db.cls].slice().sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b)).map(d=>{const ks=FIGS.filter(f=>f.d===d).map(f=>f.k),c=prog(ks);return`<div class="pb" data-jump="${d}"><span>${DANCES[d][0]}</span><span class="tr">${barI(c,ks.length)}</span><b>${pct(c)}%</b></div>`}).join('')}</div>
+  <div class="legend"><span><i class="s1"></i>Poznaję</span><span><i class="s2"></i>Umiem</span><span><i class="s3"></i>Opanowane</span></div></div></section>
+ <div class="fbar"><input id="fq" type="search" placeholder="Szukaj figury…" value="${esc(FF.q)}">
+  <div class="seg">${[['all','Wszystkie'],['ST','Standard'],['LA','Latin']].map(([k,n])=>`<button data-fstyle="${k}" class="${FF.style===k?'on':''}">${n}</button>`).join('')}</div>
+  <select id="fst" aria-label="Status"><option value="all">Każdy status</option>${STN.map((n,i)=>`<option value="${i}" ${FF.st==i?'selected':''}>${n}</option>`).join('')}<option value="notes" ${FF.st==='notes'?'selected':''}>Z notatkami</option></select></div>`;
+ for(const d of dances){
+  const all=FIGS.filter(f=>f.d===d),c=prog(all.map(f=>f.k));
+  const list=all.filter(f=>(!q||f.n.toLowerCase().includes(q)||fs(f.k).notes.toLowerCase().includes(q))&&(FF.st==='all'||(FF.st==='notes'?fs(f.k).notes:fs(f.k).s==FF.st)));
+  if(!list.length)continue;
+  h+=`<section class="dance"><h2 id="d-${d}">${DANCES[d][0]}<small>${c[2]+c[3]}/${all.length}</small><span class="tr">${barI(c,all.length)}</span></h2><div class="figs">${list.map(figRow).join('')}</div></section>`;
+ }
+ h+=`<p class="src">Źródło: Polskie Towarzystwo Taneczne – <a href="https://taniec.pl/wp-content/uploads/2024/12/wykaz_figur_-obowiazujacy_od_01.09.2015r.pdf" target="_blank" rel="noopener">Wykaz figur, repertuar BASIC (klasy F, E, D), obowiązuje od 01.09.2015</a>; tańce wg <a href="https://taniec.pl/wp-content/uploads/2026/04/Przepisy-Sportowego-Tanca-Towarzyskiego-PTT-4.04.2026.pdf" target="_blank" rel="noopener">Przepisów STT PTT z 4.04.2026</a>. Litery przy figurach to podręcznik źródłowy (I – ISTD, H – Guy Howard, L – Walter Laird, SU – Laird Supplement, S-H – Smith-Hampshire, S/C/R/P/J – ISTD Samba/Cha/Rumba/Paso/Jive).</p>`;
+ $('vFig').innerHTML=h;
+}
+function figRow(f){
+ const x=fs(f.k),pr=practiced(f.k);const open=FF.open===f.k;
+ let h=`<div class="fig"><div class="frow" data-fopen="${esc(f.k)}"><div class="st">${[1,2,3].map(s=>`<button class="v${s} ${x.s>=s?'on v'+x.s:''}" data-fset="${esc(f.k)}" data-s="${s}" title="${STN[s]}" aria-label="${STN[s]}">${s}</button>`).join('')}</div>
+  <div class="nm">${esc(f.n)}<small>${esc(f.src)}</small></div><span class="ic">${x.notes?'📝 ':''}${x.mat.length?'🎬'+x.mat.length+' ':''}${pr.length?'🔁'+pr.length:''}</span></div>`;
+ if(open){
+  const mats=x.mat.map(m=>{const[t,id]=m.split(':');const o=t==='clip'?C(id):V(id);if(!o)return'';const it=itemOf(o);return`<div class="mat"><img src="${thumb(esc(it.ytId))}" alt=""><span>${esc(it.title)}${t==='clip'?` <small class="hint">${fmt(o.start)}–${fmt(o.end)}</small>`:''}</span><button class="btn sm" data-open="${esc(m)}">▶</button><button class="btn sm" data-unmat="${esc(f.k)}" data-m="${esc(m)}" aria-label="Odłącz">×</button></div>`}).join('');
+  const opts=allItems().filter(i=>!x.mat.includes(i.type+':'+i.o.id)).sort((a,b)=>(b.styles.includes(DANCES[f.d][0])-a.styles.includes(DANCES[f.d][0]))||a.title.localeCompare(b.title,'pl'));
+  h+=`<div class="fed"><div><label class="f">Status</label><div class="seg">${STN.map((n,i)=>`<button data-fset="${esc(f.k)}" data-s="${i}" data-exact class="${x.s===i?'on':''}">${n}</button>`).join('')}</div>
+   <label class="f" for="fn-${esc(f.k)}">Notatki</label><textarea id="fn-${esc(f.k)}" data-fnote="${esc(f.k)}" rows="4" placeholder="Liczenie, praca stóp, prowadzenie, uwagi trenera…">${esc(x.notes)}</textarea>
+   ${f.cnt?`<p class="hint">Rozliczenie alternatywne: ${esc(f.cnt)}</p>`:''}<p class="hint">${pr.length?`Ćwiczona na ${pr.length} treningach, ostatnio ${dLabel(pr.map(s=>s.date).sort().pop())}`:'Jeszcze nie ćwiczona na zaplanowanym treningu'}</p></div>
+   <div><label class="f">Materiały z biblioteki</label>${mats||'<p class="hint">Brak podpiętych filmów.</p>'}
+   ${opts.length?`<select data-addmat="${esc(f.k)}" style="margin-top:8px"><option value="">+ Podepnij film lub wycinek…</option>${opts.map(i=>`<option value="${i.type}:${esc(i.o.id)}">${i.type==='clip'?'✂ ':''}${esc(i.title)}</option>`).join('')}</select>`:''}</div></div>`;
+ }
+ return h+'</div>';
+}
+
+/* ---- plan ---- */
+let weekOff=0,editS=null;
+const sesDur=s=>+s.dur||0;
+function renderPlan(){
+ const t=todayS(),now=new Date(),mStart=dS(new Date(now.getFullYear(),now.getMonth(),1));
+ const done=db.sessions.filter(s=>s.done),month=done.filter(s=>s.date>=mStart);
+ let streak=0;{const wk=d=>{const x=pD(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return dS(x)};const ws=new Set(done.map(s=>wk(s.date)));const c=new Date();c.setDate(c.getDate()-((c.getDay()+6)%7));if(!ws.has(dS(c)))c.setDate(c.getDate()-7);while(ws.has(dS(c))){streak++;c.setDate(c.getDate()-7)}}
+ const learning=Object.values(db.figs).filter(f=>f.s===1).length;
+ const mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+weekOff*7);
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(d.getDate()+i);return dS(d)});
+ const up=db.sessions.filter(s=>!s.done&&s.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const overdue=db.sessions.filter(s=>!s.done&&s.date<t).sort((a,b)=>b.date.localeCompare(a.date));
+ const past=done.slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,30);
+ const card=s=>`<div class="sess ${s.done?'done':''}"><div class="row"><b>${dLabel(s.date)}${s.time?' · '+esc(s.time):''}</b><span class="hint">${esc(s.type)} · ${s.dur} min${s.who?' · '+esc(s.who):''}</span>${s.done&&s.rate?`<span style="color:var(--gold);margin-left:auto">${'★'.repeat(s.rate)}</span>`:''}</div>
+  <div class="meta">${(s.dances||[]).map(d=>`<span class="tag s">${DANCES[d][0]}</span>`).join('')}${s.figs?.length?`<span class="tag">figury: ${s.figs.length}</span>`:''}</div>
+  ${s.goal?`<p style="margin:0">${esc(s.goal)}</p>`:''}${s.done&&s.notes?`<p class="hint" style="margin:0;white-space:pre-wrap">${esc(s.notes)}</p>`:''}
+  <div class="row">${!s.done?`<button class="btn sm pri" data-sdone="${s.id}">✓ Odbyty</button>`:''}<button class="btn sm" data-sedit="${s.id}">${s.done?'Szczegóły':'Edytuj'}</button></div></div>`;
+ $('vPlan').innerHTML=`<section class="hero"><div><h1>Plan treningów</h1><p class="hint" style="font-size:15px">Planuj, odhaczaj i notuj, nad czym pracujesz.</p><button class="btn pri" data-snew="${t}" style="margin-top:10px">+ Zaplanuj trening</button></div>
+  <div class="stats" style="margin:0"><div class="stat"><b>${month.length}</b><span>treningi w tym miesiącu</span></div><div class="stat"><b>${(month.reduce((a,s)=>a+sesDur(s),0)/60).toFixed(1).replace('.0','')}</b><span>godzin w tym miesiącu</span></div><div class="stat"><b>${streak}</b><span>tyg. z rzędu z treningiem</span></div><div class="stat"><b>${learning}</b><span>figur w nauce</span></div></div></section>
+ <div class="row" style="margin-bottom:10px"><h2 style="font-size:22px;margin-right:auto">${pD(days[0]).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})} – ${pD(days[6]).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})}</h2><button class="btn sm" data-wk="-1">‹ Poprzedni</button><button class="btn sm" data-wk="0">Ten tydzień</button><button class="btn sm" data-wk="1">Następny ›</button></div>
+ <div class="week">${days.map(d=>`<div class="day ${d===t?'today':''}"><h4>${pD(d).toLocaleDateString('pl-PL',{weekday:'short'})}<b>${pD(d).getDate()}</b></h4>${db.sessions.filter(s=>s.date===d).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map(s=>`<button class="ev ${s.done?'done':''}" data-sedit="${s.id}">${s.time?esc(s.time)+' ':''}${esc(s.type)}<br><span class="hint">${(s.dances||[]).join(', ')}</span></button>`).join('')}<button class="addd" data-snew="${d}" aria-label="Dodaj trening">+</button></div>`).join('')}</div>
+ <div class="cols"><div><h2 style="font-size:22px;margin-bottom:10px">Nadchodzące</h2><div class="list">${overdue.map(card).join('')}${up.map(card).join('')||(overdue.length?'':'<p class="hint">Nic nie zaplanowano.</p>')}</div></div>
+ <div><h2 style="font-size:22px;margin-bottom:10px">Historia</h2><div class="list">${past.map(card).join('')||'<p class="hint">Brak odbytych treningów.</p>'}</div></div></div>`;
+}
+let sF=new Set,sD=new Set,sR=0;
+function openSes(id,date,markDone){
+ const s=id?db.sessions.find(x=>x.id===id):{date,time:'',dur:60,type:'Trening własny',who:'',dances:[],figs:[],goal:'',done:false,rate:0,notes:''};
+ editS=id||null;sF=new Set(s.figs);sD=new Set(s.dances);sR=s.rate||0;
+ $('sesTitle').textContent=id?'Trening':'Nowy trening';
+ $('sDate').value=s.date;$('sTime').value=s.time;$('sDur').value=s.dur;$('sType').value=s.type;$('sWho').value=s.who;$('sGoal').value=s.goal;$('sNotes').value=s.notes;$('sDone').checked=markDone||s.done;$('sFigQ').value='';
+ $('sDel').hidden=!id;$('sDup').hidden=!id;
+ drawSes();$('sesDlg').showModal();
+}
+function drawSes(){
+ $('sDances').innerHTML=ORDER.filter(d=>CLASS.D.includes(d)).map(d=>`<button type="button" class="chip ${sD.has(d)?'on':''}" data-sd="${d}">${DANCES[d][0]}</button>`).join('');
+ $('sAfter').hidden=!$('sDone').checked;
+ $('sRate').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="${sR>=n?'on':''}" data-sr="${n}" aria-label="${n}">★</button>`).join('');
+ const q=$('sFigQ').value.toLowerCase();const ds=sD.size?[...sD]:CLASS[db.cls];
+ $('sFigs').innerHTML=ORDER.filter(d=>ds.includes(d)).map(d=>{const l=FIGS.filter(f=>f.d===d&&(!q||f.n.toLowerCase().includes(q)));return l.length?`<h5>${DANCES[d][0]}</h5>`+l.map(f=>`<label><input type="checkbox" data-sf="${esc(f.k)}" ${sF.has(f.k)?'checked':''}>${esc(f.n)} <small class="hint">${STN[fs(f.k).s]}</small></label>`).join(''):''}).join('');
+ $('sFigCount').textContent=sF.size?`(${sF.size})`:'';
+}
+$('sesDlg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.sd){sD.has(b.dataset.sd)?sD.delete(b.dataset.sd):sD.add(b.dataset.sd);drawSes()}
+ if(b.dataset.sr){sR=+b.dataset.sr;drawSes()}});
+$('sesDlg').addEventListener('change',e=>{if(e.target.dataset.sf){e.target.checked?sF.add(e.target.dataset.sf):sF.delete(e.target.dataset.sf);$('sFigCount').textContent=sF.size?`(${sF.size})`:''}if(e.target.id==='sDone')drawSes()});
+$('sFigQ').addEventListener('input',drawSes);
+$('sSuggest').onclick=()=>{const ds=sD.size?[...sD]:CLASS[db.cls];let n=0;for(const f of FIGS)if(ds.includes(f.d)&&fs(f.k).s===1&&!sF.has(f.k)){sF.add(f.k);n++}drawSes();toast(n?`Dodano ${n} figur`:'Brak figur ze statusem „Poznaję”')};
+$('sClearF').onclick=()=>{sF.clear();drawSes()};
+$('sesForm').onsubmit=e=>{e.preventDefault();
+ const s={id:editS||uid(),date:$('sDate').value,time:$('sTime').value,dur:+$('sDur').value||0,type:$('sType').value,who:$('sWho').value.trim(),dances:ORDER.filter(d=>sD.has(d)),figs:[...sF],goal:$('sGoal').value.trim(),done:$('sDone').checked,rate:sR,notes:$('sNotes').value.trim()};
+ const i=db.sessions.findIndex(x=>x.id===s.id);i>=0?db.sessions[i]=s:db.sessions.push(s);save();$('sesDlg').close();renderPlan();toast('Zapisano trening')};
+$('sDel').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Na pewno?';return}delete b.dataset.sure;b.textContent='Usuń';db.sessions=db.sessions.filter(s=>s.id!==editS);save();$('sesDlg').close();renderPlan()};
+$('sDup').onclick=()=>{const s=db.sessions.find(x=>x.id===editS);const d=pD(s.date);d.setDate(d.getDate()+7);db.sessions.push({...s,id:uid(),date:dS(d),done:false,rate:0,notes:''});save();$('sesDlg').close();renderPlan();toast('Skopiowano na '+dLabel(dS(d)))};
+$('sesDlg').addEventListener('close',()=>{$('sDel').textContent='Usuń';delete $('sDel').dataset.sure});
+
+/* ---- training events ---- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-cls],[data-fstyle],[data-jump],[data-fset],[data-fopen],[data-unmat],[data-snew],[data-sedit],[data-sdone],[data-wk]');if(!b)return;const d=b.dataset;
+ if(d.cls){db.cls=d.cls;save();renderFig()}
+ else if(d.fstyle){FF.style=d.fstyle;renderFig()}
+ else if(d.jump){document.getElementById('d-'+d.jump)?.scrollIntoView({behavior:'smooth'})}
+ else if(d.fset){e.stopPropagation();const cur=fs(d.fset).s,s=+d.s;setF(d.fset,{s:'exact'in d?s:(cur===s?s-1:s)});renderFig()}
+ else if(d.unmat){setF(d.unmat,{mat:fs(d.unmat).mat.filter(m=>m!==d.m)});renderFig()}
+ else if(d.fopen){if(e.target.closest('.st'))return;FF.open=FF.open===d.fopen?null:d.fopen;renderFig()}
+ else if(d.snew)openSes(null,d.snew);
+ else if(d.sedit)openSes(d.sedit);
+ else if(d.sdone)openSes(d.sdone,null,true);
+ else if(d.wk){weekOff=d.wk==='0'?0:weekOff+ +d.wk;renderPlan()}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='fq'){FF.q=e.target.value;renderFig();const q=$('fq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+ if(e.target.dataset?.fnote){const k=e.target.dataset.fnote;db.figs[k]=Object.assign(fs(k),{notes:e.target.value,upd:Date.now()});save()}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='fst'){FF.st=e.target.value;renderFig()}
+ if(e.target.dataset?.addmat&&e.target.value){const k=e.target.dataset.addmat;setF(k,{mat:[...fs(k).mat,e.target.value]});renderFig()}
+ if(e.target.dataset?.fnote)renderFig();
+});
+
+/* ---- views ---- */
+function route(){
+ if($('detDlg').open)$('detDlg').close();
+ const v={'#figury':'fig','#plan':'plan'}[location.hash]||'lib';
+ document.body.classList.toggle('lib',v==='lib');
+ $('vLib').hidden=v!=='lib';$('vFig').hidden=v!=='fig';$('vPlan').hidden=v!=='plan';
+ document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.view===v));
+ if(v==='fig')renderFig();if(v==='plan')renderPlan();
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
