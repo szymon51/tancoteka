@@ -3,7 +3,8 @@
 Biblioteka materiałów tanecznych z YouTube + śledzenie postępów i plan treningów.
 
 - **Biblioteka** – filmy i wycinki, własne tytuły, opisy, style, instruktorzy, kolekcje, komentarze z czasem, tempo 0.25–1×, lustro.
-- **Figury PTT** – repertuar BASIC klas F, E, D (Młodzież + Dorośli 16+) z oficjalnego [wykazu figur PTT](https://taniec.pl/wp-content/uploads/2024/12/wykaz_figur_-obowiazujacy_od_01.09.2015r.pdf); status nauki, notatki, podpięte filmy.
+- **Figury PTT** – repertuar BASIC klas F, E, D (Młodzież + Dorośli 16+) z oficjalnego [wykazu figur PTT](https://taniec.pl/wp-content/uploads/2024/12/wykaz_figur_-obowiazujacy_od_01.09.2015r.pdf); widok zwiniętych kafelków Standard / Latin, status nauki, notatki, podpięte filmy.
+- **Import zakładek Safari** – podgląd z automatycznym wyborem filmów tanecznych, przypisaniem stylów i figur; odrzucone są zapamiętywane.
 - **Plan treningów** – kalendarz tygodnia, figury do pracy, ocena i notatki po treningu, statystyki.
 
 Dane są w przeglądarce (localStorage). Kopia: „Import / kopia” → „Pobierz kopię”.

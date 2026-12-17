@@ -44,7 +44,7 @@ aside h3{font-size:13px;color:var(--mute);font-family:Inter;font-weight:600;marg
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .chip small{opacity:.6;margin-left:4px}
 .seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px}
-.seg button{flex:1;padding:6px 8px;border-radius:8px;font-size:13px}
+.seg button{flex:1;padding:6px 10px;border-radius:8px;font-size:13px}
 .seg button.on{background:var(--card);box-shadow:0 0 0 1px var(--line)}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .bar .count{color:var(--mute);margin-right:auto}
@@ -283,6 +283,52 @@ header{padding-top:env(safe-area-inset-top)}
  .picker{max-height:45vh}
 }
 @media(max-width:700px) and (min-width:420px){.week .day{flex-basis:30%}}
+
+/* figures birds-eye */
+.famgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.famh{font-size:26px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+.famh small{font:14px Inter;color:var(--mute)}
+.dance{background:var(--card);border-radius:14px;margin-bottom:10px;overflow:hidden;scroll-margin-top:var(--hh,120px)}
+.dhead{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 22px;grid-template-areas:"n p c" "t t c" "s s c";gap:6px 12px;align-items:center;text-align:left;padding:14px 16px}
+.dhead:hover{background:rgba(255,255,255,.03)}
+.dn{grid-area:n;font:600 19px Outfit,sans-serif}
+.dpct{grid-area:p;font:700 19px Outfit,sans-serif;color:var(--gold)}
+.dhead .tr{grid-area:t;height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;display:flex}
+.tr i{height:100%}
+.dst{grid-area:s;color:var(--mute);font-size:13px}.dst b{color:var(--ink)}
+.chev{grid-area:c;font-size:24px;color:var(--mute);transition:transform .15s;justify-self:center}
+.dance.open .chev{transform:rotate(90deg)}
+.dance .figs{border-radius:0;border-top:1px solid var(--line);background:transparent}
+.fhero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.tr.wide{display:flex;height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:8px}
+.fsum .big{line-height:1}
+/* import */
+#impDlg{display:none;flex-direction:column}#impDlg[open]{display:flex}
+#impDlg .mbody{flex:1}
+.isec{margin-bottom:22px}.isec h3{font-size:19px}.isec h3 small{font:13px Inter;color:var(--mute)}
+.ilist{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.irow{display:flex;gap:10px;align-items:center;padding:6px;border-radius:10px;cursor:pointer;background:var(--card)}
+.irow input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
+.irow img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#000;flex:none}
+.irow b{display:block;font-weight:500;font-size:14px;line-height:1.3}
+.irow small{display:block;color:var(--mute);font-size:12px}
+.ifoot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.ifoot input{width:auto}.ifoot .btn{margin-left:auto}
+@media(max-width:900px){.famgrid{grid-template-columns:1fr}.fhero{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .famcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:14px}
+ .famh{grid-column:1/-1;margin:0 0 2px}
+ .famcol .dance{margin:0;border-radius:12px}.famcol .dance.open{grid-column:1/-1}
+ .famcol .dance:not(.open) .dhead{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "t t" "s s";padding:10px 12px;gap:5px 6px}
+ .famcol .dance:not(.open) .chev{display:none}
+ .famcol .dance:not(.open) .dn{font-size:15px;line-height:1.2}
+ .famcol .dance:not(.open) .dpct{font-size:15px}
+ .famcol .dance:not(.open) .dst{font-size:11.5px;line-height:1.35}
+ .fhero{gap:8px;padding:14px}.fhero h1{font-size:22px}.fhero>div:first-child>p,.fhero .legend{display:none}.fhero .seg{margin-top:8px!important}
+ .fhero .big{font-size:34px;display:inline}.fhero .fsum p{display:inline;margin-left:8px}
+ .fbar{gap:6px;position:static!important}.fbar select{flex:1}
+ .dance.open{overflow:visible}.dance.open .dhead{position:sticky;top:var(--hh,56px);z-index:2;background:var(--card);border-radius:12px 12px 0 0}
+ .dhead{padding:12px 14px}.dn,.dpct{font-size:17px}.famh{font-size:22px}.irow img{width:80px}.ifoot{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.ifoot .btn{width:100%;margin:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -311,8 +357,9 @@ header{padding-top:env(safe-area-inset-top)}
  <main>
   <div class="bar">
    <span class="count" id="count"></span>
+   <div class="seg" id="famSeg"><button data-fam="all">Wszystkie</button><button data-fam="ST">Standard</button><button data-fam="LA">Latin</button></div>
    <div class="seg" id="kindSeg"><button data-k="all">Wszystko</button><button data-k="video">Filmy</button><button data-k="clip">Wycinki</button></div>
-   <select id="groupBy" aria-label="Grupuj"><option value="">Bez grupowania</option><option value="style">Grupuj: styl</option><option value="instructor">Grupuj: instruktor</option><option value="collection">Grupuj: kolekcja</option></select>
+   <select id="groupBy" aria-label="Grupuj"><option value="">Bez grupowania</option><option value="fam">Grupuj: Standard / Latin</option><option value="style">Grupuj: styl</option><option value="instructor">Grupuj: instruktor</option><option value="collection">Grupuj: kolekcja</option></select>
    <select id="sort" aria-label="Sortuj"><option value="new">Najnowsze</option><option value="old">Najstarsze</option><option value="az">A–Z</option><option value="seen">Ostatnio oglądane</option></select>
   </div>
   <div id="list"></div>
@@ -346,9 +393,9 @@ header{padding-top:env(safe-area-inset-top)}
   <p class="hint">iPhone: otwórz stronę w Safari → <b>Udostępnij</b> → <b>Do ekranu początkowego</b>. Tańcoteka otworzy się jak zwykła aplikacja, na pełnym ekranie.</p>
   <p class="hint"><b>Szybkie dodawanie z YouTube (Skróty iOS):</b> utwórz skrót „Tańcoteka” z akcją <i>Otwórz URL</i>: <code id="shortcutUrl"></code><i>[Wejście skrótu]</i> i włącz „Pokaż w arkuszu udostępniania”. Potem w YouTube: Udostępnij → Tańcoteka.</p>
   <h3 style="margin-top:24px">Zakładki z Safari</h3>
-  <p class="hint">Na Macu w Safari: <b>Plik → Eksportuj → Zakładki…</b> Zapisany plik <i>Safari Bookmarks.html</i> wybierz poniżej. Wczytam tylko linki do YouTube, a nazwy folderów zamienię na kolekcje.</p>
+  <p class="hint">Na Macu w Safari: <b>Plik → Eksportuj → Zakładki…</b> Zapisany plik <i>Safari Bookmarks.html</i> wybierz poniżej. Wczytam tylko linki do YouTube.</p>
   <input type="file" id="bmFile" accept=".html,.htm,text/html">
-  <div id="bmPrev"></div>
+  <p class="hint">Filmy taneczne zaznaczę automatycznie i przypiszę im style oraz – gdy tytuł na to wskazuje – figury PTT. Resztę przejrzysz przed importem.</p>
   <h3 style="margin-top:24px">Kopia zapasowa</h3>
   <p class="hint">Plik kopii możesz trzymać w iCloud Drive (na iPhonie: Pobierz → Zachowaj w Plikach). Wczytanie kopii łączy dane, niczego nie kasuje.</p>
   <div class="row"><button class="btn" id="expBtn">Pobierz kopię (.json)</button><button class="btn" id="copyBtn">Kopiuj do schowka</button><label class="btn" for="impFile">Wczytaj kopię…</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>
@@ -372,6 +419,12 @@ header{padding-top:env(safe-area-inset-top)}
 </dialog>
 
 
+<!-- Import preview -->
+<dialog id="impDlg">
+ <div class="mhead"><h2>Import zakładek z Safari</h2><button class="x" data-close>&times;</button></div>
+ <div class="mbody"><div id="impBody"></div></div>
+ <div class="ifoot"><label class="hint"><input type="checkbox" id="impFold" checked> foldery jako kolekcje</label><label class="hint"><input type="checkbox" id="impRem" checked> zapamiętaj odznaczone (nie pokazuj ich ponownie)</label><button class="btn pri" id="impGo">Importuj</button></div>
+</dialog>
 <!-- Session dialog -->
 <dialog id="sesDlg">
  <div class="mhead"><h2 id="sesTitle">Trening</h2><button class="x" data-close>&times;</button></div>
@@ -792,7 +845,7 @@ Windmill | I, L, J
 <script>
 {
 const KEY='tancoteka.v1';
-const STYLES=[['Cha-cha',/cha[\s-]?cha/i],['Rumba',/rumba/i],['Samba',/samba/i],['Jive',/jive/i],['Paso doble',/paso/i],['Walc angielski',/(slow|angielski|english)\s*walt?c|walc\s*angielski|slow\s*waltz/i],['Walc wiedeński',/wiede|viennese/i],['Tango',/tango(?!.*argent)/i],['Tango argentyńskie',/argentin|argenty/i],['Foxtrot',/fox\s*trot|slow\s*fox|foxtrot/i],['Quickstep',/quick\s*step/i],['Salsa',/salsa/i],['Bachata',/bachata/i],['Kizomba',/kizomba/i],['Zouk',/zouk/i],['West Coast Swing',/west\s*coast|wcs\b/i],['Lindy hop',/lindy/i],['Disco fox',/disco\s*fox/i]];
+const STYLES=[['Cha-cha',/cha[\s-]*cha|chacha/i],['Rumba',/rumba/i],['Samba',/samba/i],['Jive',/\bjive/i],['Paso doble',/paso\s*-?\s*doble|\bpaso\b/i],['Walc angielski',/(slow|angielsk\w*|english|wolny)\s*walt?[cz]|walc\s*angielsk|(?<!viennese\s|vienna\s)\bwaltz\b|\bwalc\b(?!\s*wiede)/i],['Walc wiedeński',/wiede|vienn/i],['Tango',/\btango\b(?!\s*argent)/i],['Tango argentyńskie',/tango\s*argent|argentin/i],['Fokstrot',/fox\s*-?\s*trot|fokstrot|slow\s*fox(?!\s*trot)/i],['Quickstep',/quick\s*-?\s*step/i],['Salsa',/salsa/i],['Bachata',/bachata/i],['Kizomba',/kizomba/i],['Zouk',/zouk/i],['West Coast Swing',/west\s*coast|\bwcs\b/i],['Lindy hop',/lindy/i],['Disco fox',/disco\s*fox/i]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -801,6 +854,10 @@ const parseT=v=>{v=String(v).trim();if(!v)return null;const p=v.split(':').map(N
 const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const ytId=u=>{u=String(u).trim();let m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/|youtube-nocookie\.com\/embed\/)([\w-]{11})/);if(m)return m[1];if(/^[\w-]{11}$/.test(u))return u;return null};
 const ytStart=u=>{const m=String(u).match(/[?&#](?:t|start)=([\dhms]+)/);if(!m)return 0;const v=m[1];if(/^\d+$/.test(v))return+v;const g=k=>+(v.match(new RegExp('(\\d+)'+k))||[0,0])[1];return g('h')*3600+g('m')*60+g('s')};
+const STYLE2D={'Walc angielski':'WA','Tango':'T','Walc wiedeński':'WW','Fokstrot':'F','Quickstep':'Q','Cha-cha':'CC','Samba':'S','Rumba':'R','Paso doble':'PD','Jive':'JV'};
+const famOfStyle=s=>{const d=STYLE2D[s];return!d?'':['WA','T','WW','F','Q'].includes(d)?'ST':'LA'};
+const famOf=i=>{const f=new Set(i.styles.map(famOfStyle).filter(Boolean));if(f.size===1)return[...f][0];if(f.size>1)return'MIX';return i.v.fam||''};
+const FAMN={ST:'Standard',LA:'Latin'};
 const guessStyles=t=>STYLES.filter(([,r])=>r.test(t)).map(([n])=>n);
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)};
 const ago=ts=>new Date(ts).toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
@@ -808,7 +865,7 @@ const ago=ts=>new Date(ts).toLocaleDateString('pl-PL',{day:'numeric',month:'shor
 /* ---------- data ---------- */
 let db={videos:[],clips:[]};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.videos)db=d}catch(e){}
-db.clips||=[];db.figs||={};db.sessions||=[];db.deleted||={};db.cls||='D';
+db.clips||=[];db.figs||={};db.sessions||=[];db.deleted||={};db.ignored||={};db.cls||='D';
 /* ---- change stamping (for merge) ---- */
 const hc=new Map;
 const hk=x=>{const{upd,seen,...r}=x;return JSON.stringify(r)};
@@ -850,8 +907,9 @@ function merge(r){
  const figs={...db.figs};for(const[k,f]of Object.entries(r.figs||{}))if(!figs[k]||(f.upd||0)>(figs[k].upd||0))figs[k]=f;db.figs=figs;
  if(r.clsAt>(db.clsAt||0)){db.cls=r.cls;db.clsAt=r.clsAt}
  db.deleted=del;
+ db.ignored={...(r.ignored||{}),...(db.ignored||{})};
 }
-const canon=d=>JSON.stringify({v:d.videos,c:d.clips,s:d.sessions,f:Object.keys(d.figs||{}).sort().map(k=>[k,d.figs[k]]),x:d.deleted,l:d.cls});
+const canon=d=>JSON.stringify({v:d.videos,c:d.clips,s:d.sessions,f:Object.keys(d.figs||{}).sort().map(k=>[k,d.figs[k]]),x:d.deleted,l:d.cls,i:Object.keys(d.ignored||{}).sort()});
 async function syncNow(manual){
  if(!SY)return;if(syncBusy){syncAgain=true;return}
  syncBusy=true;syncErr='';syncUi();
@@ -934,22 +992,21 @@ async function fillMeta(v){
  const m=await meta(v.ytId);if(!m)return;
  v.origTitle=m.title;v.channel=m.author;
  if(!v.title||v.title===v.ytId)v.title=m.title;
- if(!v.styles.length)v.styles=guessStyles(m.title);
- save();render();
+ autoTag(v);
+ save();render();if(!$('vFig').hidden)renderFig();
 }
 function addVideo(url,o={}){
  const id=ytId(url);if(!id)return null;
  if(db.videos.some(v=>v.ytId===id))return'dup';
  const v=norm({id:uid(),ytId:id,url:'https://www.youtube.com/watch?v='+id,title:o.title||'',added:Date.now(),
   styles:o.styles||[],instructors:o.instructors||[],collections:o.collections||[]});
- if(v.title)v.styles=v.styles.length?v.styles:guessStyles(v.title);
- db.videos.unshift(v);fillMeta(v);return v;
+ db.videos.unshift(v);autoTag(v);fillMeta(v);return v;
 }
 
 /* ---------- filters & listing ---------- */
-let F={q:'',kind:'all',styles:new Set,instructors:new Set,collections:new Set,fav:false,sort:'new',group:''};
-try{const s=JSON.parse(localStorage.getItem(KEY+'.ui'));if(s){F.kind=s.kind||'all';F.sort=s.sort||'new';F.group=s.group||''}}catch(e){}
-const saveUi=()=>{try{localStorage.setItem(KEY+'.ui',JSON.stringify({kind:F.kind,sort:F.sort,group:F.group}))}catch(e){}};
+let F={q:'',fam:'all',kind:'all',styles:new Set,instructors:new Set,collections:new Set,fav:false,sort:'new',group:''};
+try{const s=JSON.parse(localStorage.getItem(KEY+'.ui'));if(s){F.kind=s.kind||'all';F.sort=s.sort||'new';F.group=s.group??'fam';F.fam=s.fam||'all'}else F.group='fam'}catch(e){}
+const saveUi=()=>{try{localStorage.setItem(KEY+'.ui',JSON.stringify({kind:F.kind,sort:F.sort,group:F.group,fam:F.fam}))}catch(e){}};
 
 const itemOf=x=>{ // unify videos & clips
  if(x.videoId){const v=V(x.videoId)||norm({});return{type:'clip',o:x,v,title:x.title||('Wycinek: '+(v.title||'')),desc:x.desc,styles:v.styles,instructors:v.instructors,collections:[...new Set([...x.collections,...v.collections])],fav:x.fav,added:x.added,seen:x.seen||0,ytId:v.ytId,comments:x.comments}}
@@ -961,6 +1018,7 @@ function filtered(){
  let a=allItems().filter(i=>{
   if(F.kind!=='all'&&i.type!==F.kind)return false;
   if(F.fav&&!i.fav)return false;
+  if(F.fam!=='all'){const f=famOf(i);if(f!==F.fam&&f!=='MIX')return false}
   for(const[k,s]of[['styles',F.styles],['instructors',F.instructors],['collections',F.collections]])if(s.size&&!i[k].some(x=>s.has(x)))return false;
   if(words.length){
    const hay=[i.title,i.desc,i.v.origTitle,i.v.channel,...i.styles,...i.instructors,...i.collections,...i.comments.map(c=>c.text),...(i.type==='video'?db.clips.filter(c=>c.videoId===i.o.id).map(c=>c.title+' '+c.desc):[])].join(' ').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
@@ -982,13 +1040,16 @@ function card(i){
    <div class="meta">${i.styles.map(s=>`<span class="tag s">${esc(s)}</span>`).join('')}${i.instructors.map(s=>`<span class="tag i">${esc(s)}</span>`).join('')}${i.comments.length?`<span class="tag">💬 ${i.comments.length}</span>`:''}${i.type==='video'&&db.clips.some(c=>c.videoId===o.id)?`<span class="tag">✂ ${db.clips.filter(c=>c.videoId===o.id).length}</span>`:''}</div>
   </div></article>`;
 }
+function styleSec(){const c=counts('styles');if(!c.length)return'';const grp={ST:[],LA:[],'':[]};for(const x of c)grp[famOfStyle(x[0])].push(x);
+ return'<h3>Styl tańca</h3>'+[['ST','Standard'],['LA','Latin'],['','Inne']].filter(([k])=>grp[k].length).map(([k,n])=>`<div class="hint" style="margin:6px 0 4px">${n}</div><div class="chips">${grp[k].map(([n,x])=>`<button class="chip ${F.styles.has(n)?'on':''}" data-f="styles" data-v="${esc(n)}">${esc(n)}<small>${x}</small></button>`).join('')}</div>`).join('')}
 function render(){
  // sidebar
  const sec=(t,k,set)=>{const c=counts(k);return c.length?`<h3>${t}</h3><div class="chips">${c.map(([n,x])=>`<button class="chip ${set.has(n)?'on':''}" data-f="${k}" data-v="${esc(n)}">${esc(n)}<small>${x}</small></button>`).join('')}</div>`:''};
  const any=F.styles.size||F.instructors.size||F.collections.size||F.fav;
  $('side').innerHTML=`<h3>Pokaż</h3><div class="chips"><button class="chip ${F.fav?'on':''}" data-fav>★ Ulubione</button>${any?'<button class="chip" data-clear>Wyczyść filtry</button>':''}</div>`
-  +sec('Styl tańca','styles',F.styles)+sec('Instruktor','instructors',F.instructors)+sec('Kolekcje','collections',F.collections);
+  +styleSec()+sec('Instruktor','instructors',F.instructors)+sec('Kolekcje','collections',F.collections);
  for(const[id,k]of[['dlStyles','styles'],['dlInstr','instructors'],['dlColl','collections']]){const have=counts(k).map(x=>x[0]);const extra=k==='styles'?STYLES.map(s=>s[0]):[];$(id).innerHTML=[...new Set([...have,...extra])].map(n=>`<option value="${esc(n)}">`).join('')}
+ document.querySelectorAll('#famSeg button').forEach(b=>b.classList.toggle('on',b.dataset.fam===F.fam));
  document.querySelectorAll('#kindSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===F.kind));
  $('sort').value=F.sort;$('groupBy').value=F.group;
  const items=filtered();
@@ -997,8 +1058,8 @@ function render(){
  if(!items.length){$('list').innerHTML=`<div class="empty"><h2>Nic nie znaleziono</h2><p>Zmień wyszukiwanie lub filtry.</p></div>`;return}
  if(!F.group){$('list').innerHTML=`<div class="grid">${items.map(card).join('')}</div>`;return}
  const k={style:'styles',instructor:'instructors',collection:'collections'}[F.group];
- const g=new Map;for(const i of items){const ks=i[k].length?i[k]:['— bez przypisania —'];for(const x of ks){if(!g.has(x))g.set(x,[]);g.get(x).push(i)}}
- $('list').innerHTML=[...g].sort((a,b)=>a[0].startsWith('—')?1:b[0].startsWith('—')?-1:a[0].localeCompare(b[0],'pl')).map(([n,a])=>`<section class="group"><h2>${esc(n)}<small>${a.length}</small></h2><div class="grid">${a.map(card).join('')}</div></section>`).join('');
+ const g=new Map;for(const i of items){const fm=famOf(i);const ks=F.group==='fam'?(fm==='MIX'?['Standard','Latin']:[FAMN[fm]||'— inne / bez stylu —']):(i[k].length?i[k]:['— bez przypisania —']);for(const x of ks){if(!g.has(x))g.set(x,[]);g.get(x).push(i)}}
+ $('list').innerHTML=[...g].sort((a,b)=>a[0].startsWith('—')?1:b[0].startsWith('—')?-1:F.group==='fam'?(a[0]==='Standard'?-1:1):a[0].localeCompare(b[0],'pl')).map(([n,a])=>`<section class="group"><h2>${esc(n)}<small>${a.length}</small></h2><div class="grid">${a.map(card).join('')}</div></section>`).join('');
 }
 
 /* ---------- player ---------- */
@@ -1085,6 +1146,7 @@ document.addEventListener('click',e=>{
  if('fav'in d){F.fav=!F.fav;render();return}
  if('clear'in d){F.styles.clear();F.instructors.clear();F.collections.clear();F.fav=false;render();return}
  if(d.k){F.kind=d.k;saveUi();render();return}
+ if(d.fam){F.fam=d.fam;saveUi();render();return}
  if(!cur)return;const o=cur.o;
  if(d.tab){tab=d.tab;renderDet();return}
  if(d.rate){rate=+d.rate;player?.setPlaybackRate?.(rate);renderCtl();return}
@@ -1142,25 +1204,7 @@ $('addForm').onsubmit=e=>{
 };
 
 /* Safari bookmarks */
-let bmFound=[];
-$('bmFile').onchange=async e=>{
- const f=e.target.files[0];if(!f)return;const doc=new DOMParser().parseFromString(await f.text(),'text/html');
- bmFound=[];const seen=new Set;
- for(const a of doc.querySelectorAll('a[href]')){const id=ytId(a.getAttribute('href'));if(!id||seen.has(id))continue;seen.add(id);
-  const folders=[];let dl=a.closest('dl');while(dl){const h=dl.previousElementSibling;if(h&&/^H3$/i.test(h.tagName))folders.unshift(h.textContent.trim());else{const dt=dl.parentElement?.closest('dt');const h2=dt?.querySelector(':scope>h3');if(h2&&h2.nextElementSibling===dl)folders.unshift(h2.textContent.trim())}dl=dl.parentElement?.closest('dl')}
-  const skip=/^(bookmarksbar|bookmarks bar|pasek zakładek|ulubione|favorites|favourites|zakładki|bookmarks|bookmarks menu|menu zakładek|com\.apple\.readinglist|reading list|lista czytelnicza)$/i;
-  bmFound.push({id,title:a.textContent.trim(),folder:[...new Set(folders)].filter(x=>!skip.test(x)).pop()||''})}
- const nw=bmFound.filter(b=>!db.videos.some(v=>v.ytId===b.id));
- const fold=[...new Set(nw.map(b=>b.folder).filter(Boolean))];
- $('bmPrev').innerHTML=`<p>Znaleziono <b>${bmFound.length}</b> filmów YouTube, nowych: <b>${nw.length}</b>${fold.length?`, folderów: ${fold.length} (${fold.slice(0,6).map(esc).join(', ')}${fold.length>6?'…':''})`:''}.</p>
-  ${nw.length?`<label class="hint"><input type="checkbox" id="bmFold" checked style="width:auto"> foldery jako kolekcje</label> <button class="btn pri" id="bmGo" style="margin-top:8px">Importuj ${nw.length}</button>`:''}`;
- const go=$('bmGo');if(go)go.onclick=async()=>{const useF=$('bmFold').checked;let n=0;
-  const added=[];for(const b of nw){const t=b.title&&!/^https?:/.test(b.title)?b.title.replace(/\s*[-–]\s*YouTube\s*$/i,''):'';const v=addVideoQuiet(b.id,{title:t,collections:useF&&b.folder?[b.folder]:[]});if(v){added.push(v);n++}}
-  save();render();$('moreDlg').close();toast(`Zaimportowano ${n} filmów`);
-  for(const v of added){await fillMeta(v)} // sequential to be gentle
- };
-};
-function addVideoQuiet(id,o){if(db.videos.some(v=>v.ytId===id))return null;const v=norm({id:uid(),ytId:id,url:'https://www.youtube.com/watch?v='+id,title:o.title||'',added:Date.now(),collections:o.collections||[]});v.styles=guessStyles(v.title);db.videos.unshift(v);return v}
+function addVideoQuiet(id,o){if(db.videos.some(v=>v.ytId===id))return null;const v=norm({id:uid(),ytId:id,url:'https://www.youtube.com/watch?v='+id,title:o.title||'',added:Date.now(),collections:o.collections||[]});db.videos.unshift(v);return v}
 
 /* backup */
 const backup=()=>JSON.stringify({app:'tancoteka',v:1,date:new Date().toLocaleString('pl-PL'),...db},null,1);
@@ -1190,26 +1234,142 @@ const barI=(c,n)=>[1,2,3].map(s=>`<i class="s${s}" style="width:${n?c[s]/n*100:0
 const pct=c=>{const n=c.reduce((a,b)=>a+b,0);return n?Math.round((c[1]+c[2]*2+c[3]*3)/(n*3)*100):0};
 const practiced=k=>db.sessions.filter(s=>s.done&&s.figs?.includes(k));
 
-let FF={q:'',st:'all',style:'all',open:null};
-function renderFig(){
- const dances=CLASS[db.cls].filter(d=>FF.style==='all'||DANCES[d][1]===FF.style).sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
- const allK=FIGS.filter(f=>CLASS[db.cls].includes(f.d)).map(f=>f.k);const tot=prog(allK);
- const q=FF.q.toLowerCase();
- let h=`<section class="hero"><div><h1>Repertuar PTT – klasa ${db.cls}</h1><p class="hint" style="font-size:15px">Młodzież + Dorośli (16+) · repertuar BASIC</p><div class="big">${pct(tot)}%</div><p class="hint">${tot[2]+tot[3]} z ${allK.length} figur umiesz · ${tot[1]} w nauce</p>
-  <div class="seg" style="max-width:260px;margin-top:12px">${['F','E','D'].map(c=>`<button data-cls="${c}" class="${db.cls===c?'on':''}">Klasa ${c}</button>`).join('')}</div></div>
-  <div><div class="pbars">${CLASS[db.cls].slice().sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b)).map(d=>{const ks=FIGS.filter(f=>f.d===d).map(f=>f.k),c=prog(ks);return`<div class="pb" data-jump="${d}"><span>${DANCES[d][0]}</span><span class="tr">${barI(c,ks.length)}</span><b>${pct(c)}%</b></div>`}).join('')}</div>
-  <div class="legend"><span><i class="s1"></i>Poznaję</span><span><i class="s2"></i>Umiem</span><span><i class="s3"></i>Opanowane</span></div></div></section>
- <div class="fbar"><input id="fq" type="search" placeholder="Szukaj figury…" value="${esc(FF.q)}">
-  <div class="seg">${[['all','Wszystkie'],['ST','Standard'],['LA','Latin']].map(([k,n])=>`<button data-fstyle="${k}" class="${FF.style===k?'on':''}">${n}</button>`).join('')}</div>
-  <select id="fst" aria-label="Status"><option value="all">Każdy status</option>${STN.map((n,i)=>`<option value="${i}" ${FF.st==i?'selected':''}>${n}</option>`).join('')}<option value="notes" ${FF.st==='notes'?'selected':''}>Z notatkami</option></select></div>`;
- for(const d of dances){
-  const all=FIGS.filter(f=>f.d===d),c=prog(all.map(f=>f.k));
-  const list=all.filter(f=>(!q||f.n.toLowerCase().includes(q)||fs(f.k).notes.toLowerCase().includes(q))&&(FF.st==='all'||(FF.st==='notes'?fs(f.k).notes:fs(f.k).s==FF.st)));
-  if(!list.length)continue;
-  h+=`<section class="dance"><h2 id="d-${d}">${DANCES[d][0]}<small>${c[2]+c[3]}/${all.length}</small><span class="tr">${barI(c,all.length)}</span></h2><div class="figs">${list.map(figRow).join('')}</div></section>`;
+/* ================= AUTO-ROZPOZNAWANIE ================= */
+const nrm=t=>' '+String(t||'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/g,'l').replace(/[^a-z0-9&]+/g,' ').trim()+' ';
+const FAMRX={LA:/\blatin|\blatino|\blacin|łacin/i,ST:/\bstandard|\bballroom|\btowarzysk/i};
+const DANCERX=/tan(iec|ca|cz|ce|cow|eczn)|tańc|tańcz|\bdanc|\bballroom|\bdancesport|\bwdsf\b|\bwdc\b|\bptt\b|\bpzst\b|\bchoreo|\bfigur|\bkrok(i|ow)\b|\bfootwork|\bsteps?\b.*\b(basic|figure)|\bpartnering|\blead(ing)? and follow|\bturniej|\bcompetition|\bfinal\b|\bsolo latin/i;
+const famGuess=t=>FAMRX.LA.test(t)?'LA':FAMRX.ST.test(t)?'ST':'';
+// polskie i potoczne nazwy figur
+const ALIAS={'hokejka':['CC|Hockey Stick','R|Hockey Stick'],'hokej':['CC|Hockey Stick','R|Hockey Stick'],'nowy jork':['CC|New York (To LSP or RSP) (Check from OCPP or OPP)','R|New York (To LSP or RSP) (Check from OCPP or OPP)'],'new york':['CC|New York (To LSP or RSP) (Check from OCPP or OPP)','R|New York (To LSP or RSP) (Check from OCPP or OPP)'],'wachlarz':['CC|Fan (Fan Development)','R|Fan'],'time step':['CC|Time Steps (Basic in Place, Side Basic)'],'spot turn':['CC|Spot Turns to L or R (Including Switch and Underarm Turns) (Developments)','R|Spot Turns to L or R (Including Switch and Underarm Turns) (Developments)'],'zmiana miejsc':['JV|Change of Place R to L','JV|Change of Place L to R'],'botafogo':['S|Bota Fogos to PP and CPP (Promenade Botafogos)'],'bota fogo':['S|Bota Fogos to PP and CPP (Promenade Botafogos)'],'volta':['S|Volta Movement (Travelling, Circular, Spot, Development (Slow), Dropped)'],'telemark':[],'feather':['F|Feather Step'],'piorko':['F|Feather Step'],'piórko':['F|Feather Step'],'fleckerl':['WW|Natural Fleckerl','WW|Reverse Fleckerl'],'kroki podstawowe':[],'podstawa':[]};
+const GENERIC=new Set(['basic in place','progressive chasse','progressive link','promenade','sixteen','twists','link','drag','chase','whisk','fan','appel','sur place']);
+let FIX=null;
+function figIndex(){if(FIX)return FIX;FIX=[];
+ for(const f of FIGS){const al=new Set;const base=f.n.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim();al.add(base);
+  for(const m of f.n.matchAll(/\(([^()]*)\)/g)){const x=m[1].trim();if(!/^(development|developments|after|to |on |in |lf|rf|along|including|with|danced|fallaway;|the |slow|basic|advanced|lady|op on)/i.test(x)&&x.split(' ').length<=4)al.add(x)}
+  for(const a of al){const n=nrm(a).trim();if(n.length>=5&&!GENERIC.has(n))FIX.push({f,a:n})}}
+ for(const[a,ks]of Object.entries(ALIAS))for(const k of ks){const f=FK(k);if(f)FIX.push({f,a:nrm(a).trim()})}
+ return FIX}
+function matchFigs(text,dances){
+ const t=nrm(text);let m=figIndex().filter(x=>(!dances||dances.includes(x.f.d))&&t.includes(' '+x.a+' '));
+ m=m.filter(x=>!m.some(y=>y!==x&&y.f.d===x.f.d&&y.a.length>x.a.length&&y.a.includes(x.a)));
+ const ba=new Map;for(const x of m){const k=x.f.d+'|'+x.a,y=ba.get(k);if(!y||x.f.n.length<y.f.n.length)ba.set(k,x)}
+ const by=new Map;for(const x of ba.values())by.set(x.f.k,x);return[...by.values()];
+}
+// nadaj style / rodzinę / figury
+function autoTag(v,extra=''){
+ const text=[v.title,v.origTitle,extra,...v.collections].join(' | ');
+ let ch=false;
+ const known=v.origTitle||v.title;
+ if(!v.sg){if(!v.styles.length){const g=guessStyles(text);if(g.length)v.styles=g}if(!v.fam){const f=famGuess(text);if(f)v.fam=f}if(v.origTitle||v.styles.length){v.sg=1;ch=true}}
+ if(known&&!v.af){
+  const ds=v.styles.map(s=>STYLE2D[s]).filter(Boolean);
+  let hits=ds.length?matchFigs(text,ds):[];
+  if(!ds.length){ // bez stylu: tylko wieloczłonowe nazwy jednoznaczne dla jednego tańca
+   const all=matchFigs(text,null).filter(x=>x.a.includes(' '));const dset=new Set(all.map(x=>x.f.d));
+   if(dset.size===1){hits=all;const d=[...dset][0];const sn=Object.keys(STYLE2D).find(s=>STYLE2D[s]===d);if(sn){v.styles=[sn];ch=true}}
+  }
+  for(const x of hits.slice(0,8)){const cur=fs(x.f.k);const key='video:'+v.id;if(!cur.mat.includes(key)){db.figs[x.f.k]=Object.assign(cur,{mat:[...cur.mat,key]});ch=true}}
+  if(v.origTitle||hits.length){v.af=1;ch=true}
  }
- h+=`<p class="src">Źródło: Polskie Towarzystwo Taneczne – <a href="https://taniec.pl/wp-content/uploads/2024/12/wykaz_figur_-obowiazujacy_od_01.09.2015r.pdf" target="_blank" rel="noopener">Wykaz figur, repertuar BASIC (klasy F, E, D), obowiązuje od 01.09.2015</a>; tańce wg <a href="https://taniec.pl/wp-content/uploads/2026/04/Przepisy-Sportowego-Tanca-Towarzyskiego-PTT-4.04.2026.pdf" target="_blank" rel="noopener">Przepisów STT PTT z 4.04.2026</a>. Litery przy figurach to podręcznik źródłowy (I – ISTD, H – Guy Howard, L – Walter Laird, SU – Laird Supplement, S-H – Smith-Hampshire, S/C/R/P/J – ISTD Samba/Cha/Rumba/Paso/Jive).</p>`;
- $('vFig').innerHTML=h;
+ return ch;
+}
+function danceScore(b){
+ const t=[b.title,b.folder,b.channel].join(' | ');
+ if(guessStyles(t).length)return 3;
+ if(matchFigs(t,null).some(x=>x.a.includes(' ')))return 3;
+ if(FAMRX.LA.test(t)||FAMRX.ST.test(t))return 2;
+ if(DANCERX.test(t))return 2;
+ const inst=new Set(db.videos.flatMap(v=>[...v.instructors,v.channel||'']).filter(x=>x&&x.length>3).map(x=>x.toLowerCase()));
+ for(const x of inst)if(t.toLowerCase().includes(x))return 2;
+ return 0;
+}
+// jednorazowo dla istniejącej biblioteki
+{let n=0;for(const v of db.videos){if(v.styles.includes('Foxtrot')){v.styles=v.styles.map(s=>s==='Foxtrot'?'Fokstrot':s)}if(autoTag(v))n++}if(n){save();render()}}
+
+/* ---- import zakładek z podglądem ---- */
+let IMP=null;
+$('bmFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;const doc=new DOMParser().parseFromString(await f.text(),'text/html');e.target.value='';
+ const seen=new Set,items=[];let inLib=0,ign=0;
+ const skip=/^(bookmarksbar|bookmarks bar|pasek zakładek|ulubione|favorites|favourites|zakładki|bookmarks|bookmarks menu|menu zakładek|com\.apple\.readinglist|reading list|lista czytelnicza|pasek ulubionych)$/i;
+ for(const a of doc.querySelectorAll('a[href]')){const id=ytId(a.getAttribute('href'));if(!id||seen.has(id))continue;seen.add(id);
+  if(db.videos.some(v=>v.ytId===id)){inLib++;continue}
+  const folders=[];let dl=a.closest('dl');while(dl){const h=dl.previousElementSibling;if(h&&/^H3$/i.test(h.tagName))folders.unshift(h.textContent.trim());else{const dt=dl.parentElement?.closest('dt');const h2=dt?.querySelector(':scope>h3');if(h2&&h2.nextElementSibling===dl)folders.unshift(h2.textContent.trim())}dl=dl.parentElement?.closest('dl')}
+  const fl=[...new Set(folders)].filter(x=>!skip.test(x));
+  const title=(a.textContent.trim()&&!/^https?:/.test(a.textContent.trim()))?a.textContent.trim().replace(/^\(\d+\)\s*/,'').replace(/\s*[-–]\s*YouTube\s*$/i,''):'';
+  const it={id,title,folder:fl.pop()||'',path:fl.join(' / '),ignored:!!db.ignored?.[id]};
+  if(it.ignored)ign++;items.push(it)}
+ // ocena + foldery z przewagą tańca
+ for(const it of items)it.score=danceScore({...it,folder:it.path+' '+it.folder});
+ const fstat=new Map;for(const it of items){if(!it.folder)continue;const s=fstat.get(it.folder)||[0,0];s[0]++;if(it.score)s[1]++;fstat.set(it.folder,s)}
+ for(const it of items){const s=fstat.get(it.folder);if(!it.score&&s&&s[0]>=3&&s[1]/s[0]>=.5)it.score=1}
+ for(const it of items)it.sel=!it.ignored&&it.score>0;
+ IMP={items,inLib,ign,showIgn:false,checking:0};
+ $('moreDlg').close();drawImp();$('impDlg').showModal();
+ checkTitles();
+};
+async function checkTitles(){ // dociągnij tytuły z YouTube dla niepewnych
+ const todo=IMP.items.filter(i=>!i.score&&!i.ignored&&!i.checked).slice(0,250);IMP.checking=todo.length;drawImp();
+ const run=async()=>{while(todo.length&&IMP&&$('impDlg').open){const it=todo.shift();it.checked=1;const m=await meta(it.id);if(m){it.ytTitle=m.title;it.channel=m.author;const s=danceScore({title:m.title,folder:it.folder,channel:m.author});if(s){it.score=s;it.sel=true}}IMP.checking--;drawImpSoon()}};
+ await Promise.all([run(),run(),run(),run()]);drawImp();
+}
+let impT=null;const drawImpSoon=()=>{clearTimeout(impT);impT=setTimeout(drawImp,250)};
+function drawImp(){
+ if(!IMP)return;const vis=IMP.items.filter(i=>IMP.showIgn||!i.ignored);
+ const dance=vis.filter(i=>i.score>0),rest=vis.filter(i=>!i.score);const nsel=IMP.items.filter(i=>i.sel).length;
+ const row=i=>{const t=i.ytTitle||i.title||'(bez tytułu)';const st=guessStyles([t,i.folder].join(' '));return`<label class="irow"><input type="checkbox" data-imp="${esc(i.id)}" ${i.sel?'checked':''}><img loading="lazy" src="${thumb(esc(i.id))}" alt=""><span><b>${esc(t)}</b><small>${esc([i.path,i.folder].filter(Boolean).join(' / '))}${i.channel?' · '+esc(i.channel):''}${i.ignored?' · wcześniej odrzucony':''}</small>${st.length?`<span class="meta">${st.map(s=>`<span class="tag s">${esc(s)}</span>`).join('')}</span>`:''}</span></label>`};
+ const sec=(id,name,arr,hint)=>`<section class="isec"><div class="row"><h3>${name} <small>${arr.length}</small></h3><button type="button" class="btn sm" data-impall="${id}" style="margin-left:auto">Zaznacz wszystkie</button><button type="button" class="btn sm" data-impnone="${id}">Odznacz</button></div>${hint?`<p class="hint">${hint}</p>`:''}<div class="ilist">${arr.map(row).join('')||'<p class="hint">Brak.</p>'}</div></section>`;
+ $('impBody').innerHTML=`<p class="hint">Filmy YouTube z zakładek: <b>${IMP.items.length+IMP.inLib}</b>${IMP.inLib?` · już w bibliotece: ${IMP.inLib}`:''}${IMP.ign?` · wcześniej odrzucone: ${IMP.ign} <span class="link" data-impign>${IMP.showIgn?'ukryj':'pokaż'}</span>`:''}${IMP.checking>0?` · <span style="color:var(--gold)">sprawdzam tytuły w YouTube… zostało ${IMP.checking}</span>`:''}</p>
+  ${sec('d','Taniec – zaznaczone automatycznie',dance,'')}${sec('o','Pozostałe',rest,'Tytuł nie wskazuje na taniec. Zaznacz, jeśli któryś jednak jest taneczny.')}`;
+ $('impGo').textContent=`Importuj zaznaczone (${nsel})`;$('impGo').disabled=!nsel;
+}
+document.addEventListener('change',e=>{if(e.target.dataset?.imp){const it=IMP.items.find(i=>i.id===e.target.dataset.imp);it.sel=e.target.checked;$('impGo').textContent=`Importuj zaznaczone (${IMP.items.filter(i=>i.sel).length})`;$('impGo').disabled=!IMP.items.some(i=>i.sel)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-impall],[data-impnone],[data-impign]');if(!b||!IMP)return;
+ if('impign'in b.dataset)IMP.showIgn=!IMP.showIgn;else{const on='impall'in b.dataset,g=b.dataset.impall||b.dataset.impnone;for(const i of IMP.items)if((IMP.showIgn||!i.ignored)&&((g==='d')===(i.score>0)))i.sel=on}
+ drawImp()});
+$('impGo').onclick=async()=>{
+ const useF=$('impFold').checked,rem=$('impRem').checked;db.ignored||={};const added=[];
+ for(const i of IMP.items){
+  if(i.sel){const v=addVideoQuiet(i.id,{title:i.ytTitle||i.title,collections:useF&&i.folder?[i.folder]:[]});if(v){if(i.ytTitle){v.origTitle=i.ytTitle;v.channel=i.channel||''}autoTag(v,[i.path,i.folder].join(' '));added.push(v)}delete db.ignored[i.id]}
+  else if(rem)db.ignored[i.id]=Date.now();
+ }
+ save();render();$('impDlg').close();IMP=null;toast(`Zaimportowano ${added.length} filmów`);
+ for(const v of added)if(!v.origTitle)await fillMeta(v);
+};
+$('impDlg').addEventListener('close',()=>{IMP=null});
+
+let FF={q:'',st:'all',open:null,exp:new Set};
+try{FF.exp=new Set(JSON.parse(localStorage.getItem(KEY+'.figexp'))||[])}catch(e){}
+const saveExp=()=>{try{localStorage.setItem(KEY+'.figexp',JSON.stringify([...FF.exp]))}catch(e){}};
+function renderFig(){
+ const cls=CLASS[db.cls];const allK=FIGS.filter(f=>cls.includes(f.d)).map(f=>f.k);const tot=prog(allK);
+ const q=FF.q.toLowerCase().trim(),filt=q||FF.st!=='all';
+ const famBlock=fam=>{
+  const ds=cls.filter(d=>DANCES[d][1]===fam).sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+  const fk=FIGS.filter(f=>ds.includes(f.d)).map(f=>f.k),fc=prog(fk);
+  let h=`<div class="famcol"><h2 class="famh">${FAMN[fam]}<small>${fc[2]+fc[3]}/${fk.length} · ${pct(fc)}%</small></h2>`;
+  for(const d of ds){
+   const all=FIGS.filter(f=>f.d===d),c=prog(all.map(f=>f.k));
+   const list=all.filter(f=>(!q||f.n.toLowerCase().includes(q)||fs(f.k).notes.toLowerCase().includes(q))&&(FF.st==='all'||(FF.st==='notes'?fs(f.k).notes:fs(f.k).s==FF.st)));
+   if(filt&&!list.length)continue;
+   const open=filt||FF.exp.has(d);const mats=all.reduce((a,f)=>a+fs(f.k).mat.length,0);
+   h+=`<section class="dance ${open?'open':''}" id="d-${d}"><button class="dhead" data-dtog="${d}" aria-expanded="${open}">
+    <span class="dn">${DANCES[d][0]}</span><span class="dpct">${pct(c)}%</span>
+    <span class="tr">${barI(c,all.length)}</span>
+    <span class="dst"><b>${c[2]+c[3]}</b>/${all.length} umiem · ${c[1]} w nauce${mats?` · 🎬 ${mats}`:''}${filt?` · pasuje: ${list.length}`:''}</span><span class="chev">›</span></button>
+    ${open?`<div class="figs">${list.map(figRow).join('')}</div>`:''}</section>`;
+  }
+  return h+'</div>';
+ };
+ $('vFig').innerHTML=`<section class="hero fhero"><div><h1>Repertuar PTT – klasa ${db.cls}</h1><p class="hint" style="font-size:15px">Młodzież + Dorośli (16+) · repertuar BASIC</p>
+   <div class="seg" style="max-width:280px;margin-top:12px">${['F','E','D'].map(c=>`<button data-cls="${c}" class="${db.cls===c?'on':''}">Klasa ${c}</button>`).join('')}</div></div>
+  <div class="fsum"><div class="big">${pct(tot)}%</div><p class="hint">${tot[2]+tot[3]} z ${allK.length} figur umiesz · ${tot[1]} w nauce</p><span class="tr wide">${barI(tot,allK.length)}</span>
+   <div class="legend"><span><i class="s1"></i>Poznaję</span><span><i class="s2"></i>Umiem</span><span><i class="s3"></i>Opanowane</span></div></div></section>
+ <div class="fbar"><input id="fq" type="search" placeholder="Szukaj figury lub notatki…" value="${esc(FF.q)}">
+  <select id="fst" aria-label="Status"><option value="all">Każdy status</option>${STN.map((n,i)=>`<option value="${i}" ${FF.st==i?'selected':''}>${n}</option>`).join('')}<option value="notes" ${FF.st==='notes'?'selected':''}>Z notatkami</option></select>
+  ${filt?'':`<button class="btn sm" data-dall="1">Rozwiń wszystkie</button><button class="btn sm" data-dall="0">Zwiń</button>`}</div>
+ <div class="famgrid">${famBlock('ST')}${famBlock('LA')}</div>
+ <p class="src">Źródło: Polskie Towarzystwo Taneczne – <a href="https://taniec.pl/wp-content/uploads/2024/12/wykaz_figur_-obowiazujacy_od_01.09.2015r.pdf" target="_blank" rel="noopener">Wykaz figur, repertuar BASIC (klasy F, E, D), obowiązuje od 01.09.2015</a>; tańce wg <a href="https://taniec.pl/wp-content/uploads/2026/04/Przepisy-Sportowego-Tanca-Towarzyskiego-PTT-4.04.2026.pdf" target="_blank" rel="noopener">Przepisów STT PTT z 4.04.2026</a>. Litery przy figurach to podręcznik źródłowy (I – ISTD, H – Guy Howard, L – Walter Laird, SU – Laird Supplement, S-H – Smith-Hampshire, S/C/R/P/J – ISTD Samba/Cha/Rumba/Paso/Jive).</p>`;
 }
 function figRow(f){
  const x=fs(f.k),pr=practiced(f.k);const open=FF.open===f.k;
@@ -1284,8 +1444,10 @@ $('sesDlg').addEventListener('close',()=>{$('sDel').textContent='Usuń';delete $
 
 /* ---- training events ---- */
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-cls],[data-fstyle],[data-jump],[data-fset],[data-fopen],[data-unmat],[data-snew],[data-sedit],[data-sdone],[data-wk]');if(!b)return;const d=b.dataset;
- if(d.cls){db.cls=d.cls;db.clsAt=Date.now();save();renderFig()}
+ const b=e.target.closest('[data-dtog],[data-dall],[data-cls],[data-fstyle],[data-jump],[data-fset],[data-fopen],[data-unmat],[data-snew],[data-sedit],[data-sdone],[data-wk]');if(!b)return;const d=b.dataset;
+ if(d.dtog){FF.exp.has(d.dtog)?FF.exp.delete(d.dtog):FF.exp.add(d.dtog);saveExp();renderFig()}
+ else if(d.dall){FF.exp=d.dall==='1'?new Set(ORDER):new Set;saveExp();renderFig()}
+ else if(d.cls){db.cls=d.cls;db.clsAt=Date.now();save();renderFig()}
  else if(d.fstyle){FF.style=d.fstyle;renderFig()}
  else if(d.jump){document.getElementById('d-'+d.jump)?.scrollIntoView({behavior:'smooth'})}
  else if(d.fset){e.stopPropagation();const cur=fs(d.fset).s,s=+d.s;setF(d.fset,{s:'exact'in d?s:(cur===s?s-1:s)});renderFig()}
