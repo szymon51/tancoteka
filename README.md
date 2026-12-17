@@ -8,3 +8,8 @@ Biblioteka materiałów tanecznych z YouTube + śledzenie postępów i plan tren
 
 Dane są w przeglądarce (localStorage). Kopia: „Import / kopia” → „Pobierz kopię”.
 `figures.txt` – źródłowa lista figur (wbudowana w `index.html`).
+
+## Telefon i synchronizacja
+- iPhone: Safari → Udostępnij → Do ekranu początkowego (działa jak aplikacja, także offline).
+- Synchronizacja: Ustawienia → podłącz prywatne repozytorium GitHub (np. `tancoteka-dane`) tokenem z uprawnieniem *Contents: read & write* tylko do tego repozytorium. Dane trafiają do pliku `tancoteka.json`; zmiany z obu urządzeń są łączone.
+- Bez synchronizacji: kopia `.json` w iCloud Drive (Ustawienia → Pobierz / Wczytaj kopię).
