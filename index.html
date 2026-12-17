@@ -303,8 +303,8 @@ header{padding-top:env(safe-area-inset-top)}
 .tr.wide{display:flex;height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:8px}
 .fsum .big{line-height:1}
 /* import */
-#impDlg{display:none;flex-direction:column}#impDlg[open]{display:flex}
-#impDlg .mbody{flex:1}
+#impDlg,#cleanDlg{display:none;flex-direction:column}#impDlg[open],#cleanDlg[open]{display:flex}
+#impDlg .mbody,#cleanDlg .mbody{flex:1}
 .isec{margin-bottom:22px}.isec h3{font-size:19px}.isec h3 small{font:13px Inter;color:var(--mute)}
 .ilist{display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .irow{display:flex;gap:10px;align-items:center;padding:6px;border-radius:10px;cursor:pointer;background:var(--card)}
@@ -399,6 +399,11 @@ header{padding-top:env(safe-area-inset-top)}
   <h3 style="margin-top:24px">Kopia zapasowa</h3>
   <p class="hint">Plik kopii możesz trzymać w iCloud Drive (na iPhonie: Pobierz → Zachowaj w Plikach). Wczytanie kopii łączy dane, niczego nie kasuje.</p>
   <div class="row"><button class="btn" id="expBtn">Pobierz kopię (.json)</button><button class="btn" id="copyBtn">Kopiuj do schowka</button><label class="btn" for="impFile">Wczytaj kopię…</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+  <h3 style="margin-top:24px">Porządki w bibliotece</h3>
+  <p class="hint">Przejrzę zaimportowane filmy i zaproponuję usunięcie tych, które nie są związane z tańcem. Usunięte filmy nie wrócą przy kolejnym imporcie zakładek.</p>
+  <div class="row"><button class="btn pri" id="cleanBtn">Znajdź filmy niezwiązane z tańcem</button></div>
+  <p class="hint" style="margin-top:14px">Albo zacznij od zera: usuń wszystkie filmy i wycinki (postępy figur i plan treningów zostają), a potem zaimportuj zakładki ponownie.</p>
+  <div class="row"><button class="btn danger" id="wipeBtn">Usuń wszystkie filmy</button><button class="btn" id="forgetBtn">Zapomnij odrzucone przy imporcie</button></div>
   <h3 style="margin-top:24px">Odśwież tytuły</h3>
   <div class="row"><button class="btn" id="refetchBtn">Pobierz brakujące tytuły z YouTube</button></div>
  </div>
@@ -424,6 +429,12 @@ header{padding-top:env(safe-area-inset-top)}
  <div class="mhead"><h2>Import zakładek z Safari</h2><button class="x" data-close>&times;</button></div>
  <div class="mbody"><div id="impBody"></div></div>
  <div class="ifoot"><label class="hint"><input type="checkbox" id="impFold" checked> foldery jako kolekcje</label><label class="hint"><input type="checkbox" id="impRem" checked> zapamiętaj odznaczone (nie pokazuj ich ponownie)</label><button class="btn pri" id="impGo">Importuj</button></div>
+</dialog>
+<!-- Cleanup -->
+<dialog id="cleanDlg">
+ <div class="mhead"><h2>Porządki w bibliotece</h2><button class="x" data-close>&times;</button></div>
+ <div class="mbody"><div id="cleanBody"></div></div>
+ <div class="ifoot"><span class="hint">Usunięte zsynchronizują się na wszystkich urządzeniach.</span><button class="btn pri" id="clGo">Usuń zaznaczone</button></div>
 </dialog>
 <!-- Session dialog -->
 <dialog id="sesDlg">
@@ -1273,13 +1284,13 @@ function autoTag(v,extra=''){
  }
  return ch;
 }
-function danceScore(b){
+function danceScore(b,self){
  const t=[b.title,b.folder,b.channel].join(' | ');
  if(guessStyles(t).length)return 3;
  if(matchFigs(t,null).some(x=>x.a.includes(' ')))return 3;
  if(FAMRX.LA.test(t)||FAMRX.ST.test(t))return 2;
  if(DANCERX.test(t))return 2;
- const inst=new Set(db.videos.flatMap(v=>[...v.instructors,v.channel||'']).filter(x=>x&&x.length>3).map(x=>x.toLowerCase()));
+ const inst=new Set(db.videos.filter(v=>v.id!==self).flatMap(v=>[...v.instructors,v.styles.length?v.channel||'':'']).filter(x=>x&&x.length>3).map(x=>x.toLowerCase()));
  for(const x of inst)if(t.toLowerCase().includes(x))return 2;
  return 0;
 }
@@ -1337,6 +1348,48 @@ $('impGo').onclick=async()=>{
  for(const v of added)if(!v.origTitle)await fillMeta(v);
 };
 $('impDlg').addEventListener('close',()=>{IMP=null});
+/* ---- porządki w bibliotece ---- */
+let CL=null;
+async function openClean(){
+ $('moreDlg').close();
+ CL={items:db.videos.map(v=>({v,score:null,sel:false})),checking:0};
+ $('cleanDlg').showModal();
+ // brakujące tytuły z YouTube
+ const need=CL.items.filter(i=>!i.v.origTitle);CL.checking=need.length;scoreClean();drawClean();
+ const run=async()=>{while(need.length&&CL&&$('cleanDlg').open){const i=need.shift();await fillMetaQuiet(i.v);CL.checking--;scoreClean();drawCleanSoon()}};
+ await Promise.all([run(),run(),run(),run()]);if(CL){scoreClean();drawClean()}
+}
+async function fillMetaQuiet(v){const m=await meta(v.ytId);if(m){v.origTitle=m.title;v.channel=m.author;if(!v.title)v.title=m.title}}
+function scoreClean(){
+ for(const i of CL.items){const v=i.v;const s=v.styles.length||v.instructors.length||v.comments.length||v.desc||db.clips.some(c=>c.videoId===v.id)||Object.values(db.figs).some(f=>f.mat?.includes('video:'+v.id))?3:danceScore({title:[v.title,v.origTitle].join(' | '),folder:v.collections.join(' '),channel:v.channel||''},v.id);
+  if(i.score===null||i.score!==s){if(i.score===null||!i.touched)i.sel=s===0;i.score=s}}
+}
+let clT=null;const drawCleanSoon=()=>{clearTimeout(clT);clT=setTimeout(drawClean,250)};
+function drawClean(){
+ if(!CL)return;const bad=CL.items.filter(i=>i.score===0),ok=CL.items.filter(i=>i.score>0);const n=CL.items.filter(i=>i.sel).length;
+ const row=i=>`<label class="irow"><input type="checkbox" data-cl="${esc(i.v.id)}" ${i.sel?'checked':''}><img loading="lazy" src="${thumb(esc(i.v.ytId))}" alt=""><span><b>${esc(i.v.title||i.v.origTitle||'(bez tytułu)')}</b><small>${esc([i.v.collections.join(', '),i.v.channel].filter(Boolean).join(' · '))}</small>${i.v.styles.length?`<span class="meta">${i.v.styles.map(s=>`<span class="tag s">${esc(s)}</span>`).join('')}</span>`:''}</span></label>`;
+ const sec=(id,name,arr,hint)=>`<section class="isec"><div class="row"><h3>${name} <small>${arr.length}</small></h3><button type="button" class="btn sm" data-clall="${id}" style="margin-left:auto">Zaznacz wszystkie</button><button type="button" class="btn sm" data-clnone="${id}">Odznacz</button></div><p class="hint">${hint}</p><div class="ilist">${arr.map(row).join('')||'<p class="hint">Brak.</p>'}</div></section>`;
+ $('cleanBody').innerHTML=`<p class="hint">Filmy w bibliotece: <b>${CL.items.length}</b>${CL.checking>0?` · <span style="color:var(--gold)">sprawdzam tytuły w YouTube… zostało ${CL.checking}</span>`:''}</p>
+  ${sec('b','Raczej nie taniec – zaznaczone do usunięcia',bad,'Nic w tytule, kanale ani kolekcji nie wskazuje na taniec. Odznacz te, które chcesz zachować.')}
+  ${sec('g','Taniec – zostają',ok,'Filmy z rozpoznanym stylem, figurą albo Twoimi notatkami, wycinkami lub komentarzami.')}`;
+ $('clGo').textContent=`Usuń zaznaczone (${n})`;$('clGo').disabled=!n;
+}
+document.addEventListener('change',e=>{if(e.target.dataset?.cl&&CL){const i=CL.items.find(x=>x.v.id===e.target.dataset.cl);i.sel=e.target.checked;i.touched=1;const n=CL.items.filter(x=>x.sel).length;$('clGo').textContent=`Usuń zaznaczone (${n})`;$('clGo').disabled=!n}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-clall],[data-clnone]');if(!b||!CL)return;const on='clall'in b.dataset,g=b.dataset.clall||b.dataset.clnone;for(const i of CL.items)if((g==='b')===(i.score===0)){i.sel=on;i.touched=1}drawClean()});
+function removeVideos(ids){
+ const set=new Set(ids);db.ignored||={};
+ for(const v of db.videos)if(set.has(v.id))db.ignored[v.ytId]=Date.now();
+ db.videos=db.videos.filter(v=>!set.has(v.id));db.clips=db.clips.filter(c=>!set.has(c.videoId));
+ for(const f of Object.values(db.figs))if(f.mat?.length)f.mat=f.mat.filter(m=>{const[t,id]=m.split(':');return t==='clip'?!!C(id):!!V(id)});
+}
+$('clGo').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Na pewno? Kliknij ponownie';return}delete b.dataset.sure;
+ const ids=CL.items.filter(i=>i.sel).map(i=>i.v.id);removeVideos(ids);save();render();$('cleanDlg').close();toast(`Usunięto ${ids.length} filmów`)};
+$('cleanDlg').addEventListener('close',()=>{CL=null;delete $('clGo').dataset.sure});
+$('cleanBtn').onclick=openClean;
+$('wipeBtn').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Na pewno usunąć wszystkie ${db.videos.length} filmów? Kliknij ponownie`;return}
+ delete b.dataset.sure;const n=db.videos.length;db.videos=[];db.clips=[];for(const f of Object.values(db.figs))f.mat=[];db.ignored={};save();render();b.textContent='Usuń wszystkie filmy';$('moreDlg').close();toast(`Usunięto ${n} filmów – możesz zaimportować zakładki od nowa`)};
+$('forgetBtn').onclick=()=>{const n=Object.keys(db.ignored||{}).length;db.ignored={};save();toast(n?`Zapomniano ${n} odrzuconych filmów`:'Lista odrzuconych jest pusta')};
+
 
 let FF={q:'',st:'all',open:null,exp:new Set};
 try{FF.exp=new Set(JSON.parse(localStorage.getItem(KEY+'.figexp'))||[])}catch(e){}
