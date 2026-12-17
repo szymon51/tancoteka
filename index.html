@@ -329,6 +329,21 @@ header{padding-top:env(safe-area-inset-top)}
  .fbar{gap:6px;position:static!important}.fbar select{flex:1}
  .dance.open{overflow:visible}.dance.open .dhead{position:sticky;top:var(--hh,56px);z-index:2;background:var(--card);border-radius:12px 12px 0 0}
  .dhead{padding:12px 14px}.dn,.dpct{font-size:17px}.famh{font-size:22px}.irow img{width:80px}.ifoot{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.ifoot .btn{width:100%;margin:0}}
+
+/* triage */
+.tribanner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--gold) 14%,var(--card));border-radius:12px;padding:10px 14px;margin-bottom:16px}
+.tribanner span{flex:1}
+.tribar{display:flex;gap:12px;align-items:center;margin-bottom:14px;position:sticky;top:var(--hh,60px);z-index:3;background:var(--bg);padding:8px 0}
+.tribar div{flex:1}.tribar h2{font-size:24px}
+.trilist{display:flex;flex-direction:column;gap:8px}
+.tri{display:flex;gap:12px;background:var(--card);border-radius:12px;padding:10px;align-items:flex-start}
+.tri.done{box-shadow:inset 3px 0 0 #5fd49a}
+.tthumb{width:180px;aspect-ratio:16/9;flex:none;border-radius:8px;background:#000 center/cover}
+.tinfo{flex:1;display:flex;flex-direction:column;gap:4px}
+.tinfo b{font-weight:600;line-height:1.3}.tinfo small{color:var(--mute);font-size:12px}
+.tch{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.tch .hint{width:22px;font-size:11px}
+.tch .chip{min-height:34px;padding:4px 10px}
+@media(max-width:700px){.tri{flex-direction:column}.tthumb{width:100%}.tch .chip{flex:1 0 auto}.tribar h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -856,7 +871,8 @@ Windmill | I, L, J
 <script>
 {
 const KEY='tancoteka.v1';
-const STYLES=[['Cha-cha',/cha[\s-]*cha|chacha/i],['Rumba',/rumba/i],['Samba',/samba/i],['Jive',/\bjive/i],['Paso doble',/paso\s*-?\s*doble|\bpaso\b/i],['Walc angielski',/(slow|angielsk\w*|english|wolny)\s*walt?[cz]|walc\s*angielsk|(?<!viennese\s|vienna\s)\bwaltz\b|\bwalc\b(?!\s*wiede)/i],['Walc wiedeński',/wiede|vienn/i],['Tango',/\btango\b(?!\s*argent)/i],['Tango argentyńskie',/tango\s*argent|argentin/i],['Fokstrot',/fox\s*-?\s*trot|fokstrot|slow\s*fox(?!\s*trot)/i],['Quickstep',/quick\s*-?\s*step/i],['Salsa',/salsa/i],['Bachata',/bachata/i],['Kizomba',/kizomba/i],['Zouk',/zouk/i],['West Coast Swing',/west\s*coast|\bwcs\b/i],['Lindy hop',/lindy/i],['Disco fox',/disco\s*fox/i]];
+const STYLES=[['Cha-cha',/cha[\s-]*cha|chacha|cza[\s-]*cz[aey]|czacz/i],['Rumba',/rumb[aeyęąi]/i],['Samba',/samb[aeyęąi]/i],['Jive',/\bjive|\bd[zż]ajw|\bjajv/i],['Paso doble',/paso\s*-?\s*dobl|pasodobl|\bpaso\b/i],['Walc angielski',/(slow|angielsk\w*|english|woln\w*)\s*walt?[cz]|walc\w*\s*angielsk|(?<!viennese\s|vienna\s)\bwaltz\b|\bwalc(a|u|em|e)?\b(?!\s*wiede)/i],['Walc wiedeński',/wiede|vienn|wiener/i],['Tango',/\btang(o|a|iem|u)\b(?!\s*argent)/i],['Tango argentyńskie',/tango\s*argent|argentin/i],['Fokstrot',/fo[xk]s?\s*-?\s*trot|slow\s*-?\s*fox(?!\s*trot)|slowfox/i],['Quickstep',/quick\s*-?\s*step|kwik\s*step/i],['Salsa',/salsa/i],['Bachata',/bachata/i],['Kizomba',/kizomba/i],['Zouk',/zouk/i],['West Coast Swing',/west\s*coast|\bwcs\b/i],['Lindy hop',/lindy/i],['Disco fox',/disco\s*fox/i]];
+const HINT=[[/fleckerl/i,'Walc wiedeński'],[/bota\s*-?\s*fog|volta|corta\s*jaca|cruzado|samba\s*walk|plait/i,'Samba'],[/guapacha|there and back|turkish towel|follow my leader|cuban break|time\s*steps?/i,'Cha-cha'],[/cucarach|kiki walk|sliding doors|three alemanas|fencing/i,'Rumba'],[/banderill|\bhuit\b|\bappel\b|sur place|\becart\b|la passe|coup de pique|fregolina|chass[eé] cape|sixteen|grand circle|spanish line/i,'Paso doble'],[/american spin|chicken walk|stop and go|\bmooch|\bwhip\b|link rock|fallaway rock|change of place|toe heel swivel|catapult|miami special|chugging/i,'Jive'],[/four step|five step|brush tap|rock turn|oversway|back corte|closed promenade/i,'Tango'],[/\btipsy|\bv-?6\b|fish\s*-?\s*tail|running right turn|quick run|quarter turns?|zig\s*-?\s*zag back lock/i,'Quickstep'],[/feather step|three step|top spin|hover telemark|reverse wave|natural telemark|curved feather|bounce fallaway/i,'Fokstrot'],[/hesitation change|drag hesitation|closed wing|left whisk|weave in waltz|natural spin turn and/i,'Walc angielski']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -869,7 +885,7 @@ const STYLE2D={'Walc angielski':'WA','Tango':'T','Walc wiedeński':'WW','Fokstro
 const famOfStyle=s=>{const d=STYLE2D[s];return!d?'':['WA','T','WW','F','Q'].includes(d)?'ST':'LA'};
 const famOf=i=>{const f=new Set(i.styles.map(famOfStyle).filter(Boolean));if(f.size===1)return[...f][0];if(f.size>1)return'MIX';return i.v.fam||''};
 const FAMN={ST:'Standard',LA:'Latin'};
-const guessStyles=t=>STYLES.filter(([,r])=>r.test(t)).map(([n])=>n);
+const guessStyles=t=>{const g=STYLES.filter(([,r])=>r.test(t)).map(([n])=>n);if(g.length)return g;const h=[...new Set(HINT.filter(([r])=>r.test(t)).map(([,n])=>n))];return h.length===1?h:[]};
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)};
 const ago=ts=>new Date(ts).toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
 
@@ -1015,6 +1031,7 @@ function addVideo(url,o={}){
 }
 
 /* ---------- filters & listing ---------- */
+let TRI=null;
 let F={q:'',fam:'all',kind:'all',styles:new Set,instructors:new Set,collections:new Set,fav:false,sort:'new',group:''};
 try{const s=JSON.parse(localStorage.getItem(KEY+'.ui'));if(s){F.kind=s.kind||'all';F.sort=s.sort||'new';F.group=s.group??'fam';F.fam=s.fam||'all'}else F.group='fam'}catch(e){}
 const saveUi=()=>{try{localStorage.setItem(KEY+'.ui',JSON.stringify({kind:F.kind,sort:F.sort,group:F.group,fam:F.fam}))}catch(e){}};
@@ -1067,10 +1084,12 @@ function render(){
  $('count').textContent=`${items.length} ${items.length===1?'pozycja':(items.length%10>=2&&items.length%10<=4&&(items.length%100<10||items.length%100>=20)?'pozycje':'pozycji')}`;
  if(!db.videos.length){$('list').innerHTML=`<div class="empty"><h2>Twoja biblioteka tańca</h2><p>Wklej link do filmu z YouTube albo zaimportuj zakładki z Safari.<br>Potem nadaj własne tytuły, opisy, style i instruktorów, dodawaj komentarze i wycinaj fragmenty.</p><div class="row"><button class="btn pri" data-act="add">+ Dodaj film</button><button class="btn" data-act="import">Importuj zakładki Safari</button></div></div>`;return}
  if(!items.length){$('list').innerHTML=`<div class="empty"><h2>Nic nie znaleziono</h2><p>Zmień wyszukiwanie lub filtry.</p></div>`;return}
- if(!F.group){$('list').innerHTML=`<div class="grid">${items.map(card).join('')}</div>`;return}
+ if(TRI){renderTriage();return}
+ const ns=noStyle().length;const banner=ns?`<div class="tribanner"><span><b>${ns}</b> ${ns===1?'film nie ma':'filmów nie ma'} przypisanego stylu.</span><button class="btn sm pri" data-tristart>Przypisz szybko</button></div>`:'';
+ if(!F.group){$('list').innerHTML=banner+`<div class="grid">${items.map(card).join('')}</div>`;return}
  const k={style:'styles',instructor:'instructors',collection:'collections'}[F.group];
  const g=new Map;for(const i of items){const fm=famOf(i);const ks=F.group==='fam'?(fm==='MIX'?['Standard','Latin']:[FAMN[fm]||'— inne / bez stylu —']):(i[k].length?i[k]:['— bez przypisania —']);for(const x of ks){if(!g.has(x))g.set(x,[]);g.get(x).push(i)}}
- $('list').innerHTML=[...g].sort((a,b)=>a[0].startsWith('—')?1:b[0].startsWith('—')?-1:F.group==='fam'?(a[0]==='Standard'?-1:1):a[0].localeCompare(b[0],'pl')).map(([n,a])=>`<section class="group"><h2>${esc(n)}<small>${a.length}</small></h2><div class="grid">${a.map(card).join('')}</div></section>`).join('');
+ $('list').innerHTML=banner+[...g].sort((a,b)=>a[0].startsWith('—')?1:b[0].startsWith('—')?-1:F.group==='fam'?(a[0]==='Standard'?-1:1):a[0].localeCompare(b[0],'pl')).map(([n,a])=>`<section class="group"><h2>${esc(n)}<small>${a.length}</small></h2><div class="grid">${a.map(card).join('')}</div></section>`).join('');
 }
 
 /* ---------- player ---------- */
@@ -1167,7 +1186,7 @@ document.addEventListener('click',e=>{
  if(d.seek){loop=null;seek(+d.seek);renderCtl();return}
  if(d.range){const[a,b]=d.range.split(',').map(Number);playRange(a,b);return}
  if(d.setnow){$(d.setnow).value=fmt(now());return}
- if(d.rmtag){o[d.rmtag].splice(+d.n,1);save();renderDet();render();return}
+ if(d.rmtag){o[d.rmtag].splice(+d.n,1);if(d.rmtag==='styles'&&!o.styles.length)o.noAuto=1;save();renderDet();render();return}
  if('chan'in d){o.instructors.push(o.channel);save();renderDet();render();return}
  if('preview'in d){const a=parseT($('nStart').value),b=parseT($('nEnd').value);if(a==null||b==null||b<=a)return toast('Ustaw poprawny start i koniec');playRange(a,b);return}
  if('saveclip'in d){const a=parseT($('nStart').value),b=parseT($('nEnd').value);if(a==null||b==null||b<=a)return toast('Ustaw poprawny start i koniec');
@@ -1258,7 +1277,7 @@ function figIndex(){if(FIX)return FIX;FIX=[];
  for(const f of FIGS){const al=new Set;const base=f.n.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim();al.add(base);
   for(const m of f.n.matchAll(/\(([^()]*)\)/g)){const x=m[1].trim();if(!/^(development|developments|after|to |on |in |lf|rf|along|including|with|danced|fallaway;|the |slow|basic|advanced|lady|op on)/i.test(x)&&x.split(' ').length<=4)al.add(x)}
   for(const a of al){const n=nrm(a).trim();if(n.length>=5&&!GENERIC.has(n))FIX.push({f,a:n})}}
- for(const[a,ks]of Object.entries(ALIAS))for(const k of ks){const f=FK(k);if(f)FIX.push({f,a:nrm(a).trim()})}
+ for(const[a,ks]of Object.entries(ALIAS))for(const k of ks){const f=FK(k);if(f)FIX.push({f,a:nrm(a).trim(),al:1})}
  return FIX}
 function matchFigs(text,dances){
  const t=nrm(text);let m=figIndex().filter(x=>(!dances||dances.includes(x.f.d))&&t.includes(' '+x.a+' '));
@@ -1268,15 +1287,16 @@ function matchFigs(text,dances){
 }
 // nadaj style / rodzinę / figury
 function autoTag(v,extra=''){
- const text=[v.title,v.origTitle,extra,...v.collections].join(' | ');
+ const text=[v.title,v.origTitle,v.channel,v.desc,extra,...v.collections,...(v.comments||[]).map(c=>c.text)].join(' | ');
  let ch=false;
  const known=v.origTitle||v.title;
- if(!v.sg){if(!v.styles.length){const g=guessStyles(text);if(g.length)v.styles=g}if(!v.fam){const f=famGuess(text);if(f)v.fam=f}if(v.origTitle||v.styles.length){v.sg=1;ch=true}}
+ if(!v.styles.length&&!v.noAuto){const g=guessStyles(text);if(g.length){v.styles=g;v.af=0;ch=true}}
+ if(!v.fam){const f=famGuess(text);if(f){v.fam=f;ch=true}}
  if(known&&!v.af){
   const ds=v.styles.map(s=>STYLE2D[s]).filter(Boolean);
   let hits=ds.length?matchFigs(text,ds):[];
   if(!ds.length){ // bez stylu: tylko wieloczłonowe nazwy jednoznaczne dla jednego tańca
-   const all=matchFigs(text,null).filter(x=>x.a.includes(' '));const dset=new Set(all.map(x=>x.f.d));
+   const all=matchFigs(text,null).filter(x=>x.a.includes(' ')||x.al);const dset=new Set(all.map(x=>x.f.d));
    if(dset.size===1){hits=all;const d=[...dset][0];const sn=Object.keys(STYLE2D).find(s=>STYLE2D[s]===d);if(sn){v.styles=[sn];ch=true}}
   }
   for(const x of hits.slice(0,8)){const cur=fs(x.f.k);const key='video:'+v.id;if(!cur.mat.includes(key)){db.figs[x.f.k]=Object.assign(cur,{mat:[...cur.mat,key]});ch=true}}
@@ -1294,8 +1314,6 @@ function danceScore(b,self){
  for(const x of inst)if(t.toLowerCase().includes(x))return 2;
  return 0;
 }
-// jednorazowo dla istniejącej biblioteki
-{let n=0;for(const v of db.videos){if(v.styles.includes('Foxtrot')){v.styles=v.styles.map(s=>s==='Foxtrot'?'Fokstrot':s)}if(autoTag(v))n++}if(n){save();render()}}
 
 /* ---- import zakładek z podglądem ---- */
 let IMP=null;
@@ -1348,6 +1366,29 @@ $('impGo').onclick=async()=>{
  for(const v of added)if(!v.origTitle)await fillMeta(v);
 };
 $('impDlg').addEventListener('close',()=>{IMP=null});
+/* ---- szybkie przypisywanie stylów ---- */
+const TRI_ST=['Walc angielski','Tango','Walc wiedeński','Fokstrot','Quickstep'],TRI_LA=['Samba','Cha-cha','Rumba','Paso doble','Jive'];
+const SHORT={'Walc angielski':'Walc ang.','Walc wiedeński':'Walc wied.','Paso doble':'Paso'};
+function noStyle(){return db.videos.filter(v=>!v.styles.length)}
+function renderTriage(){
+ const vs=TRI.map(V).filter(Boolean);
+ const btn=(v,s)=>`<button class="chip ${v.styles.includes(s)?'on':''}" data-tri="${esc(v.id)}" data-st="${esc(s)}">${esc(SHORT[s]||s)}</button>`;
+ $('list').innerHTML=`<div class="tribar"><div><h2>Przypisz style</h2><p class="hint">Stuknij taniec przy filmie (można kilka). Miniaturą otworzysz podgląd. Zrobione: ${vs.filter(v=>v.styles.length).length} z ${vs.length}</p></div><button class="btn pri" data-triend>Gotowe</button></div>
+ <div class="trilist">${vs.map(v=>`<div class="tri ${v.styles.length?'done':''}"><button class="tthumb" data-open="video:${esc(v.id)}" style="background-image:url('${thumb(esc(v.ytId))}')" aria-label="Podgląd"></button>
+  <div class="tinfo"><b>${esc(v.title||v.origTitle||'(bez tytułu)')}</b><small>${esc([v.channel,v.collections.join(', ')].filter(Boolean).join(' · '))}</small>
+  <div class="tch"><span class="hint">ST</span>${TRI_ST.map(s=>btn(v,s)).join('')}</div><div class="tch"><span class="hint">LA</span>${TRI_LA.map(s=>btn(v,s)).join('')}<button class="chip" data-trinot="${esc(v.id)}">✕ Nie taniec</button></div></div></div>`).join('')}</div>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-tri],[data-trinot],[data-tristart],[data-triend]');if(!b)return;
+ if('tristart'in b.dataset){TRI=noStyle().map(v=>v.id);renderTriage();scrollTo(0,0);return}
+ if('triend'in b.dataset){TRI=null;render();return}
+ if(b.dataset.trinot){const v=V(b.dataset.trinot);if(v){removeVideos([v.id]);save();TRI=TRI.filter(x=>x!==v.id);toast('Usunięto – nie wróci przy imporcie')}renderTriage();return}
+ const v=V(b.dataset.tri);if(!v)return;const s=b.dataset.st;
+ v.styles=v.styles.includes(s)?v.styles.filter(x=>x!==s):[...v.styles,s];
+ if(!v.styles.length)v.noAuto=1;else{v.af=0;autoTag(v)}
+ save();renderTriage();
+});
+
 /* ---- porządki w bibliotece ---- */
 let CL=null;
 async function openClean(){
@@ -1531,6 +1572,8 @@ function route(){
  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.view===v));
  if(v==='fig')renderFig();if(v==='plan')renderPlan();
 }
+// przy starcie: style dla istniejącej biblioteki
+{let n=0;for(const v of db.videos){if(v.styles.includes('Foxtrot')){v.styles=v.styles.map(s=>s==='Foxtrot'?'Fokstrot':s)}if(autoTag(v))n++}if(n){save();render()}}
 addEventListener('hashchange',route);route();
 $('navMore').onclick=e=>{e.preventDefault();openSettings()};
 $('moreBtn').onclick=openSettings;
