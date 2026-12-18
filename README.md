@@ -7,6 +7,7 @@ Biblioteka materiałów tanecznych z YouTube + śledzenie postępów i plan tren
 - **Import zakładek Safari** – podgląd z automatycznym wyborem filmów tanecznych, przypisaniem stylów i figur; odrzucone są zapamiętywane.
 - **Start** – przegląd: najbliższe treningi i turnieje, propozycje filmów, postęp figur, ostatnie notatki.
 - **Analiza ruchu (beta)** – MediaPipe Pose (lokalnie, w vendor/mediapipe, licencja Apache 2.0): szkielet 3D z nagrania, porównanie z wzorcem, wskazówki, wzorce 3D przy figurach.
+- **Moje wyniki turniejowe** – wczytaj plik wyników PTT (Skating System / „Dokumentacja zbiorcza”); aplikacja lokalnie wyciąga tylko Twoje wyniki: miejsca, rundy, krzyżyki i noty każdego sędziego, statystyki sędziów. Pliku nie wysyła ani nie zapisuje, dane innych par są pomijane.
 - **Notatki** – dziennik treningów (powiązany z kalendarzem po dacie) i zasady dla każdego stylu, z filtrami.
 - **Plan treningów** – kalendarz miesięczny z turniejami PTT (baza.taniec.pl; aktualizacja: Ustawienia → wklej tabelę z bazy),  figury do pracy, ocena i notatki po treningu, statystyki.
 

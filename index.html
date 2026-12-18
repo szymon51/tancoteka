@@ -109,6 +109,15 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
 #toast.show{opacity:1}
 .danger{color:#ff8a93}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}.rhd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.rline{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;color:inherit;text-align:left;padding:8px 0;cursor:pointer;font:inherit;border-top:1px solid var(--line)}.rline small{display:block;color:var(--mute)}.rline .chev{margin-left:auto;color:var(--mute);transition:.2s}.ritem.open .chev{transform:rotate(90deg)}
+.rpl{min-width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);font-weight:700;font-size:16px}.rpl.m1{background:var(--gold);color:#1a1206}.rpl.m2{background:#c9c9d1;color:#1a1a1a}.rpl.m3{background:#c98a55;color:#1a1206}
+.rdet{padding:0 0 10px;overflow-x:auto}.rdet h4{margin:12px 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.rtab{border-collapse:collapse;font-size:13px;min-width:100%}.rtab th,.rtab td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center}.rtab td:first-child,.rtab th:first-child{text-align:left;white-space:nowrap}.rtab th{color:var(--mute);font-weight:500}.rtab th[title]:not([title=""]){text-decoration:underline dotted;cursor:help}
+.rtab td.x{color:#7fe0a0;font-weight:700}.rtab td.o{color:var(--line)}.rtab td.pl{font-weight:600}.rtab td.p1{background:#f0b94d33;color:var(--gold)}.rtab td.p2,.rtab td.p3{background:#ffffff10}.rtab tr.rsum td{color:var(--mute);font-size:12.5px}
+.rrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.rrow input{margin-top:4px}
+.rjudges{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.rjudges summary{cursor:pointer}.ok{color:#7fe0a0}
+
 #filtBtn{display:none}
 @media(max-width:900px){
  .wrap{grid-template-columns:1fr}
@@ -616,7 +625,7 @@ i.n{background:#c58cff}
   <p class="hint">Filmy taneczne zaznaczę automatycznie i przypiszę im style oraz – gdy tytuł na to wskazuje – figury PTT. Resztę przejrzysz przed importem.</p>
   <h3 style="margin-top:24px">Notatki z Apple Notes</h3>
   <p class="hint">Wklej notatki – podzielę je na wpisy i przypiszę do stylów (z podglądem przed zapisem).</p>
-  <div class="row"><button class="btn" data-nimp data-close>⇪ Importuj notatki</button></div>
+  <div class="row"><button class="btn" data-nimp data-close>⇪ Importuj notatki</button><button class="btn" data-resimp data-close>🏆 Wczytaj wyniki turnieju</button></div>
   <h3 style="margin-top:24px">Kopia zapasowa</h3>
   <p class="hint">Plik kopii możesz trzymać w iCloud Drive (na iPhonie: Pobierz → Zachowaj w Plikach). Wczytanie kopii łączy dane, niczego nie kasuje.</p>
   <div class="row"><button class="btn" id="expBtn">Pobierz kopię (.json)</button><button class="btn" id="copyBtn">Kopiuj do schowka</button><label class="btn" for="impFile">Wczytaj kopię…</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>
@@ -660,6 +669,12 @@ i.n{background:#c58cff}
  <div class="mhead"><h2>Porządki w bibliotece</h2><button class="x" data-close>&times;</button></div>
  <div class="mbody"><div id="cleanBody"></div></div>
  <div class="ifoot"><span class="hint">Usunięte zsynchronizują się na wszystkich urządzeniach.</span><button class="btn pri" id="clGo">Usuń zaznaczone</button></div>
+</dialog>
+<!-- Results import -->
+<dialog id="resDlg">
+ <div class="mhead"><h2>Moje wyniki z turnieju</h2><button class="x" data-close>&times;</button></div>
+ <div class="mbody" id="resBody"></div>
+ <div class="ifoot"><span class="hint">Plik nie jest nigdzie wysyłany ani zapisywany.</span><button class="btn pri" id="resGo" hidden>Zapisz</button></div>
 </dialog>
 <!-- Notes import -->
 <dialog id="nimpDlg">
@@ -1398,11 +1413,11 @@ const ago=ts=>new Date(ts).toLocaleDateString('pl-PL',{day:'numeric',month:'shor
 /* ---------- data ---------- */
 let db={videos:[],clips:[]};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.videos)db=d}catch(e){}
-db.clips||=[];db.notes||=[];db.figs||={};db.sessions||=[];db.deleted||={};db.ignored||={};db.cls||='D';
+db.clips||=[];db.notes||=[];db.results||=[];db.figs||={};db.sessions||=[];db.deleted||={};db.ignored||={};db.cls||='D';
 /* ---- change stamping (for merge) ---- */
 const hc=new Map;
 const hk=x=>{const{upd,seen,...r}=x;return JSON.stringify(r)};
-const allRecs=()=>[...db.videos.map(v=>[v.id,v]),...db.clips.map(c=>[c.id,c]),...db.sessions.map(s=>[s.id,s]),...db.notes.map(n=>[n.id,n]),...Object.entries(db.figs).map(([k,f])=>['fig:'+k,f])];
+const allRecs=()=>[...db.videos.map(v=>[v.id,v]),...db.clips.map(c=>[c.id,c]),...db.sessions.map(s=>[s.id,s]),...db.notes.map(n=>[n.id,n]),...db.results.map(n=>[n.id,n]),...Object.entries(db.figs).map(([k,f])=>['fig:'+k,f])];
 function stamp(init){
  const now=Date.now(),ids=new Set;
  for(const[id,x]of allRecs()){ids.add(id);const h=hk(x);if(init){x.upd||=x.added||1}else if(hc.get(id)!==h)x.upd=now;hc.set(id,h)}
@@ -1438,6 +1453,8 @@ function merge(r){
  db.clips=m(db.clips,r.clips).map(c=>Object.assign({collections:[],comments:[],desc:'',fav:false},c));
  db.sessions=m(db.sessions,r.sessions);
  db.notes=m(db.notes||[],r.notes);
+ db.results=m(db.results||[],r.results||[]);
+ if((r.meAt||0)>(db.meAt||0)){db.me=r.me;db.meAt=r.meAt}
  const figs={...db.figs};for(const[k,f]of Object.entries(r.figs||{}))if(!figs[k]||(f.upd||0)>(figs[k].upd||0))figs[k]=f;db.figs=figs;
  if(r.clsAt>(db.clsAt||0)){db.cls=r.cls;db.clsAt=r.clsAt}
  db.deleted=del;
@@ -1445,7 +1462,7 @@ function merge(r){
  try{buildTours()}catch(e){}
  db.ignored={...(r.ignored||{}),...(db.ignored||{})};
 }
-const canon=d=>JSON.stringify({v:d.videos,c:d.clips,s:d.sessions,n:d.notes||[],f:Object.keys(d.figs||{}).sort().map(k=>[k,d.figs[k]]),x:d.deleted,l:d.cls,i:Object.keys(d.ignored||{}).sort(),t:d.tours?.at||0});
+const canon=d=>JSON.stringify({v:d.videos,c:d.clips,s:d.sessions,n:d.notes||[],r:d.results||[],me:d.me||'',f:Object.keys(d.figs||{}).sort().map(k=>[k,d.figs[k]]),x:d.deleted,l:d.cls,i:Object.keys(d.ignored||{}).sort(),t:d.tours?.at||0});
 async function syncNow(manual){
  if(!SY)return;if(syncBusy){syncAgain=true;return}
  syncBusy=true;syncErr='';syncUi();
@@ -2095,7 +2112,8 @@ function renderPlan(){
  ${calendarHtml(t)}
  ${upcomingTours(t)}
  <div class="cols"><div><h2 style="font-size:22px;margin:22px 0 10px">Nadchodzące treningi</h2><div class="list">${overdue.map(card).join('')}${up.map(card).join('')||(overdue.length?'':'<p class="hint">Nic nie zaplanowano.</p>')}</div></div>
- <div><h2 style="font-size:22px;margin:22px 0 10px">Historia</h2><div class="list">${past.map(card).join('')||'<p class="hint">Brak odbytych treningów.</p>'}</div></div></div>`;
+ <div><h2 style="font-size:22px;margin:22px 0 10px">Historia</h2><div class="list">${past.map(card).join('')||'<p class="hint">Brak odbytych treningów.</p>'}</div></div></div>
+ ${resultsHtml()}`;
 }
 let sF=new Set,sD=new Set,sR=0;
 function openSes(id,date,markDone){
@@ -2672,6 +2690,146 @@ $('shortcutUrl').textContent=location.origin+location.pathname+'?add=';
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
 setInterval(()=>{if(document.visibilityState==='visible')syncNow()},120000);
 syncUi();syncNow();
+/* ---- PTT results parser ---- */
+/* ---- PTT results parser (Skating System '2009 AWM Soft + "Dokumentacja zbiorcza") ---- */
+const RD_MAP={WA:'WA',W:'WA',SW:'WA',T:'T',TA:'T',TG:'T',WW:'WW',VW:'WW',F:'F',FO:'F',SF:'F',FX:'F',Q:'Q',QS:'Q',QU:'Q',S:'S',SA:'S',SB:'S',CC:'CC',CH:'CC',C:'CC',R:'R',RU:'R',RB:'R',P:'PD',PD:'PD',PA:'PD',J:'JV',JV:'JV',JI:'JV'};
+const RD_NAME=[[/walc wie|wiede|viennese/i,'WW'],[/walc ang|slow walt|english walt/i,'WA'],[/tango/i,'T'],[/fox|fokstrot/i,'F'],[/quick/i,'Q'],[/samba/i,'S'],[/cha/i,'CC'],[/rumba/i,'R'],[/paso/i,'PD'],[/jive/i,'JV']];
+const rdCode=h=>RD_MAP[h.toUpperCase()]||h.toUpperCase();
+const normN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+function parseResultsText(txt){
+ const L=txt.replace(/\r/g,'').split('\n');
+ const R={tour:'',date:'',place:'',cats:new Map,fmt:''};
+ const cat=name=>{name=name.replace(/\s+/g,' ').trim();if(!R.cats.has(name))R.cats.set(name,{name,couples:new Map,rounds:[],judges:{},n:0});return R.cats.get(name)};
+ const isDash=l=>/^\s*[-=]{10,}\s*$/.test(l);
+ if(L.some(l=>/TABELA TYPOWA/.test(l))){R.fmt='SS2009';
+  for(let i=0;i<L.length;i++){const l=L[i];let m;
+   if(m=l.match(/Nazwa turnieju:\s*(.+?)\s*\|?\s*$/))R.tour=m[1].trim();
+   if(m=l.match(/Miejsce i data:\s*(.+?)\s*\|?\s*$/)){const v=m[1].trim();R.place=v.split(',')[0];R.date=v.split(',').slice(1).join(',').trim()}
+   // results list: "WYNIKI TURNIEJU" + "Klasa i Styl: X"  or ZBIORCZE "Klasa: X w stylu: Y"
+   let cn=null;
+   if(/WYNIKI TURNIEJU/.test(l)){for(let k=i+1;k<i+4;k++){const q=L[k]?.match(/Klasa i Styl:\s*(.+)/);if(q){cn=q[1];break}}}
+   else if((m=l.match(/^\s*Klasa:\s*(.+?)\s+w stylu:\s*(.+?)\s*$/))&&!/Runda/.test(l)){
+     // either names table or places table follows; decide by header
+     let k=i+1;while(k<L.length&&!/^\s*\|/.test(L[k]))k++;const hd=L[k]||'';
+     if(/Imi|Nazwisk/.test(hd))cn=m[1]+' '+m[2]+' (łącznie)';
+     else if(/Suma/.test(hd)){const c=cat(m[1]+' '+m[2]+' (łącznie)');const cols=hd.split('|').map(x=>x.trim());const di=cols.map((x,j)=>j).filter(j=>j>2&&cols[j]&&!/Suma/.test(cols[j]));
+      const rows={};for(let r=k+2;r<L.length&&!/^\s*-{10,}/.test(L[r]);r++){const c2=L[r].split('|').map(x=>x.trim());if(!/^\d+$/.test(c2[2]||''))continue;rows[c2[2]]={cells:di.map(j=>({val:c2[j]})),sum:c2[cols.indexOf('Suma')],place:c2[1]}}
+      c.rounds.push({name:'Podsumowanie',dances:di.map(j=>{const n=cols[j];const x=RD_NAME.find(([r])=>r.test(n));return x?x[1]:n}),judges:'',rows,summary:true});i=k;continue}}
+   if(cn){const c=cat(cn);const q=L.slice(i,i+5).join(' ').match(/Liczba wszystkich (?:par|solistów\/par):\s*(\d+)/);if(q)c.n=+q[1];
+    let k=i;while(k<L.length&&!/Lokata/.test(L[k]))k++;let last=null;
+    for(k=k+2;k<L.length&&!/^\s*-{10,}/.test(L[k]);k++){const c2=L[k].split('|');if(c2.length<5)continue;const cc=c2.map(x=>x.trim());
+     const hasR=/Runda/.test(L[i+1]||'')||c2.length>=7;
+     // columns: '', lok, [runda], nr, name, club
+     const off=c2.length>=7?1:0;const lok=cc[1],rnd=off?cc[2]:'',nr=cc[2+off],nm=(c2[3+off]||'').trim().replace(/\s+/g,' '),club=(c2[4+off]||'').trim();
+     if(nr){last={nr,rank:lok,round:rnd,names:[nm],club:[club]};c.couples.set(nr,last)}else if(last&&nm){last.names.push(nm);if(club)last.club.push(club)}}
+    i=k;continue}
+   // judges' table
+   if(m=l.match(/^\s*Runda:\s*(.+?),\s*Klasa i Styl:\s*(.+?)\s*$/)){const c=cat(m[2]);const h1=L[i+2]||'',h2=L[i+3]||'';
+    const c1=h1.split('|'),c2=h2.split('|');const dcols=[];for(let j=2;j<c1.length-2;j++){const h=c1[j].trim();if(/^(D\s*)?Sum|Suma/.test(h))break;const jl=(c2[j]||'').trim().match(/^[A-Z]+/);dcols.push({j,d:rdCode(h.split(/\s+/)[0]),nj:jl?jl[0].length:0,jl:jl?jl[0]:''})}
+    const sj=dcols.length+2;const rows={};
+    for(let r=i+5;r<L.length&&!/^\s*-{10,}/.test(L[r]);r++){const cs=L[r].split('|');const nr=(cs[1]||'').trim();if(!/^\d+$/.test(nr))continue;
+     const cells=dcols.map(dc=>{const v=cs[dc.j]||'';return{marks:v.slice(0,dc.nj),val:v.slice(dc.nj).trim()}});
+     const sm=(cs[sj]||'').trim().split(/\s+/);const adv=/!/.test(cs[sj]||'');
+     rows[nr]={cells,sum:sm[0]||'',place:(sm[1]||'').replace('!',''),adv}}
+    const rn=m[1].trim().replace(/FINAŁU/,'finału').replace(/^FINAŁ$/,'Finał');
+    c.rounds.push({name:rn,dances:dcols.map(x=>x.d),judges:dcols[0]?.jl||'',rows,final:/^Finał$/i.test(rn)});i+=4;continue}
+  }}
+ else if(L.some(l=>/Dokumentacja, Runda/.test(l))){R.fmt='DZ';
+  // title + place/date at top
+  for(let i=0;i<L.length;i++){const l=L[i].trim();if(/^Nazwa turnieju, organizator/.test(l)&&isDash(L[i+1]||'')){R.tour=(L[i+2]||'').trim();const pd=(L[i+4]||'').trim();const m=pd.match(/^(.+?),\s*(\d{1,2}\.\d{1,2}\.\d{4})/);if(m){R.place=m[1];R.date=m[2]}break}}
+  const catOf=s=>{const m=s.match(/Kategoria wiekowa:\s*(.+?),\s*Klasa:\s*(.+?),\s*Styl:\s*(.+)/);return m?`${m[1]} ${m[2]} ${m[3]}`.trim():null};
+  for(let i=0;i<L.length;i++){const l=L[i];let cn;
+   if(/^Lista sędziów\s*$/.test(l.trim())&&(cn=catOf(L[i+1]||''))){const c=cat(cn);let k=i+2;while(k<L.length&&!isDash(L[k]))k++;k++;while(k<L.length&&!isDash(L[k]))k++;k++;
+    for(;k<L.length&&!isDash(L[k]);k++){const m=L[k].match(/^([A-Z])\s+(.+?)\s{2,}(\S.*?)\s{2,}/);if(m)c.judges[m[1]]=(m[3].trim()+' '+m[2].trim()).replace(/\s+/g,' ')}i=k;continue}
+   if(/^Końcowa klasyfikacja/.test(l.trim())&&(cn=catOf(L[i+1]||''))){const c=cat(cn);let k=i+2;while(k<L.length&&!/Nazwisko/.test(L[k]))k++;const h=L[k];const pN=h.indexOf('Nazwisko'),pK=h.indexOf('Klub'),pC=h.indexOf('Kraj'),pM=h.indexOf('Miejsce/');
+    for(k+=2;k<L.length&&!isDash(L[k]);k++){const r=L[k];const nr=r.slice(0,pN).trim().split(/\s+/)[0];const rank=r.slice(0,pN).trim().split(/\s+/)[1]||'';if(!/^\d+$/.test(nr))continue;
+     const nm=r.slice(pN,pK).trim().replace(/,\s*\*\s*\*\s*$/,'');const ls=(r.slice(pM-2).match(/\/\s*(\d+)/)||[])[1];if(ls)c.n=+ls;
+     c.couples.set(nr,{nr,rank,names:nm.split(/\s*,\s*/).filter(x=>x&&x!=='* *'),club:[r.slice(pK,pC).trim()],round:''})}i=k;continue}
+   let m;if((m=l.match(/^Dokumentacja, Runda\s+(.+?)\s*$/))&&(cn=catOf(L[i+1]||''))){const c=cat(cn);const hD=L[i+3]||'',hJ=L[i+4]||'';
+    const groups=[];const re=/A[B-Z]*/g;let g;while(g=re.exec(hJ)){if(g.index<3)continue;const s=g[0];if(s.split('').every((ch,ix)=>ch.charCodeAt(0)===65+ix))groups.push({p:g.index,n:s.length,jl:s})}
+    groups.forEach((gr,ix)=>{gr.d=rdCode(hD.slice(gr.p,gr.p+gr.n+3).trim().split(/\s+/)[0]||'?');gr.e=ix<groups.length-1?groups[ix+1].p:null});
+    const lastEnd=groups.length?groups.at(-1).p+groups.at(-1).n:0;
+    const rows={};let k=i+6;for(;k<L.length&&!isDash(L[k]);k++){const r=L[k];const nr=r.slice(0,lastEnd&&groups[0].p).trim();if(!/^\d+$/.test(nr))continue;
+     const cells=groups.map((gr,ix)=>({marks:r.slice(gr.p,gr.p+gr.n),val:gr.e!=null?r.slice(gr.p+gr.n,gr.e).trim():''}));
+     const t=r.slice(lastEnd).trim().split(/\s+/).filter(Boolean);cells.at(-1).val=t[0]||'';
+     const sum=t.length>=3?t.at(-2):(t[1]||'');const place=t.length>=3?t.at(-1):'';
+     rows[nr]={cells,sum,place,adv:false}}
+    const rn=m[1].replace(/^Finał$/,'Finał');c.rounds.push({name:rn,dances:groups.map(x=>x.d),judges:groups[0]?.jl||'',rows,final:/^Finał$/i.test(rn)});i=k;continue}
+  }
+  // advancement in DZ: couple appears in next round
+  for(const c of R.cats.values())c.rounds.forEach((r,ix)=>{const nx=c.rounds[ix+1];if(nx)for(const nr in r.rows)r.rows[nr].adv=!!nx.rows[nr]});
+ }
+ return R}
+function findMe(R,q){const toks=normN(q).split(' ').filter(t=>t.length>1);if(!toks.length)return[];const out=[];
+ for(const c of R.cats.values())for(const cp of c.couples.values()){
+  const hit=cp.names.some(n=>{const nn=' '+normN(n)+' ';return toks.every(t=>nn.includes(' '+t+' '))});
+  if(!hit)continue;
+  const rounds=c.rounds.filter(r=>r.rows[cp.nr]).map(r=>({name:r.name,dances:r.dances,judges:r.judges,final:!!r.final,summary:!!r.summary,...r.rows[cp.nr]}));
+  const used=new Set(rounds.flatMap(r=>r.judges.split('')));const judges={};for(const j of used)if(c.judges[j])judges[j]=c.judges[j];
+  out.push({cat:c.name,nr:cp.nr,rank:cp.rank,n:c.n||c.couples.size,names:cp.names,club:cp.club.filter(Boolean).join(', '),lastRound:({F:'Finał'}[cp.round]||cp.round.replace(/^(1\/\d+)\s*F$/,'$1 finału'))||(rounds.filter(r=>!r.summary).at(-1)?.name||''),rounds,judges})}
+ return out}
+
+
+/* ---- my tournament results ---- */
+const RES_DN={WA:'Walc ang.',T:'Tango',WW:'Walc wied.',F:'Fokstrot',Q:'Quickstep',S:'Samba',CC:'Cha-cha',R:'Rumba',PD:'Paso',JV:'Jive'};
+async function readResultFile(f){const buf=await f.arrayBuffer();const head=new TextDecoder('latin1').decode(buf.slice(0,3000));const cs=(head.match(/charset=["']?([\w-]+)/i)||[])[1]||'utf-8';
+ let t;try{t=new TextDecoder(cs.toLowerCase()==='iso-8859-2'?'iso-8859-2':cs).decode(buf)}catch(e){t=new TextDecoder('windows-1250').decode(buf)}
+ if(/<html|<pre|<table/i.test(t)){t=t.replace(/<br\s*\/?>/gi,'\n');const d=new DOMParser().parseFromString(t,'text/html');t=d.body?d.body.textContent:t}return t}
+let RIMP=null;
+function openResImp(){RIMP={found:null,texts:[]};drawResImp();$('resDlg').showModal()}
+function drawResImp(){const b=$('resBody');const me=db.me||'';
+ if(!RIMP.found){$('resGo').hidden=true;
+  b.innerHTML=`<p class="hint" style="margin-top:0">Wybierz plik z wynikami turnieju (HTML z programu sędziowskiego) albo wklej jego tekst. Plik jest czytany tylko na tym urządzeniu – zapisuję wyłącznie Twoje wyniki, dane innych par są pomijane.</p>
+  <label class="f" for="resMe">Kogo szukać (imię i nazwisko – Twoje lub partnera/partnerki)</label><input id="resMe" value="${esc(me)}" placeholder="np. Jan Kowalski" autocomplete="off">
+  <div class="row" style="margin-top:10px"><label class="btn" for="resFile">Wybierz plik(i)…</label><input type="file" id="resFile" multiple accept=".html,.htm,.txt,text/html,text/plain" hidden><span class="hint" id="resFiles">${RIMP.texts.length?RIMP.texts.length+' plik(ów)':''}</span></div>
+  <textarea id="resPaste" rows="5" placeholder="…albo wklej tekst wyników" style="margin-top:10px"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="resFind">Znajdź moje wyniki →</button></div>`;return}
+ const F=RIMP.found;
+ b.innerHTML=F.length?`<p class="hint" style="margin-top:0">Znalazłem <b>${F.length}</b> ${F.length===1?'wynik':'wyników'} dla „${esc(db.me)}”. Zaznacz, które zapisać.</p>`+F.map((x,i)=>`<label class="rrow"><input type="checkbox" data-ri="${i}" ${x.inc?'checked':''}><span><b>${esc(x.tour)}</b> · ${esc(x.date)}<br>${esc(x.cat)} – <b>${esc(x.rank)}. miejsce</b> / ${x.n}${x.lastRound?' · '+esc(x.lastRound):''}${x.dup?' · <i>już zapisany</i>':''}<br><small class="hint">${esc(x.names.join(' & '))}</small></span></label>`).join('')
+  :`<div class="empty" style="padding:24px"><h2 style="font-size:20px">Nie znalazłem „${esc(db.me)}”</h2><p>Sprawdź pisownię imienia i nazwiska (wielkość liter i polskie znaki nie mają znaczenia).</p><button class="btn" id="resBack">‹ Wróć</button></div>`;
+ $('resGo').hidden=!F.length;$('resGo').textContent=`Zapisz ${F.filter(x=>x.inc).length}`}
+$('resDlg').addEventListener('change',async e=>{if(e.target.id==='resFile'){RIMP.texts=[];for(const f of e.target.files)RIMP.texts.push(await readResultFile(f));$('resFiles').textContent=RIMP.texts.length+' plik(ów)'}
+ if(e.target.dataset.ri!==undefined){RIMP.found[e.target.dataset.ri].inc=e.target.checked;$('resGo').textContent=`Zapisz ${RIMP.found.filter(x=>x.inc).length}`}});
+$('resDlg').addEventListener('click',e=>{
+ if(e.target.id==='resBack'){RIMP.found=null;drawResImp()}
+ if(e.target.id==='resFind'){const q=$('resMe').value.trim();if(!q){toast('Wpisz imię i nazwisko');return}
+  if(q!==db.me){db.me=q;db.meAt=Date.now();save()}
+  const texts=[...RIMP.texts];if($('resPaste').value.trim())texts.push($('resPaste').value);if(!texts.length){toast('Wybierz plik albo wklej tekst');return}
+  const out=[];let fmtOk=0;
+  for(const t of texts){const R=parseResultsText(t);if(R.fmt)fmtOk++;for(const x of findMe(R,q)){const key=normN(R.tour+'|'+R.date+'|'+x.cat);out.push({...x,tour:R.tour||'Turniej',date:R.date,place:R.place,key,dup:db.results.some(r=>r.key===key),inc:!db.results.some(r=>r.key===key)})}}
+  if(!fmtOk){toast('Nie rozpoznaję formatu tego pliku');return}
+  RIMP.found=out;drawResImp()}});
+$('resGo').onclick=()=>{const L=RIMP.found.filter(x=>x.inc);for(const x of L){const i=db.results.findIndex(r=>r.key===x.key);const rec={id:i>=0?db.results[i].id:uid(),added:Date.now(),...x};delete rec.inc;delete rec.dup;i>=0?db.results[i]=rec:db.results.push(rec)}
+ save();$('resDlg').close();renderPlan();toast(`Zapisano ${L.length} wyników`)};
+const resDate=r=>{const m=String(r.date).match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;const y=(String(r.date).match(/20\d\d/)||[])[0]||'';const mo=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'].findIndex(x=>String(r.date).toLowerCase().includes(x));const d=(String(r.date).match(/^(\d{1,2})/)||[])[1]||'1';return y?`${y}-${String(mo+1||1).padStart(2,'0')}-${d.padStart(2,'0')}`:''};
+let RESOPEN=null;
+function resTable(r,x){const J=r.judges.split('');const nm=j=>x.judges?.[j]||'';
+ if(r.summary)return`<table class="rtab"><tr><th>Taniec</th>${r.dances.map(d=>`<th>${esc(RES_DN[d]||d)}</th>`).join('')}<th>Suma</th><th>Miejsce</th></tr><tr><td>miejsce</td>${r.cells.map(c=>`<td><b>${esc(c.val)}</b></td>`).join('')}<td>${esc(r.sum)}</td><td><b>${esc(r.place)}</b></td></tr></table>`;
+ return`<table class="rtab"><tr><th></th>${J.map(j=>`<th title="${esc(nm(j))}">${j}</th>`).join('')}<th>${r.final?'Miejsce':'Krzyżyki'}</th></tr>
+ ${r.dances.map((d,i)=>{const c=r.cells[i]||{marks:'',val:''};return`<tr><td>${esc(RES_DN[d]||d)}</td>${J.map((j,k)=>{const v=(c.marks[k]||' ').trim();return r.final?`<td class="pl p${v}">${esc(v)}</td>`:`<td class="${v?'x':'o'}">${v?'✕':'·'}</td>`}).join('')}<td><b>${esc(c.val)}</b></td></tr>`}).join('')}
+ <tr class="rsum"><td colspan="${J.length+1}">${r.final?'Suma miejsc':'Razem krzyżyków'}${r.place?` · miejsce w rundzie: ${esc(r.place)}`:''}${!r.final?(r.adv?' · <b class="ok">awans</b>':' · bez awansu'):''}</td><td><b>${esc(r.sum)}</b></td></tr></table>`}
+function judgeStats(list){const S=new Map;
+ for(const x of list)for(const r of x.rounds){if(r.summary)continue;const J=r.judges.split('');J.forEach((j,k)=>{const name=x.judges?.[j];const key=name||`${j} · ${x.tour}`;const s=S.get(key)||{name:name||`Sędzia ${j}`,sub:name?'':x.tour,x:0,n:0,pl:0,pn:0,dv:0};
+  for(const [i,c] of r.cells.entries()){const v=(c.marks||'')[k];if(r.final){const p=+v;const avg=parseFloat(c.val);if(p){s.pl+=p;s.pn++;if(avg)s.dv+=p-avg}}else{s.n++;if(v&&v.trim())s.x++}}S.set(key,s)})}
+ return[...S.values()].filter(s=>s.n||s.pn).sort((a,b)=>(b.n+b.pn)-(a.n+a.pn))}
+function resultsHtml(){const L=db.results.slice().sort((a,b)=>resDate(b).localeCompare(resDate(a)));
+ const head=`<div class="row" style="margin:26px 0 10px;align-items:baseline"><h2 style="font-size:22px;margin:0 auto 0 0">Moje wyniki turniejowe</h2>${db.me?`<span class="hint">szukam: ${esc(db.me)}</span>`:''}<button class="btn sm pri" data-resimp>+ Wczytaj plik wyników</button></div>`;
+ if(!L.length)return head+`<p class="hint">Wczytaj plik z wynikami turnieju PTT (HTML z programu sędziowskiego) – znajdę Ciebie, pokażę rundy, krzyżyki i noty każdego sędziego. Zapisuję tylko Twoje wyniki.</p>`;
+ const g=new Map;for(const x of L){const k=x.tour+'|'+x.date;if(!g.has(k))g.set(k,[]);g.get(k).push(x)}
+ const js=judgeStats(L);
+ return head+[...g].map(([k,a])=>`<section class="rcard"><div class="rhd"><b>${esc(a[0].tour)}</b><span class="hint">${esc([a[0].place,a[0].date].filter(Boolean).join(' · '))}</span></div>
+  ${a.map(x=>{const open=RESOPEN===x.id;const rk=parseInt(x.rank);return`<div class="ritem ${open?'open':''}"><button class="rline" data-resopen="${x.id}"><span class="rpl ${rk<=3?'m'+rk:''}">${esc(x.rank)}</span><span><b>${esc(x.cat)}</b><small>${esc(x.rank)}. miejsce z ${x.n}${x.lastRound?' · '+esc(x.lastRound):''}</small></span><span class="chev">›</span></button>
+   ${open?`<div class="rdet">${x.rounds.map(r=>`<h4>${esc(r.name)}</h4>${resTable(r,x)}`).join('')}
+    ${Object.keys(x.judges||{}).length?`<p class="hint">${Object.entries(x.judges).map(([j,n])=>`<b>${j}</b> ${esc(n)}`).join(' · ')}</p>`:'<p class="hint">Ten plik nie zawiera nazwisk sędziów – tylko litery.</p>'}
+    <div class="row"><button class="btn sm danger" data-resdel="${x.id}">Usuń ten wynik</button></div></div>`:''}</div>`}).join('')}</section>`).join('')
+ +(js.length?`<details class="rjudges"><summary><b>Jak oceniają mnie sędziowie</b> <span class="hint">(${js.length})</span></summary><table class="atab"><tr><th>Sędzia</th><th>Krzyżyki w eliminacjach</th><th>Śr. miejsce w finałach</th><th>vs wynik</th></tr>
+  ${js.map(s=>`<tr><td>${esc(s.name)}${s.sub?`<br><small class="hint">${esc(s.sub)}</small>`:''}</td><td>${s.n?`${s.x}/${s.n} (${Math.round(s.x/s.n*100)}%)`:'–'}</td><td>${s.pn?(s.pl/s.pn).toFixed(1):'–'}</td><td>${s.pn?(()=>{const d=s.dv/s.pn;return Math.abs(d)<.3?'≈':d<0?`<span class="ok">lepiej o ${(-d).toFixed(1)}</span>`:`<span class="danger">gorzej o ${d.toFixed(1)}</span>`})():'–'}</td></tr>`).join('')}</table>
+  <p class="hint">„vs wynik” – czy sędzia dawał Ci w finałach wyższe (lepiej) czy niższe miejsca niż ostateczne miejsce w danym tańcu.</p></details>`:'');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-resimp],[data-resopen],[data-resdel]');if(!b)return;const d=b.dataset;
+ if('resimp'in d)openResImp();
+ else if(d.resopen){RESOPEN=RESOPEN===d.resopen?null:d.resopen;renderPlan()}
+ else if(d.resdel){if(!confirm('Usunąć ten wynik?'))return;db.results=db.results.filter(r=>r.id!==d.resdel);save();renderPlan()}});
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
