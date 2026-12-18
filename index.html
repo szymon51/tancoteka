@@ -1896,6 +1896,9 @@ async function buildExport(){const F=[];const now=new Date();const stamp=`${now.
  let poses=[];try{poses=await idbAll()}catch(e){}
  F.push(['analiza/wzorce-3d.csv',toCsv(['plik','nazwa','figura','utworzono','klatki','fps'],poses.map(p=>[`wzorce-3d/${safeN(p.name)}-${p.id}.json`,p.name,p.fig?fN(p.fig):'',isoD(p.created),p.seq?.tracks?.[0]?.frames?.length||0,p.seq?.fps]))]);
  for(const p of poses)F.push([`analiza/wzorce-3d/${safeN(p.name)}-${p.id}.json`,JSON.stringify({app:'tancoteka-pose',v:1,...p})]);
+ let solo=[];try{solo=JSON.parse(localStorage.getItem('tancoteka.klatki'))||[]}catch(e){}
+ if(solo.length){F.push(['analiza/oceny-solo.json',JSON.stringify({app:'tancoteka-klatki',v:1,items:solo},null,1)]);
+  F.push(['analiza/oceny-solo.md',`# Oceny techniki – tryb Solo\n\n`+solo.slice().reverse().map(x=>`## ${(x.at||'').slice(0,10)} · ${x.name||'nagranie'}${x.style?' · '+x.style:''}\n\n${x.dur?`Długość: ${x.dur} s\n\n`:''}${x.fb?(typeof x.fb==='string'?x.fb:'```json\n'+JSON.stringify(x.fb,null,1)+'\n```')+'\n\n':''}`).join('')])}
  // --- full backup + readme
  F.push(['tancoteka-kopia.json',backup()]);
  const cnt=`${db.videos.length} filmów, ${db.clips.length} wycinków, ${db.sessions.length} treningów, ${db.notes.length} notatek, ${Object.keys(db.figs).length} figur z postępem, ${R.length} wyników, ${poses.length} wzorców 3D`;
@@ -1906,12 +1909,13 @@ async function buildExport(){const F=[];const now=new Date();const stamp=`${now.
  `plan/\r\n  treningi.csv             – wszystkie treningi\r\n  treningi.ics             – kalendarz treningów (Kalendarz Apple/Google/Outlook)\r\n  turnieje-nadchodzace.*   – nadchodzące turnieje PTT (CSV i kalendarz)\r\n\r\n`+
  `notatki/\r\n  NN Styl.md               – notatnik każdego stylu: zasady + wpisy z datami (Markdown – wklej do Apple Notes/Obsidian)\r\n  dziennik.md              – wszystkie wpisy chronologicznie\r\n  notatki.csv              – wszystko w tabeli\r\n\r\n`+
  `wyniki/\r\n  wyniki.csv, wyniki.md    – Twoje wyniki turniejowe z notami sędziów\r\n\r\n`+
- `analiza/\r\n  wzorce-3d/*.json         – zapisane szkielety 3D z analizy ruchu (tylko z tego urządzenia)\r\n\r\n`+
+ `analiza/\r\n  wzorce-3d/*.json         – zapisane szkielety 3D z analizy ruchu (tylko z tego urządzenia)\r\n  oceny-solo.*             – historia ocen techniki z trybu Solo\r\n\r\n`+
  `Nie zawiera: tokenu synchronizacji GitHub, klucza API trenera AI ani plików wideo (filmy są linkami do YouTube).\r\n`]);
  return{blob:makeZip(F),name:`tancoteka-eksport-${stamp}.zip`,files:F.map(f=>f[0]),cnt}}
 async function exportAll(){toast('Przygotowuję eksport…');try{const r=await buildExport();const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=r.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);toast(`Pobrano ${r.name}`)}catch(e){console.error(e);toast('Eksport nie powiódł się: '+(e.message||e))}}
 // ---- mass import ----
 async function importPoses(list){let n=0;let have=[];try{have=await idbAll()}catch(e){}const ids=new Set(have.map(p=>p.id));for(const p of list){if(!p?.id||!p.seq||ids.has(p.id))continue;const{app,v,...rec}=p;await idbPut(rec);POSES.push(rec);n++}return n}
+function importSolo(d){const it=Array.isArray(d)?d:d?.items||[];let h=[];try{h=JSON.parse(localStorage.getItem('tancoteka.klatki'))||[]}catch(e){}const have=new Set(h.map(x=>x.at));let n=0;for(const x of it)if(x?.at&&!have.has(x.at)){h.push(x);n++}h.sort((a,b)=>String(a.at).localeCompare(String(b.at)));try{localStorage.setItem('tancoteka.klatki',JSON.stringify(h.slice(-50)))}catch(e){}return n}
 function importBackupObj(d){if(!d||!Array.isArray(d.videos))throw new Error('To nie jest kopia Tańcoteki');const c0={v:db.videos.length,s:db.sessions.length,n:db.notes.length,r:(db.results||[]).length};
  d.deleted={};merge(d);stamp(true);for(const[id,x]of allRecs())hc.set(id,hk(x));persist();syncSoon();
  return`+${db.videos.length-c0.v} filmów, +${db.sessions.length-c0.s} treningów, +${db.notes.length-c0.n} notatek, +${(db.results||[]).length-c0.r} wyników`}
@@ -1931,9 +1935,10 @@ async function importFiles(files){const log=[];
   if(nm.endsWith('.zip')){const z=await readZip(await f.arrayBuffer());const dec=new TextDecoder();const keyJ=[...z.keys()].find(k=>/(^|\/)tancoteka-kopia\.json$/.test(k))||[...z.keys()].find(k=>/\.json$/.test(k)&&!k.includes('wzorce-3d/'));
    const parts=[];if(keyJ)parts.push(importBackupObj(JSON.parse(dec.decode(z.get(keyJ)))));
    const ps=[...z.keys()].filter(k=>/wzorce-3d\/.+\.json$/.test(k)).map(k=>{try{return JSON.parse(dec.decode(z.get(k)))}catch(e){return null}});const np=await importPoses(ps);if(ps.length)parts.push(`+${np} wzorców 3D`);
+   const sk=[...z.keys()].find(k=>/oceny-solo\.json$/.test(k));if(sk){const n=importSolo(JSON.parse(dec.decode(z.get(sk))));parts.push(`+${n} ocen solo`)}
    if(!keyJ){const csv=[...z.keys()].find(k=>/filmy\.csv$/.test(k));if(csv)parts.push(importVideoCsv(parseCsv(dec.decode(z.get(csv)))))}
    if(!parts.length)throw new Error('W archiwum nie ma danych Tańcoteki');msg=parts.join(', ')}
-  else if(nm.endsWith('.json')){const d=JSON.parse(await f.text());if(d?.app==='tancoteka-pose'){msg=`+${await importPoses([d])} wzorców 3D`}else msg=importBackupObj(d)}
+  else if(nm.endsWith('.json')){const d=JSON.parse(await f.text());if(d?.app==='tancoteka-pose'){msg=`+${await importPoses([d])} wzorców 3D`}else if(d?.app==='tancoteka-klatki'){msg=`+${importSolo(d)} ocen solo`}else msg=importBackupObj(d)}
   else if(nm.endsWith('.csv')||nm.endsWith('.tsv')){msg=importVideoCsv(parseCsv(await f.text()))}
   else msg=importLinks(await f.text());
   log.push(`✓ ${f.name}: ${msg}`)}catch(e){console.error(e);log.push(`✗ ${f.name}: ${e.message||'nie udało się wczytać'}`)}}
