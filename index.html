@@ -486,6 +486,19 @@ i.n{background:#c58cff}
 #aT{width:100%;padding:0;accent-color:var(--acc)}
 #aChart{width:100%;height:120px;background:var(--bg2);border-radius:10px}
 .ains{background:var(--bg2);border-radius:10px;padding:10px 12px;border-left:3px solid var(--line)}.ains.bad{border-left-color:var(--gold)}
+.adance{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}
+.actx{background:var(--bg2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.actx span{font-size:13px;color:var(--mute)}.actx .btn{align-self:flex-start}
+.atrim{gap:8px}.atrim label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.atrim input{width:76px;padding:5px 8px}
+.aqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:10px 0}
+.aq{background:var(--bg2);border-radius:12px;padding:12px 14px;border-left:3px solid var(--gold);display:flex;flex-direction:column;gap:6px}.aq.on{box-shadow:0 0 0 1px var(--gold)}
+.aqh{display:flex;align-items:center;gap:8px}.aqh b{flex:1;font-size:15px}.aq>span{font-size:12.5px}.aq p{margin:0;font-size:14px;line-height:1.45}.aq details p{color:var(--mute);margin-top:6px}
+.amore>summary{cursor:pointer;color:var(--mute);margin:6px 0}
+.ascore{display:flex;align-items:center;gap:14px;margin:4px 0 10px}.ascore>b{font-size:44px;font-weight:800;color:var(--gold);line-height:1}
+.atries{display:flex;align-items:flex-end;gap:3px;height:44px;margin-left:auto;position:relative;padding-bottom:14px}.atries i{width:9px;background:#7fb3ff;border-radius:3px 3px 0 0}.atries small{position:absolute;bottom:0;right:0;font-size:11px;color:var(--mute);white-space:nowrap}
+.ah3{font-size:15px;margin:10px 0 6px}.aplan{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}.aplan p{margin:4px 0 6px;font-size:14px}
+.amorph{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin:4px 0}.amorph input{flex:1}
+.aaitext{background:var(--bg2);border-radius:12px;padding:6px 14px;margin-top:10px;font-size:14.5px;line-height:1.5}.aaitext ul{padding-left:20px}
+.scard+.scard{margin-top:16px}
 .ains b{display:block}.ains span{color:var(--mute);font-size:13px}.ains p{margin:4px 0 0;font-size:14px}
 .atab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.atab td,.atab th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.atab th{color:var(--mute);font-weight:500}.atab tr.bad td{color:var(--gold)}
 @media(max-width:800px){.agrid{grid-template-columns:1fr}}
@@ -1641,6 +1654,7 @@ function renderCtl(){
   <button class="btn sm thbtn ${$('detDlg').classList.contains('th')?'on':''}" data-theater title="Tryb kinowy – szeroki film, szczegóły pod spodem">▭ Kinowy</button>
   ${loop?`<button class="btn sm on" data-unloop>Pętla ${fmt(loop[0])}–${fmt(loop[1])} ✕</button>`:''}
   ${cur?`<a class="btn sm" href="https://skipcut.com/?v=${esc(itemOf(cur.o).ytId)}&autoplay=1" target="_blank" rel="noopener" title="Otwórz ten film w SkipCut (bez reklam YouTube) w nowej karcie">⏵ Bez reklam ↗</a>`:''}
+  ${cur?`<button class="btn sm" data-anyt title="Analizuj ruch tancerzy z tego filmu (szkielet 3D)">🦴 Analizuj</button>`:''}
   <span style="margin-left:auto">⏱ <b id="nowT">0:00</b></span>`;
 }
 
@@ -2007,7 +2021,7 @@ function figRow(f){
   h+=`<div class="fed"><div><label class="f">Status</label><div class="seg">${STN.map((n,i)=>`<button data-fset="${esc(f.k)}" data-s="${i}" data-exact class="${x.s===i?'on':''}">${n}</button>`).join('')}</div>
    <label class="f" for="fn-${esc(f.k)}">Notatki</label><textarea id="fn-${esc(f.k)}" data-fnote="${esc(f.k)}" rows="4" placeholder="Liczenie, praca stóp, prowadzenie, uwagi trenera…">${esc(x.notes)}</textarea>
    ${f.cnt?`<p class="hint">Rozliczenie alternatywne: ${esc(f.cnt)}</p>`:''}<p class="hint">${pr.length?`Ćwiczona na ${pr.length} treningach, ostatnio ${dLabel(pr.map(s=>s.date).sort().pop())}`:'Jeszcze nie ćwiczona na zaplanowanym treningu'}</p></div>
-   <div>${(()=>{const ps=POSES.filter(p=>p.fig===f.k);return ps.length?`<label class="f">Wzorce 3D</label><div class="row">${ps.map(p=>`<button class="btn sm" data-apose="${p.id}">🦴 ${esc(p.name)}</button><button class="btn sm" data-apdel="${p.id}" aria-label="Usuń wzorzec">×</button>`).join('')}</div>`:''})()}<label class="f">Materiały z biblioteki</label>${mats||'<p class="hint">Brak podpiętych filmów.</p>'}
+   <div>${(()=>{const ps=POSES.filter(p=>p.fig===f.k);const tr=(x.tries||[]);return (tr.length?`<label class="f">Postęp w analizie ruchu</label><p class="hint" style="margin:0 0 6px">${tr.slice(-6).map(t=>`<b>${t.sc}</b> <small>(${esc(t.d.slice(5))})</small>`).join(' → ')}</p>`:'')+(ps.length?`<label class="f">Wzorce 3D</label><div class="row">${ps.map(p=>`<button class="btn sm" data-apose="${p.id}">🦴 ${esc(p.name)}</button><button class="btn sm" data-apdel="${p.id}" aria-label="Usuń wzorzec">×</button>`).join('')}</div>`:'')})()}<label class="f">Materiały z biblioteki</label>${mats||'<p class="hint">Brak podpiętych filmów.</p>'}
    ${opts.length?`<select data-addmat="${esc(f.k)}" style="margin-top:8px"><option value="">+ Podepnij film lub wycinek…</option>${opts.map(i=>`<option value="${i.type}:${esc(i.o.id)}">${i.type==='clip'?'✂ ':''}${esc(i.title)}</option>`).join('')}</select>`:''}</div></div>`;
  }
  return h+'</div>';
@@ -2513,9 +2527,9 @@ const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23
 const KEEP=[0,11,12,13,14,15,16,23,24,25,26,27,28,29,30,31,32];
 const r3=x=>Math.round(x*1000)/1000;
 // analysis of one video file -> {fps,dur,tracks:[{frames:[{t,w:[[x,y,z]..33],n:[[x,y]..33]}|null]}]}
-async function analyzeVideo(video,onProg,fps=12){
- const lm=await getPose();const dur=video.duration;const N=Math.max(1,Math.floor(dur*fps));const tracks=[[],[]];let prev=[null,null];
- for(let i=0;i<N;i++){const t=i/fps;video.currentTime=t;await new Promise(r=>{const f=()=>{video.removeEventListener('seeked',f);r()};video.addEventListener('seeked',f);setTimeout(f,1500)});
+async function analyzeVideo(video,onProg,fps=12,t0=0,t1=video.duration){
+ const lm=await getPose();const dur=Math.max(.2,t1-t0);const N=Math.max(1,Math.floor(dur*fps));const tracks=[[],[]];let prev=[null,null];
+ for(let i=0;i<N;i++){const t=t0+i/fps;video.currentTime=t;await new Promise(r=>{const f=()=>{video.removeEventListener('seeked',f);r()};video.addEventListener('seeked',f);setTimeout(f,1500)});
   mpTs+=Math.round(1000/fps)+(i?0:5000);const res=lm.detectForVideo(video,mpTs);const ps=(res.landmarks||[]).map((n,k)=>({n,w:res.worldLandmarks[k],c:[(n[23].x+n[24].x)/2,(n[23].y+n[24].y)/2]}));
   // keep identity: match to previous hip centers
   let asg=[null,null];
@@ -2571,98 +2585,306 @@ function compare(A,B){const SA=series(A),SB=series(B);const path=dtw(SA,SB);cons
  // tempo: where B is slower/faster
  let speed='';{const n=path.length;if(n>10){const q=Math.floor(n/4);const parts=[0,1,2,3].map(k=>{const s=path[k*q],e=path[Math.min(n-1,(k+1)*q)];return(e[1]-s[1]+1)/(e[0]-s[0]+1)});const bad=parts.map((r,k)=>r>1.35?`część ${k+1}: wolniej`:r<.74?`część ${k+1}: szybciej`:'').filter(Boolean);if(bad.length)speed='Tempo względem wzorca – '+bad.join(', ')+'.'}}
  return{rows:out.sort((x,y)=>(y.bad-x.bad)||Math.abs(y.diff/TH[y.m.k])-Math.abs(x.diff/TH[x.m.k])),path,speed,SA,SB}}
+// ---- helpers for movement qualities ----
+const nn=a=>a.filter(x=>x!=null&&isFinite(x));
+const qpct=(a,p)=>{const v=nn(a).sort((x,y)=>x-y);return v.length?v[Math.min(v.length-1,Math.floor(v.length*p))]:null};
+const qmean=a=>{const v=nn(a);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
+const sdev=a=>{const v=nn(a);if(v.length<2)return 0;const m=v.reduce((s,x)=>s+x,0)/v.length;return Math.sqrt(v.reduce((s,x)=>s+(x-m)**2,0)/v.length)};
+const corr=(a,b)=>{const p=[];for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]!=null&&b[i]!=null)p.push([a[i],b[i]]);if(p.length<8)return null;const ma=p.reduce((s,x)=>s+x[0],0)/p.length,mb=p.reduce((s,x)=>s+x[1],0)/p.length;let n=0,da=0,db=0;for(const[x,y]of p){n+=(x-ma)*(y-mb);da+=(x-ma)**2;db+=(y-mb)**2}return da&&db?n/Math.sqrt(da*db):null};
+const argmax=(a,f=x=>x)=>{let bi=-1,bv=-Infinity;a.forEach((x,i)=>{if(x==null)return;const v=f(x);if(v>bv){bv=v;bi=i}});return bi};
+const fillGaps=a=>{const o=a.slice();let last=null;for(let i=0;i<o.length;i++){if(o[i]==null)o[i]=last;else last=o[i]}return o};
+function autoPeriod(a,fps,lo=.4,hi=4){const v=fillGaps(a);const m=qmean(v)??0;const x=v.map(y=>y==null?0:y-m);let best=null;for(let L=Math.max(2,Math.round(lo*fps));L<=Math.min(x.length/2,Math.round(hi*fps));L++){let s=0,da=0,db=0;for(let i=0;i+L<x.length;i++){s+=x[i]*x[i+L];da+=x[i]**2;db+=x[i+L]**2}const r=da&&db?s/Math.sqrt(da*db):0;if(!best||r>best.r)best={r,L}}return best?{r:best.r,sec:best.L/fps}:null}
+const FAM_=d=>d?DANCES[d][1]:null;
+// extra per-frame series (cached)
+function series2(tr){if(tr._q)return tr._q;const F=tr.frames;
+ const q={neck:[],elbowH:[],legStr:[],ankle:[],hipYaw:[],shYaw:[],hipC:[],tor:[],stepRel:[],shTilt:[]};
+ for(const x of F){if(!x){for(const k in q)q[k].push(null);continue}const w=x.w,n=x.n;
+  const hm=MID(w[23],w[24]),sm=MID(w[11],w[12]);const ax=V3(hm,sm),nk=V3(sm,w[0]);
+  q.neck.push(Math.acos(Math.max(-1,Math.min(1,(ax[0]*nk[0]+ax[1]*nk[1]+ax[2]*nk[2])/(LEN(ax)*LEN(nk)||1))))*180/Math.PI);
+  q.elbowH.push(((w[13][1]-w[11][1])+(w[14][1]-w[12][1]))/2*100);
+  q.legStr.push(Math.max(ANG(w[23],w[25],w[27]),ANG(w[24],w[26],w[28])));
+  const free=w[27][1]<w[28][1]?[25,27,31]:[26,28,32];q.ankle.push(ANG(w[free[0]],w[free[1]],w[free[2]]));
+  q.hipYaw.push(YAW(w[23],w[24]));q.shYaw.push(YAW(w[11],w[12]));
+  const tor=Math.hypot(...V3([...MID2(n[11],n[12]),0],[...MID2(n[23],n[24]),0]))||.2;q.tor.push(tor);q.hipC.push(MID2(n[23],n[24]));
+  const leg=(LEN(V3(w[23],w[25]))+LEN(V3(w[25],w[27]))+LEN(V3(w[24],w[26]))+LEN(V3(w[26],w[28])))/2||.8;q.stepRel.push(LEN(V3(w[27],w[28]))/leg);
+  q.shTilt.push(Math.abs(w[11][1]-w[12][1])/(LEN(V3(w[11],w[12]))||.3)*100)}
+ // unwrap yaws
+ for(const k of['hipYaw','shYaw']){let off=0,prev=null;q[k]=q[k].map(v=>{if(v==null)return null;if(prev!=null){const d=v+off-prev;if(d>180)off-=360;else if(d<-180)off+=360}prev=v+off;return v+off})}
+ // smoothness: hip-centre path normalised by torso length
+ const T=qpct(q.tor,.5)||.2;const c=q.hipC.map(p=>p&&[p[0]/T,p[1]/T]);const vel=[],acc=[];
+ for(let i=1;i<c.length;i++)vel.push(c[i]&&c[i-1]?Math.hypot(c[i][0]-c[i-1][0],c[i][1]-c[i-1][1]):null);
+ for(let i=2;i<c.length;i++)acc.push(c[i]&&c[i-1]&&c[i-2]?Math.hypot(c[i][0]-2*c[i-1][0]+c[i-2][0],c[i][1]-2*c[i-1][1]+c[i-2][1]):null);
+ q.vel=vel;q.acc=acc;q.jr=(qmean(acc)||0)/((qmean(vel)||1e-3));
+ Object.defineProperty(tr,'_q',{value:q,configurable:true});return q}
+// ---- knowledge base: what makes the movement look good ----
+const ST_ONLY=d=>!d||FAM_(d)==='ST',LA_ONLY=d=>!d||FAM_(d)==='LA';
+const STACC=new Set(['T','PD','JV']);
+const QK=[
+ {k:'posture',n:'Postawa i pion',hl:[11,12,23,24,0],
+  calc:(S,Q)=>{const v=qmean(S.tilt);return{raw:v,val:`pochylenie tułowia średnio ${Math.round(v)}°, zakres ${Math.round(qpct(S.tilt,.05))}–${Math.round(qpct(S.tilt,.95))}°`,kf:[{i:argmax(S.tilt),l:'największe pochylenie'}]}},
+  why:{ST:'Górna linia jest długa i lekko odchylona w tył i w lewo, a ciało „rośnie” w górę od podłogi. Para wygląda przez to na wysoką i lekką, a partnerka ma miejsce na swoją linię.',LA:'Tułów stoi pionowo nad nogą podporową. To daje stabilność w obrotach i pozwala bardzo szybko przenosić ciężar bez „gubienia” osi.',_:'Tułów trzyma stabilną oś – ruch nóg nie zaburza górnej części ciała.'},
+  drill:'Przy ścianie: pięty, pośladki, łopatki i tył głowy dotykają ściany; odejdź i zrób 8 kroków, utrzymując tę linię. Potem to samo w ramie / w pozycji otwartej.'},
+ {k:'head',n:'Głowa i szyja',hl:[0,11,12],
+  calc:(S,Q)=>{const v=qmean(Q.neck);return{raw:v,val:`odchylenie głowy od osi tułowia ok. ${Math.round(v)}° (mniej = głowa bardziej nad kręgosłupem)`,kf:[{i:argmax(Q.neck),l:'głowa najdalej od osi'}]}},
+  why:{ST:'Głowa jest w lewo i lekko w tył, z długą szyją – przedłuża górną linię i nie obciąża partnera. Nie „patrzy” w podłogę.',LA:'Głowa leży na kręgosłupie, a w obrotach prowadzi ruch (spotting) – dzięki temu obroty są szybkie i stabilne.',_:'Głowa jest przedłużeniem kręgosłupa, nie wysuwa się do przodu.'},
+  drill:'Długa szyja: wyobraź sobie nitkę ciągnącą czubek głowy do sufitu. Ćwicz obroty ze spottingiem – wzrok na jednym punkcie, głowa obraca się ostatnia i pierwsza wraca.'},
+ {k:'frame',n:'Stabilność ramy',hl:[11,12,13,14,15,16],only:ST_ONLY,
+  calc:(S,Q)=>{const a=sdev(Q.elbowH),b=sdev(S.elbow);return{raw:a,val:`wahania wysokości łokci ±${a.toFixed(1)} cm, kąta łokci ±${Math.round(b)}°`,kf:[{i:argmax(Q.elbowH.map((x,i,arr)=>x==null?null:Math.abs(x-(qmean(arr)||0)))),l:'największe odchylenie ramy'}]}},
+  why:{_:'Rama nie pracuje osobno – ręce „jadą” razem z tułowiem, a ruch zaczyna się z centrum ciała. Dlatego para wygląda jak jedna całość, a prowadzenie jest czytelne bez szarpania rękami.'},
+  drill:'Taniec w ramie z lekkim kijem/ręcznikiem trzymanym między łokciami, figury podstawowe w połowie tempa przed lustrem – łokcie nie mogą zmienić wysokości.'},
+ {k:'arms',n:'Linie rąk',hl:[11,12,13,14,15,16],only:LA_ONLY,
+  calc:(S,Q)=>{const e=qpct(S.elbow,.95),s=qpct(S.arms,.95);return{raw:e,val:`pełny wyprost łokci do ${Math.round(e)}°, rozpiętość rąk do ${s.toFixed(1)}× szerokości barków`,kf:[{i:argmax(S.arms),l:'najszersza linia rąk'}]}},
+  why:{_:'Ręce kończą ruch pełną linią „od pleców” (od łopatek), a nie od dłoni. Ruch ręki jest skutkiem ruchu ciała, dlatego linie są długie i wyraźne, ale nie sztywne.'},
+  drill:'Ćwiczenie „od łopatki”: powolne otwarcia ręki w bok na 4 takty, najpierw ruch łopatki, potem łokieć, nadgarstek, palce. Zatrzymaj na końcu i sprawdź linię w lustrze.'},
+ {k:'smooth',n:'Płynność i akcenty',hl:[23,24,25,26,27,28],
+  calc:(S,Q,d)=>{const idx=Math.round(100*Math.exp(-Q.jr*1.2));const i=argmax(Q.acc);return{raw:idx,val:`indeks płynności ${idx}/100 (100 = idealnie ciągły ruch, niżej = więcej akcentów i zatrzymań)`,kf:i>=0?[{i:i+1,l:'najmocniejszy akcent'}]:[]}},
+  why:{T:'Tango żyje kontrastem: szybkie, ostre akcenty i nagłe zatrzymania (staccato). Ruch nie „płynie” jak w walcu – to akcent i kontrola zatrzymania robią wrażenie.',PD:'Paso to wyraźne, ostre akcenty i pozy – energia jest „wystrzeliwana” i natychmiast zatrzymywana, co daje dramatyzm.',JV:'Jive ma sprężyste, ostre akcenty (kicki, flicki) przeplatane szybkimi zmianami ciężaru – kontrast daje lekkość i energię.',ST:'Ruch jest ciągły: ciężar przechodzi przez całą stopę, a kolejny krok zaczyna się, zanim skończy się poprzedni. Brak „przystanków” daje wrażenie szybowania.',LA:'Ruch jest ciągły, ale z wyraźnymi akcentami w rytmie – ciało nigdy nie „stoi”, nawet w pozach jest aktywne.',_:'Kontrola prędkości: ruch przyspiesza i zwalnia płynnie, bez szarpnięć.'},
+  drill:'Taniec figury w bardzo wolnym tempie (połowa i ćwierć tempa) z liczeniem na głos – każdy krok musi „przejść” przez całą stopę. Potem w normalnym tempie z naciskiem na akcenty muzyki.'},
+ {k:'rise',n:'Rise & fall / wysokość',hl:[23,24,25,26,27,28],
+  calc:(S,Q,d,fps)=>{const r=(qpct(S.rise,.95)-qpct(S.rise,.05));const p=autoPeriod(S.rise,fps);return{raw:r,val:`zakres wysokości ${Math.round(r)}% długości tułowia${p&&p.r>.4?`, powtarzalny cykl co ~${p.sec.toFixed(1)} s`:''}`,kf:[{i:argmax(S.rise),l:'najwyżej'},{i:argmax(S.rise,x=>-x),l:'najniżej'}],per:p}},
+  why:{WA:'Klasyczny rise & fall: opadanie na koniec „3”, wznoszenie przez stopę i kolano na „1”, najwyżej na „2–3”. Powtarzalny cykl w każdym takcie to „oddech” walca.',F:'Łagodny, długi rise & fall rozłożony na kilka kroków – fokstrot ma płaskie, długie fale zamiast wyraźnych podskoków.',Q:'Szybkie wznoszenia na krokach „quick” i opadania na „slow” – lekkość i sprężystość quickstepa.',WW:'Niewielki rise & fall – ważniejsza jest rotacja i ciągły ruch po linii tańca.',T:'Brak rise & fall: stała wysokość na ugiętych kolanach. Ten „niski środek” daje tangu siłę i ostrość.',S:'Samba bounce – rytmiczne, sprężyste ugięcia kolan w każdym takcie. To jej podstawowy „puls”.',LA:'W latino nie ma podnoszeń jak w standardzie – wysokość jest stała, a ruch dzieje się w poziomie (biodra, nogi).',_:'Kontrola wysokości ciała w czasie ruchu.'},
+  drill:'Przy drążku: 8 wolnych wznoszeń i opadań przez całą stopę (palce–pięta) z prostym tułowiem. Potem pudełko walcowe z liczeniem „opad-1, wznoszenie-2, wysoko-3”.'},
+ {k:'knee',n:'Praca kolan i nóg',hl:[23,24,25,26,27,28],
+  calc:(S,Q,d)=>{if(FAM_(d)==='LA'){const f=nn(Q.legStr).filter(x=>x>168).length/(nn(Q.legStr).length||1);return{raw:f*100,val:`noga wyprostowana (>168°) w ${Math.round(f*100)}% klatek; ugięcie kolan średnio ${Math.round(qmean(S.knee))}°`,kf:[{i:argmax(Q.legStr),l:'pełny wyprost nogi'}]}}
+   const r=qpct(S.knee,.95)-qpct(S.knee,.05);return{raw:r,val:`ugięcie kolan średnio ${Math.round(qmean(S.knee))}°, zakres pracy ${Math.round(r)}°`,kf:[{i:argmax(S.knee),l:'najmocniejsze ugięcie'}]}},
+  why:{LA:'Noga podporowa prostuje się w momencie przyjęcia ciężaru – to ten wyprost „wypycha” biodro w bok i tworzy latynoską akcję bioder. Bez prostego kolana biodro się nie rusza.',T:'Kolana są stale lekko ugięte – niski środek ciężkości daje stabilność i ostre, „przyklejone do podłogi” kroki.',ST:'Kolano mięknie przy opadaniu i prostuje się przy wznoszeniu – to z niego idzie napęd z podłogi i płynność.',_:'Kolana pracują jak amortyzator i źródło napędu.'},
+  drill:'Latino: ćwiczenie „ciężar–kolano–biodro”: krok, pełny wyprost kolana, dopiero wtedy biodro w bok; 4 powtórzenia na stronę, wolno. Standard: pliés przy drążku i swing z ugięciem na koniec kroku.'},
+ {k:'hips',n:'Akcja bioder',hl:[23,24,11,12],only:LA_ONLY,
+  calc:(S,Q)=>{const sw=qpct(S.hipsway,.95)-qpct(S.hipsway,.05),rot=qpct(Q.hipYaw,.95)-qpct(Q.hipYaw,.05);return{raw:sw,val:`ruch bioder w bok: zakres ${Math.round(sw)}% szerokości barków, rotacja bioder ${Math.round(rot)}°`,kf:[{i:argmax(S.hipsway,x=>Math.abs(x)),l:'biodro najdalej w bok'}]}},
+  why:{R:'Biodro idzie na bok i lekko w tył jako skutek wyprostu kolana i przeniesienia ciężaru – nie jest „kręcone” aktywnie. Wolne tempo rumby pokazuje pełną drogę biodra.',CC:'Krótka, szybka akcja bioder na każdym kroku, szczególnie w chassé – biodra pracują, ale nie opóźniają rytmu.',S:'Samba łączy bounce z pracą miednicy (przód–tył) – biodra „bujają” się w rytmie.',_:'Biodra są skutkiem pracy nóg i przenoszenia ciężaru, a nie osobnym ruchem.'},
+  drill:'Stój na jednej nodze z prostym kolanem, przenieś ciężar na drugą przez całą stopę i pozwól biodru dojść do końca w bok. 8× na stronę, potem w podstawowym rumby/cha-chy.'},
+ {k:'contra',n:'Rotacja tułowia (CBM / kontra)',hl:[11,12,23,24],
+  calc:(S,Q)=>{const r=qpct(S.contra,.95);return{raw:r,val:`skręt barków względem bioder do ${Math.round(r)}°`,kf:[{i:argmax(S.contra),l:'największy skręt'}]}},
+  why:{ST:'CBM – tułów skręca w przeciwną stronę do nogi wykrocznej i inicjuje obrót, zanim zrobią to stopy. Rama zostaje cała, a obroty są płynne i „ciągnione” z centrum.',WW:'W walcu wiedeńskim ciągła rotacja całego ciała – skręt zaczyna tułów, stopy kończą. Stąd lekkość obrotów mimo szybkiego tempa.',LA:'Kontra między barkami a biodrami tworzy spiralę i napięcie – w alemanie, hockey sticku czy spiralach ten skręt daje efekt „sprężyny”.',_:'Skręt zaczyna się w tułowiu, a nie w stopach.'},
+  drill:'Stań w lekkim rozkroku, biodra do przodu, obracaj same barki w lewo i prawo (8×). Potem kroki do przodu z kontrolowanym skrętem tułowia na każdym kroku.'},
+ {k:'step',n:'Wielkość kroku',hl:[23,24,25,26,27,28,29,30,31,32],
+  calc:(S,Q)=>{const r=qpct(Q.stepRel,.95);return{raw:r*100,val:`najdłuższe kroki ok. ${Math.round(r*100)}% długości nogi`,kf:[{i:argmax(Q.stepRel),l:'najdłuższy krok'}]}},
+  why:{ST:'Długie kroki z pięty, napędzane z nogi podporowej (swing) – para „przelatuje” przez parkiet. Długość kroku robi ogromne wrażenie na sędziach.',LA:'Kroki są pod ciałem i kontrolowane – zakończone wyprostem nogi, bez „sięgania” stopą przed ciałem.',_:'Kroki są tak długie, jak pozwala kontrola – nie dłuższe.'},
+  drill:'Standard: chodzenie do przodu i do tyłu przez cały parkiet z maksymalnie długim, kontrolowanym krokiem (8 kroków na takt walca = 1 krok na „1”).'},
+ {k:'feet',n:'Praca stóp (pointy)',hl:[27,28,29,30,31,32],
+  calc:(S,Q)=>{const r=qpct(Q.ankle,.9);return{raw:r,val:`wyprost stopy wolnej nogi do ${Math.round(r)}° (orientacyjnie – kamera słabo widzi stopy)`,kf:[{i:argmax(Q.ankle),l:'najlepszy point'}]}},
+  why:{_:'Wolna stopa jest wyprostowana, a palce przedłużają linię nogi. Każdy krok „przechodzi” przez stopę (palce–śródstopie–pięta lub odwrotnie), dzięki czemu nogi wyglądają na dłuższe.'},
+  drill:'Siedząc lub przy drążku: pointy i flexy z gumą oporową, 3×15. W tańcu: każdy krok zaczynaj z wyprostowaną stopą, wolno, przed lustrem.'},
+];
+const QORD={WA:['rise','smooth','frame','posture','knee','contra','step','head','feet'],T:['smooth','frame','knee','posture','head','contra','step','rise','feet'],WW:['contra','smooth','frame','rise','posture','head','step','knee','feet'],F:['smooth','rise','step','frame','contra','posture','knee','head','feet'],Q:['rise','step','smooth','frame','knee','posture','feet','head','contra'],
+ CC:['knee','hips','arms','smooth','contra','feet','posture','head','step','rise'],S:['rise','knee','hips','smooth','arms','posture','contra','feet','head','step'],R:['knee','hips','smooth','arms','contra','feet','posture','head','step','rise'],PD:['posture','smooth','arms','contra','feet','step','head','knee','hips','rise'],JV:['knee','smooth','feet','hips','arms','posture','contra','head','step','rise'],
+ _:['posture','smooth','knee','contra','arms','rise','step','head','feet','frame','hips']};
+function whyText(q,d){const w=q.why;return(d&&w[d])||(d&&w[FAM_(d)])||w._||w.ST||w.LA||''}
+function qualities(tr,d,fps){const S=series(tr),Q=series2(tr);const ord=QORD[d]||QORD._;const out=[];
+ for(const k of ord){const q=QK.find(x=>x.k===k);if(!q||(q.only&&!q.only(d)))continue;let c;try{c=q.calc(S,Q,d,fps)}catch(e){continue}if(c.raw==null||!isFinite(c.raw))continue;
+  out.push({...c,k,n:q.n,why:whyText(q,d),drill:q.drill,hl:q.hl,kf:(c.kf||[]).filter(x=>x.i>=0)})}
+ return out}
+function partnerQ(seq){if(!seq||seq.tracks.length<2)return null;const[a,b]=seq.tracks;const SA=series(a),SB=series(b);const QA=series2(a),QB=series2(b);
+ const rise=corr(SA.rise,SB.rise),yaw=corr(QA.shYaw,QB.shYaw);
+ const dist=a.frames.map((x,i)=>{const y=b.frames[i];if(!x||!y)return null;const T=(QA.tor[i]+QB.tor[i])/2||.2;return Math.hypot(QA.hipC[i][0]-QB.hipC[i][0],QA.hipC[i][1]-QB.hipC[i][1])/T});
+ const m=qmean(dist)||0,s=sdev(dist);return{rise,yaw,stab:m?Math.max(0,1-s/m):null}}
+// ---- music tempo from the recording's audio (local) ----
+const TEMPO={WA:[28,30,3],T:[31,33,2],WW:[58,60,3],F:[28,30,4],Q:[50,52,4],S:[50,52,2],CC:[30,32,4],R:[25,27,4],PD:[60,62,2],JV:[42,44,4]};
+async function audioTempo(file,t0,t1,d){const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!file)return null;const ac=new AC();
+ try{const buf=await ac.decodeAudioData(await file.arrayBuffer());const sr=buf.sampleRate;const ch=buf.getChannelData(0);const s0=Math.floor((t0||0)*sr),s1=Math.min(ch.length,Math.floor((t1||buf.duration)*sr));
+  const hop=512,win=1024;const env=[];let prev=0;for(let i=s0;i+win<s1;i+=hop){let e=0;for(let j=0;j<win;j++)e+=ch[i+j]**2;e=Math.log(1+1000*Math.sqrt(e/win));env.push(Math.max(0,e-prev));prev=e}
+  if(env.length<sr/hop*3)return null;const fr=sr/hop;const m=qmean(env);const x=env.map(v=>v-m);
+  let best=null;for(let bpm=50;bpm<=220;bpm+=.5){const L=fr*60/bpm;let s=0;const n=Math.floor(x.length-2*L);for(let i=0;i<n;i++){const a=Math.round(i+L),b=Math.round(i+2*L);s+=x[i]*(x[a]+.5*x[b])}if(!best||s>best.s)best={s,bpm}}
+  if(!best||best.s<=0)return null;let bpm=best.bpm;const nm=d&&TEMPO[d];
+  if(nm){const tgt=(nm[0]+nm[1])/2*nm[2];const c=[bpm/4,bpm/2,bpm,bpm*2,bpm*4].filter(b=>b>=40&&b<=240);bpm=c.reduce((a,b)=>Math.abs(Math.log(b/tgt))<Math.abs(Math.log(a/tgt))?b:a)}
+  // beat phase
+  const L=fr*60/bpm;let bp=0,bs=-Infinity;for(let p=0;p<L;p+=1){let s=0;for(let t=p;t<env.length;t+=L)s+=env[Math.round(t)]||0;if(s>bs){bs=s;bp=p}}
+  const beats=[];for(let t=bp;t<env.length;t+=L)beats.push((t0||0)+t/fr);
+  return{bpm,mpm:nm?bpm/nm[2]:null,norm:nm,beats}}
+ catch(e){return null}finally{ac.close?.()}}
+// ---- alignment & morph between two skeletons ----
+function bodySize(tr){if(tr._h)return tr._h;const v=[];for(const x of tr.frames){if(!x)continue;const w=x.w;v.push(LEN(V3(MID(w[23],w[24]),MID(w[11],w[12])))+(LEN(V3(w[23],w[25]))+LEN(V3(w[25],w[27]))+LEN(V3(w[24],w[26]))+LEN(V3(w[26],w[28])))/2)}const h=qpct(v,.5)||1;Object.defineProperty(tr,'_h',{value:h,configurable:true});return h}
+function alignTo(wB,wA,sc){const d=(YAW(wA[23],wA[24])-YAW(wB[23],wB[24]))*Math.PI/180;const c=Math.cos(d),s=Math.sin(d);return wB.map(p=>[(p[0]*c-p[2]*s)*sc,p[1]*sc,(p[0]*s+p[2]*c)*sc])}
+const lerpW=(a,b,t)=>a.map((p,i)=>[p[0]+(b[i][0]-p[0])*t,p[1]+(b[i][1]-p[1])*t,p[2]+(b[i][2]-p[2])*t]);
+const KEYJ=[13,14,15,16,25,26,27,28,0];
+const JN={0:'głowa',13:'lewy łokieć',14:'prawy łokieć',15:'lewa dłoń',16:'prawa dłoń',25:'lewe kolano',26:'prawe kolano',27:'lewa stopa',28:'prawa stopa'};
+function corrArrows(wB,wA,min=.08){const out=[];for(const j of KEYJ){const a=wB[j],b=wA[j];const dd=LEN(V3(a,b));if(dd>min)out.push({a,b,j,d:dd})}return out.sort((x,y)=>y.d-x.d).slice(0,4)}
+// similarity 0..100 from the DTW-aligned metric differences
+function simScore(c){const r=c.rows.filter(x=>!x.m.img);let s=0;for(const x of r)s+=Math.min(2,Math.abs(x.diff)/TH[x.m.k]);return Math.max(0,Math.round(100-s/(r.length||1)*45))}
+// ---- optional AI coach (Claude) – only numbers are sent, with the user's own API key ----
+const AK=KEY+'.ak';
+function anPayload(){const A=trOf('A'),B=trOf('B');const d=AN.dance;const r=x=>x==null?null:Math.round(x*10)/10;
+ const qs=tr=>qualities(tr,d,(AN.A?.seq?.fps||12)).map(q=>({element:q.n,pomiar:q.val}));
+ const ds=(tr)=>{const S=series(tr);const step=Math.max(1,Math.round((AN.A?.seq?.fps||12)/3));const o={};for(const m of METRICS)o[m.k]=S[m.k].filter((_,i)=>i%step===0).map(r);return o};
+ const p={taniec:d?DANCES[d][0]:'nie podano',figura:AN.fig?FIGS.find(f=>f.k===AN.fig)?.n:null,wzorzec_profesjonalisty:A?{elementy:qs(A),przebiegi_co_ok_0_33s:ds(A)}:null};
+ const pq=partnerQ(AN.A?.seq);if(pq)p.para={korelacja_wysokosci:r(pq.rise),korelacja_obrotu_barkow:r(pq.yaw),stalosc_odleglosci:r(pq.stab)};
+ if(AN.tempo?.A)p.tempo_muzyki={bpm:r(AN.tempo.A.bpm),takty_na_minute:r(AN.tempo.A.mpm),norma_PTT:AN.tempo.A.norm?AN.tempo.A.norm.slice(0,2):null};
+ if(B){p.moje_nagranie={elementy:qs(B)};if(AN.cmp)p.porownanie={podobienstwo_0_100:simScore(AN.cmp),roznice:AN.cmp.rows.map(x=>({parametr:x.m.n,wzorzec:fmtM(x.va,x.m),ja:fmtM(x.vb,x.m),istotna:x.bad})),tempo:AN.cmp.speed||null}}
+ return p}
+const AI_SYS=`Jesteś doświadczonym trenerem tańca towarzyskiego (standard i latino, przepisy i terminologia PTT/WDSF). Dostajesz wyłącznie liczby z estymacji pozy (MediaPipe, jedna kamera, 12 kl./s) – nie widzisz nagrania. Pomiary są przybliżone: stopy i głębia bywają niedokładne, wartości zależą od ujęcia kamery. Pisz po polsku, konkretnie, do tancerza amatora.
+Zadanie: 1) wyjaśnij, co w ruchu profesjonalisty sprawia, że wygląda dobrze – powiąż liczby z techniką danego tańca; 2) jeśli są dane „moje_nagranie”/„porownanie”, wskaż 3 najważniejsze rzeczy do poprawy w kolejności wpływu na wygląd, każdą z jednym ćwiczeniem; 3) zaproponuj krótką progresję (etapy na 2–4 tygodnie). Nie wymyślaj danych, których nie ma; jeśli pomiar wygląda na błąd kamery, powiedz to.
+Format: krótkie akapity, listy zaczynające się od „- ”, pogrubienia **tak**, nagłówki jako linia zaczynająca się od „### ”. Bez tabel. Maksymalnie ok. 350 słów.`;
+async function aiCoach(){const key=localStorage.getItem(AK);if(!key)return;AN.ai={busy:true};renderAnal();
+ try{const {default:Anthropic}=await import(new URL('vendor/anthropic/anthropic-sdk.mjs',location.href).href);
+  const client=new Anthropic({apiKey:key,dangerouslyAllowBrowser:true});
+  const res=await client.beta.messages.create({model:'claude-opus-5-5',max_tokens:8000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',thinking:{type:'adaptive'},output_config:{effort:'medium'},system:AI_SYS,messages:[{role:'user',content:'Dane analizy ruchu (JSON):\n'+JSON.stringify(anPayload())}]});
+  if(res.stop_reason==='refusal')AN.ai={err:'Model odmówił odpowiedzi na to zapytanie.'};
+  else AN.ai={text:res.content.filter(b=>b.type==='text').map(b=>b.text).join('\n').trim()||'(pusta odpowiedź)',trunc:res.stop_reason==='max_tokens'}}
+ catch(e){AN.ai={err:e?.status===401?'Nieprawidłowy klucz API – sprawdź go w ustawieniach poniżej.':e?.status===429?'Limit zapytań – spróbuj za chwilę.':e?.status?`Błąd API (${e.status}): ${e.message||''}`:'Brak połączenia z API Claude – sprawdź internet.'}}
+ renderAnal()}
+const mdx=s=>md(String(s||'').replace(/^#{1,4}\s+(.*)$/gm,'**$1**'));
 // ---- 3D view ----
-function draw3D(cv,skels,rot){const ctx=cv.getContext('2d');const W=cv.width=cv.clientWidth*devicePixelRatio,H=cv.height=cv.clientHeight*devicePixelRatio;ctx.clearRect(0,0,W,H);
+function draw3D(cv,skels,rot,opt={}){const ctx=cv.getContext('2d');const dpr=devicePixelRatio;const W=cv.width=cv.clientWidth*dpr,H=cv.height=cv.clientHeight*dpr;ctx.clearRect(0,0,W,H);
  const cy=Math.cos(rot.y),sy=Math.sin(rot.y),cx=Math.cos(rot.x),sx=Math.sin(rot.x),S=Math.min(W,H)*.42*rot.z;
- const P=(p,off)=>{let x=p[0],y=-p[1],z=p[2];const x1=x*cy-z*sy,z1=x*sy+z*cy;const y1=y*cx-z1*sx,z2=y*sx+z1*cx;return[W/2+(x1+off)*S,H*.5-y1*S,z2]};
- // floor grid
- ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;for(let g=-2;g<=2;g+=.5){const a=P([g,.9,-2],0),b=P([g,.9,2],0),c=P([-2,.9,g],0),d=P([2,.9,g],0);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.moveTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.stroke()}
- const segs=[];skels.forEach(({w,col,off})=>{if(!w)return;for(const[a,b]of BONES){const pa=P(w[a],off),pb=P(w[b],off);const left=[11,13,15,23,25,27,29,31].includes(b);segs.push({pa,pb,z:(pa[2]+pb[2])/2,col,left})}
-  const h=P(w[0],off);segs.push({head:h,z:h[2],col})});
+ const P=(p,off=0)=>{let x=p[0],y=-p[1],z=p[2];const x1=x*cy-z*sy,z1=x*sy+z*cy;const y1=y*cx-z1*sx,z2=y*sx+z1*cx;return[W/2+(x1+off)*S,H*.5-y1*S,z2]};
+ ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;for(let g=-2;g<=2;g+=.5){const a=P([g,.9,-2]),b=P([g,.9,2]),c=P([-2,.9,g]),d=P([2,.9,g]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.moveTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.stroke()}
+ const hl=new Set(opt.hl||[]);const segs=[];
+ skels.forEach(({w,col,off=0,alpha=1,main})=>{if(!w)return;for(const[a,b]of BONES){const pa=P(w[a],off),pb=P(w[b],off);const left=[11,13,15,23,25,27,29,31].includes(b);segs.push({pa,pb,z:(pa[2]+pb[2])/2,col,left,alpha,hl:main&&hl.has(a)&&hl.has(b)})}
+  const h=P(w[0],off);segs.push({head:h,z:h[2],col,alpha})});
  segs.sort((a,b)=>b.z-a.z);
- for(const s of segs){if(s.head){ctx.fillStyle=s.col;ctx.beginPath();ctx.arc(s.head[0],s.head[1],7*devicePixelRatio,0,7);ctx.fill();continue}
-  ctx.strokeStyle=s.col;ctx.globalAlpha=s.left?1:.6;ctx.lineWidth=5*devicePixelRatio;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(s.pa[0],s.pa[1]);ctx.lineTo(s.pb[0],s.pb[1]);ctx.stroke();ctx.globalAlpha=1}}
+ for(const s of segs){ctx.globalAlpha=s.alpha;if(s.head){ctx.fillStyle=s.col;ctx.beginPath();ctx.arc(s.head[0],s.head[1],7*dpr,0,7);ctx.fill();ctx.globalAlpha=1;continue}
+  if(s.hl){ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=13*dpr;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(s.pa[0],s.pa[1]);ctx.lineTo(s.pb[0],s.pb[1]);ctx.stroke()}
+  ctx.strokeStyle=s.col;ctx.globalAlpha=s.alpha*(s.left?1:.6);ctx.lineWidth=5*dpr;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(s.pa[0],s.pa[1]);ctx.lineTo(s.pb[0],s.pb[1]);ctx.stroke();ctx.globalAlpha=1}
+ for(const a of opt.arrows||[]){const p=P(a.a),q=P(a.b);const ang=Math.atan2(q[1]-p[1],q[0]-p[0]);ctx.strokeStyle=ctx.fillStyle='#ff6b7a';ctx.lineWidth=2.5*dpr;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]-9*dpr*Math.cos(ang-.4),q[1]-9*dpr*Math.sin(ang-.4));ctx.lineTo(q[0]-9*dpr*Math.cos(ang+.4),q[1]-9*dpr*Math.sin(ang+.4));ctx.fill()}
+ ctx.font=`600 ${11*dpr}px Inter,sans-serif`;
+ for(const l of opt.labels||[]){const p=P(l.p,l.off||0);const tw=ctx.measureText(l.t).width;ctx.fillStyle='rgba(15,10,18,.75)';ctx.fillRect(p[0]+6*dpr,p[1]-9*dpr,tw+8*dpr,15*dpr);ctx.fillStyle=l.col||'#fff';ctx.fillText(l.t,p[0]+10*dpr,p[1]+2*dpr)}}
 function draw2D(cv,video,frames,col){const ctx=cv.getContext('2d');cv.width=video.clientWidth;cv.height=video.clientHeight;ctx.clearRect(0,0,cv.width,cv.height);
  for(const[fr,c]of frames){if(!fr)continue;const n=fr.n;const vw=video.videoWidth,vh=video.videoHeight,cw=cv.width,ch=cv.height;const s=Math.min(cw/vw,ch/vh),ox=(cw-vw*s)/2,oy=(ch-vh*s)/2;const X=p=>[ox+p[0]*vw*s,oy+p[1]*vh*s];
   ctx.strokeStyle=c;ctx.lineWidth=3;ctx.lineCap='round';for(const[a,b]of BONES){const pa=X(n[a]),pb=X(n[b]);ctx.beginPath();ctx.moveTo(...pa);ctx.lineTo(...pb);ctx.stroke()}}}
 // ---- state & UI ----
-const AN={A:null,B:null,rot:{x:.15,y:.5,z:1},t:0,play:false,overlay:false,cmp:null,busy:''};
+const AN={A:null,B:null,rot:{x:.15,y:.5,z:1},t:0,play:false,overlay:false,cmp:null,busy:'',dance:null,fig:null,speed:1,labels:true,hl:null,morph:0,arrows:false,tempo:{},ctx:null,ai:null};
 const COLS=['#f0b94d','#7fb3ff'];
-function slotHtml(k){const s=AN[k];const lab=k==='A'?'Wzorzec (profesjonaliści)':'Ja / do porównania';
- return`<section class="aslot"><div class="sh"><h2><i style="background:${COLS[k==='A'?0:1]}"></i>${lab}</h2>${s?`<button class="btn sm" data-aclear="${k}">✕</button>`:''}</div>
- ${s?.url?`<div class="avid"><video id="av${k}" src="${s.url}" playsinline muted preload="auto"></video><canvas id="ac${k}"></canvas></div>`:''}
- ${s?.seq?`<div class="row">${s.seq.tracks.length>1?`<span class="hint">Osoba:</span>${s.seq.tracks.map((_,i)=>`<button class="btn sm ${s.tr===i?'on':''}" data-atr="${k}" data-i="${i}">${i?'prawa':'lewa'} (${i+1})</button>`).join('')}`:''}<span class="hint">${s.name?esc(s.name)+' · ':''}${s.seq.tracks[s.tr]?.frames.filter(Boolean).length||0} klatek</span>${!s.saved?`<button class="btn sm" data-asave="${k}">💾 Zapisz jako wzorzec figury</button>`:'<span class="tag">zapisane</span>'}</div>`
-  :s?.url?`<button class="btn pri" data-arun="${k}" ${AN.busy?'disabled':''}>${AN.busy===k?'Analizuję…':'🦴 Analizuj ruch'}</button><div class="aprog"><i id="ap${k}"></i></div>`
-  :`<label class="adrop" for="af${k}"><b>Wybierz nagranie</b><span>np. nagranie ekranu z YouTube (iPhone: Centrum sterowania → Nagrywanie ekranu) albo Twój film z treningu</span></label><input type="file" id="af${k}" accept="video/*" hidden data-afile="${k}">
-   ${POSES.length?`<select data-aload="${k}"><option value="">…albo wczytaj zapisany szkielet</option>${POSES.map(p=>`<option value="${p.id}">${esc(p.name)}${p.fig?' · '+esc(p.fig.split('|')[1]):''}</option>`).join('')}</select>`:''}`}</section>`}
+const fmtS=s=>{s=Math.max(0,s||0);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+function slotHtml(k){const s=AN[k];const lab=k==='A'?'Profesjonaliści (wzorzec)':'Ja (do porównania)';
+ const ctxBox=k==='A'&&AN.ctx&&!s?`<div class="actx"><b>🎬 ${esc(AN.ctx.title)}</b><span>${AN.ctx.from!=null?`Fragment ${fmtS(AN.ctx.from)}–${fmtS(AN.ctx.to)}. `:''}Z YouTube nie da się analizować bezpośrednio – nagraj ekran z tym fragmentem (iPhone: Centrum sterowania → Nagrywanie ekranu) i wybierz nagranie poniżej.</span><a class="btn sm" href="https://skipcut.com/?v=${esc(AN.ctx.yt)}&autoplay=1" target="_blank" rel="noopener">⏵ Otwórz bez reklam ↗</a></div>`:'';
+ let body;
+ if(s?.seq)body=`<div class="row">${s.seq.tracks.length>1?`<span class="hint">Osoba:</span>${s.seq.tracks.map((_,i)=>`<button class="btn sm ${s.tr===i?'on':''}" data-atr="${k}" data-i="${i}">${i?'prawa':'lewa'} (${i+1})</button>`).join('')}`:''}<span class="hint">${s.name?esc(s.name)+' · ':''}${s.seq.tracks[s.tr]?.frames.filter(Boolean).length||0} klatek</span></div>
+  <div class="row">${!s.saved?`<button class="btn sm" data-asave="${k}">💾 Zapisz jako wzorzec${AN.fig?' figury':''}</button>`:'<span class="tag">zapisane</span>'}${k==='B'&&AN.cmp&&AN.fig?`<button class="btn sm" data-atry>📈 Zapisz próbę do postępów</button>`:''}</div>`;
+ else if(s?.url){const dur=s.dur||0;const a=s.t0??0,b=s.t1??Math.min(dur,30);
+  body=`<div class="row atrim"><label>Od <input type="number" step=".1" min="0" data-atrim="${k}" data-e="t0" value="${a.toFixed(1)}"></label><button class="btn sm" data-aset="${k}" data-e="t0" title="Ustaw z bieżącego miejsca filmu">⇤ tu</button>
+   <label>Do <input type="number" step=".1" min="0" data-atrim="${k}" data-e="t1" value="${b.toFixed(1)}"></label><button class="btn sm" data-aset="${k}" data-e="t1" title="Ustaw z bieżącego miejsca filmu">⇥ tu</button></div>
+   <button class="btn pri" data-arun="${k}" ${AN.busy?'disabled':''}>${AN.busy===k?'Analizuję…':`🦴 Analizuj ${Math.max(0,b-a).toFixed(0)} s ruchu`}</button><div class="aprog"><i id="ap${k}"></i></div><p class="hint" style="margin:0">Analiza trwa ok. ${Math.max(1,Math.round((b-a)*4/60))} min na komputerze (na telefonie dłużej). Najlepiej krótki fragment jednej figury, cała sylwetka w kadrze.</p>`}
+ else body=`<label class="adrop" for="af${k}"><b>Wybierz nagranie</b><span>${k==='A'?'np. nagranie ekranu z YouTube z parą zawodową':'Twoje nagranie tej samej figury, najlepiej z podobnego ujęcia'}</span></label><input type="file" id="af${k}" accept="video/*" hidden data-afile="${k}">
+   ${POSES.length?`<select data-aload="${k}"><option value="">…albo wczytaj zapisany szkielet</option>${POSES.map(p=>`<option value="${p.id}">${esc(p.name)}${p.fig?' · '+esc(p.fig.split('|')[1]):''}</option>`).join('')}</select>`:''}`;
+ return`<section class="aslot"><div class="sh"><h2><i style="background:${COLS[k==='A'?0:1]}"></i>${lab}</h2>${s?`<button class="btn sm" data-aclear="${k}" aria-label="Usuń">✕</button>`:''}</div>${ctxBox}
+ ${s?.url?`<div class="avid"><video id="av${k}" src="${s.url}" playsinline muted preload="auto" ${s.seq?'':'controls'}></video><canvas id="ac${k}"></canvas></div>`:''}${body}</section>`}
 const trOf=k=>AN[k]?.seq?.tracks[AN[k].tr||0];
+const fpsOf=k=>AN[k]?.seq?.fps||12;
+function kfBtns(q){return q.kf.map(f=>`<button class="btn sm" data-akf="${f.i}" data-aq="${q.k}">▸ ${esc(f.l)}</button>`).join('')}
+function qCard(q,open){return`<div class="aq ${AN.hl===q.k?'on':''}"><div class="aqh"><b>${esc(q.n)}</b><button class="btn sm ${AN.hl===q.k?'on':''}" data-ahl="${q.k}" title="Podświetl na szkielecie">🦴</button></div><span class="hint">${esc(q.val)}</span><p>${esc(q.why)}</p>
+ <div class="row">${kfBtns(q)}</div><details ${open?'open':''}><summary class="hint">Jak to ćwiczyć</summary><p>${esc(q.drill)}</p></details></div>`}
+function proHtml(A){const d=AN.dance;const qs=qualities(A,d,fpsOf('A'));const top=qs.slice(0,4),rest=qs.slice(4);const pq=partnerQ(AN.A.seq);const tp=AN.tempo.A;
+ const pc=v=>v==null?'–':Math.round(v*100)+'%';
+ return`<section class="scard"><div class="sh"><h2>Dlaczego to wygląda dobrze</h2>${d?`<span class="tag s">${DANCES[d][0]}</span>`:''}</div>
+  ${d?'':'<p class="hint" style="margin-top:0">Wybierz taniec powyżej – objaśnienia dopasują się do techniki danego tańca.</p>'}
+  <p class="hint" style="margin-top:0">Najważniejsze elementy techniki ${d?'w tym tańcu':''} i to, jak wyglądają u wzorca. Kliknij ▸, żeby zobaczyć ten moment na szkielecie, albo 🦴, żeby podświetlić część ciała.</p>
+  <div class="aqs">${top.map(q=>qCard(q)).join('')}</div>
+  ${rest.length?`<details class="amore"><summary>Pozostałe elementy (${rest.length})</summary><div class="aqs">${rest.map(q=>qCard(q)).join('')}</div></details>`:''}
+  ${pq?`<div class="ains"><b>Para jako całość</b><span>zgodność wysokości ${pc(pq.rise)} · zgodność obrotu barków ${pc(pq.yaw)} · stałość odległości ${pc(pq.stab)}</span><p>Partnerzy poruszają się z jednego środka: razem wznoszą się i opadają, razem obracają, a odległość między nimi prawie się nie zmienia. To daje wrażenie „jednego ciała” – sędziowie patrzą na to bardzo mocno.</p></div>`:''}
+  ${tp?`<div class="ains"><b>Muzyka</b><span>≈ ${Math.round(tp.bpm)} uderzeń/min${tp.mpm?` · ${tp.mpm.toFixed(1)} taktów/min (norma PTT ${tp.norm[0]}–${tp.norm[1]})`:''}</span><p>Linie na wykresie pod szkieletem to wykryte bity – zobacz, czy akcenty ruchu wypadają na nich.</p></div>`
+   :AN.A.file?`<div class="row"><button class="btn sm" data-atempo="A">🎵 Zmierz tempo muzyki z nagrania</button></div>`:''}
+ </section>`}
+function cmpHtml(){const c=AN.cmp;const sc=simScore(c);const bad=c.rows.filter(r=>r.bad).slice(0,3);const tries=AN.fig?(fs(AN.fig).tries||[]):[];
+ return`<section class="scard"><div class="sh"><h2>Jak zbliżyć się do wzorca</h2></div>
+  <div class="ascore"><b>${sc}</b><span>podobieństwo do wzorca<br><small class="hint">porównanie zsynchronizowane w czasie (DTW)</small></span>${tries.length?`<div class="atries" title="Twoje zapisane próby">${tries.slice(-8).map(t=>`<i style="height:${Math.max(6,t.sc)}%" title="${esc(t.d)}: ${t.sc}"></i>`).join('')}<small>postęp w figurze</small></div>`:''}</div>
+  ${bad.length?`<h3 class="ah3">Plan poprawy – po kolei</h3><ol class="aplan">${bad.map((r,i)=>`<li><b>${r.m.n}</b><span class="hint"> · wzorzec ${fmtM(r.va,r.m)}, Ty ${fmtM(r.vb,r.m)}</span><p>${r.tip}</p><button class="btn sm" data-adiff="${r.m.k}">▸ Pokaż największą różnicę</button></li>`).join('')}</ol>
+   <p class="hint">Pracuj nad jednym punktem naraz: nagraj się ponownie i zapisz próbę – zobaczysz postęp na wykresie.</p>`:'<p class="hint">Bardzo blisko wzorca w mierzonych parametrach 👏</p>'}
+  ${c.speed?`<div class="ains"><b>Tempo</b><p>${c.speed}</p></div>`:''}
+  <p class="hint">Na szkielecie: <b>Korekty</b> pokazują strzałkami, gdzie powinny być Twoje łokcie, dłonie, kolana i stopy; suwak <b>Ty → Wzorzec</b> płynnie zmienia Twoją sylwetkę w sylwetkę wzorca.</p>
+  <details><summary class="hint">Wszystkie parametry</summary><table class="atab"><tr><th></th><th>Wzorzec</th><th>Ty</th></tr>${c.rows.map(r=>`<tr class="${r.bad?'bad':''}"><td>${r.m.n}${r.m.img?' (zakres)':''}</td><td>${fmtM(r.va,r.m)}</td><td>${fmtM(r.vb,r.m)}</td></tr>`).join('')}</table></details>
+  <p class="hint">Analiza geometrii ruchu z jednej kamery. Najlepiej porównywać tę samą figurę nagraną z podobnego ujęcia, z całą sylwetką w kadrze.</p></section>`}
+function aiHtml(){const key=localStorage.getItem(AK);const a=AN.ai;
+ return`<section class="scard aai"><div class="sh"><h2>🤖 Trener AI <small class="tag">opcjonalnie</small></h2></div>
+  ${key?`<div class="row"><button class="btn pri" data-aai ${a?.busy?'disabled':''}>${a?.busy?'Trener analizuje…':a?.text?'↻ Zapytaj ponownie':'Poproś o omówienie ruchu'}</button><button class="btn sm" data-akey="del">Usuń klucz</button></div>
+   ${a?.text?`<div class="aaitext">${mdx(a.text)}${a.trunc?'<p class="hint">(odpowiedź ucięta)</p>':''}</div>`:''}${a?.err?`<p class="danger">${esc(a.err)}</p>`:''}`
+  :`<p class="hint" style="margin-top:0">Claude (Anthropic) może opisać słowami, co robią profesjonaliści i jak dojść do tego krok po kroku. Wysyłane są <b>tylko liczby</b> z analizy (kąty, zakresy, porównanie) – bez nagrania i bez danych osobowych. Potrzebny jest Twój własny klucz API z console.anthropic.com (płatny wg cennika API, zwykle kilka groszy za omówienie). Klucz zostaje tylko na tym urządzeniu i nie jest synchronizowany.</p>
+   <div class="row"><input type="password" id="aKey" placeholder="sk-ant-…" autocomplete="off" style="flex:1;min-width:200px"><button class="btn" data-akey="save">Zapisz klucz</button></div>`}</section>`}
 function renderAnal(){
  const A=trOf('A'),B=trOf('B');
  if(A&&B&&!AN.cmp)AN.cmp=compare(A,B);
- const single=A&&!B?series(A):null;
- let ins='';
- if(AN.cmp){const c=AN.cmp;ins=`<section class="scard"><div class="sh"><h2>Co poprawić względem wzorca</h2></div>
-  ${c.rows.filter(r=>r.bad).map(r=>`<div class="ains bad"><b>${r.m.n}</b><span>wzorzec ${fmtM(r.va,r.m)} · Ty ${fmtM(r.vb,r.m)}</span><p>${r.tip}</p></div>`).join('')||'<p class="hint">Bardzo blisko wzorca w mierzonych parametrach 👏</p>'}
-  ${c.speed?`<div class="ains"><b>Tempo</b><p>${c.speed}</p></div>`:''}
-  <details><summary class="hint">Wszystkie parametry</summary><table class="atab"><tr><th></th><th>Wzorzec</th><th>Ty</th></tr>${c.rows.map(r=>`<tr class="${r.bad?'bad':''}"><td>${r.m.n}${r.m.img?' (zakres)':''}</td><td>${fmtM(r.va,r.m)}</td><td>${fmtM(r.vb,r.m)}</td></tr>`).join('')}</table></details>
-  <p class="hint">To analiza geometrii ruchu z jednej kamery (MediaPipe Pose). Najlepiej porównywać tę samą figurę nagraną z podobnego ujęcia, całą sylwetkę w kadrze.</p></section>`}
- else if(single){ins=`<section class="scard"><div class="sh"><h2>Jak to robią</h2></div><p class="hint" style="margin:0">Charakterystyka ruchu wzorca – wczytaj swoje nagranie po prawej, żeby zobaczyć różnice.</p>
-  <table class="atab"><tr><th></th><th>średnio</th><th>zakres</th></tr>${METRICS.map(m=>{const s=stat(single[m.k]);return`<tr><td>${m.n}</td><td>${m.img?'–':fmtM(s.avg,m)}</td><td>${fmtM(s.min,m)} – ${fmtM(s.max,m)}</td></tr>`}).join('')}</table></section>`}
- const any=A||B;
- $('vAnal').innerHTML=`<section class="nhero"><div><h1>Analiza ruchu <small class="tag">beta</small></h1><p class="hint">Model AI rozpoznaje szkielet tancerzy na nagraniu, pokazuje go w 3D i porównuje Twój ruch ze wzorcem. Wszystko liczy się na tym urządzeniu – nagrania nigdzie nie są wysyłane.</p></div></section>
+ const any=A||B;const both=A&&B;
+ const figs=AN.dance?FIGS.filter(f=>f.d===AN.dance):[];
+ $('vAnal').innerHTML=`<section class="nhero"><div><h1>Analiza ruchu <small class="tag">beta</small></h1><p class="hint">Wczytaj nagranie pary zawodowej – AI rozpozna szkielet, pokaże go w 3D i wyjaśni, co robią, że wygląda to tak dobrze. Dodaj swoje nagranie, żeby zobaczyć różnice i plan poprawy. Nagrania są analizowane tylko na tym urządzeniu.</p></div></section>
+ <div class="adance"><span class="hint">Taniec:</span>${ORDER.map(d=>`<button class="chip ${AN.dance===d?'on':''}" data-adance="${d}">${DANCES[d][0]}</button>`).join('')}
+  ${figs.length?`<select data-afig style="width:auto;max-width:260px"><option value="">Figura (opcjonalnie)…</option>${figs.map(f=>`<option value="${esc(f.k)}" ${AN.fig===f.k?'selected':''}>${esc(f.n)}</option>`).join('')}</select>`:''}</div>
  <div class="agrid">${slotHtml('A')}${slotHtml('B')}</div>
- ${any?`<section class="scard a3d"><div class="sh"><h2>Szkielet 3D</h2><div class="row"><button class="btn sm" data-aplay>${AN.play?'⏸ Pauza':'▶ Odtwórz'}</button>${A&&B?`<button class="btn sm ${AN.overlay?'on':''}" data-aover>Nałóż</button>`:''}<button class="btn sm" data-aview="front">Przód</button><button class="btn sm" data-aview="side">Bok</button><button class="btn sm" data-aview="top">Góra</button></div></div>
-  <canvas id="a3d"></canvas><input type="range" id="aT" min="0" max="1000" value="${Math.round(AN.t*1000)}"><p class="hint" style="margin:0">Przeciągnij, by obracać · kółko/szczypanie = zoom. Lewa strona ciała pełnym kolorem.</p>
+ ${any?`<section class="scard a3d"><div class="sh"><h2>Szkielet 3D</h2><div class="row"><button class="btn sm" data-aplay>${AN.play?'⏸ Pauza':'▶ Odtwórz'}</button>${[.25,.5,1].map(r=>`<button class="btn sm ${AN.speed===r?'on':''}" data-aspeed="${r}">${r===1?'1×':r+'×'}</button>`).join('')}
+   <button class="btn sm ${AN.labels?'on':''}" data-alab>Kąty</button>${both?`<button class="btn sm ${AN.overlay?'on':''}" data-aover>Nałóż</button><button class="btn sm ${AN.arrows?'on':''}" data-aarr>Korekty</button>`:''}
+   <button class="btn sm" data-aview="front">Przód</button><button class="btn sm" data-aview="side">Bok</button><button class="btn sm" data-aview="top">Góra</button></div></div>
+  ${AN.hl?`<div class="row"><span class="tag s">Podświetlone: ${esc(QK.find(q=>q.k===AN.hl)?.n||'')}</span><button class="btn sm" data-ahl="">✕</button></div>`:''}
+  <canvas id="a3d"></canvas><input type="range" id="aT" min="0" max="1000" value="${Math.round(AN.t*1000)}" aria-label="Czas">
+  ${both?`<label class="amorph"><span>Ty</span><input type="range" id="aMorph" min="0" max="100" value="${Math.round(AN.morph*100)}" aria-label="Ty → Wzorzec"><span>Wzorzec</span></label>`:''}
+  <p class="hint" style="margin:0">Przeciągnij, by obracać · kółko = zoom. Lewa strona ciała pełnym kolorem.${both?' Strzałki „Korekty”: dokąd przesunąć łokcie, dłonie, kolana i stopy.':''}</p>
   <div class="row"><label class="hint">Wykres:</label><select id="aMet" style="width:auto">${METRICS.map(m=>`<option value="${m.k}" ${AN.met===m.k?'selected':''}>${m.n}</option>`).join('')}</select></div><canvas id="aChart"></canvas></section>`:''}
- ${ins}`;
+ ${A?proHtml(A):''}${both?cmpHtml():''}${any?aiHtml():''}`;
  bindAnal();drawAnalFrame();
 }
 const fmtM=(v,m)=>m.u==='m'?v.toFixed(2)+' m':m.u==='×'?v.toFixed(2)+'×':Math.round(v)+(m.u==='%'?'%':'°');
-function frameAt(k,t){const s=AN[k],tr=trOf(k);if(!tr)return null;const fr=tr.frames;let i=Math.round(t*(fr.length-1));
- if(k==='B'&&AN.cmp&&trOf('A')){const ia=Math.round(t*(trOf('A').frames.length-1));const p=AN.cmp.path.find(x=>x[0]>=ia);if(p)i=p[1]}
+function frameIdx(k,t){const tr=trOf(k);if(!tr)return-1;let i=Math.round(t*(tr.frames.length-1));
+ if(k==='B'&&AN.cmp&&trOf('A')){const ia=Math.round(t*(trOf('A').frames.length-1));const p=AN.cmp.path.find(x=>x[0]>=ia);if(p)i=p[1]}return i}
+function frameAt(k,t){const tr=trOf(k);if(!tr)return null;const fr=tr.frames;const i=frameIdx(k,t);
  for(let d=0;d<6;d++){if(fr[i+d])return fr[i+d];if(fr[i-d])return fr[i-d]}return null}
 function drawAnalFrame(){const cv=$('a3d');if(!cv)return;const fa=frameAt('A',AN.t),fb=frameAt('B',AN.t);const both=fa&&fb;
- draw3D(cv,[{w:fa?.w,col:COLS[0],off:both&&!AN.overlay?-.55:0},{w:fb?.w,col:COLS[1],off:both&&!AN.overlay?.55:0}],AN.rot);
+ const sk=[],opt={hl:AN.hl?QK.find(q=>q.k===AN.hl)?.hl:null,labels:[],arrows:[]};
+ if(both&&(AN.overlay||AN.morph>0||AN.arrows)){const wb=alignTo(fb.w,fa.w,bodySize(trOf('A'))/bodySize(trOf('B')));const wm=AN.morph>0?lerpW(wb,fa.w,AN.morph):wb;
+  sk.push({w:fa.w,col:COLS[0],alpha:AN.morph>0?.35:.55,main:true},{w:wm,col:COLS[1]});
+  if(AN.arrows)opt.arrows=corrArrows(wm,fa.w);
+  if(AN.labels)lab(wm,0,COLS[1])}
+ else{const off=both?.55:0;sk.push({w:fa?.w,col:COLS[0],off:-off,main:true},{w:fb?.w,col:COLS[1],off,main:!fa});if(AN.labels){if(fa)lab(fa.w,-off,COLS[0]);if(fb)lab(fb.w,off,COLS[1])}}
+ function lab(w,off,col){for(const[a,b,c]of[[23,25,27],[24,26,28],[11,13,15],[12,14,16]])opt.labels.push({p:w[b],off,t:Math.round(ANG(w[a],w[b],w[c]))+'°',col})}
+ draw3D(cv,sk,AN.rot,opt);
  for(const k of['A','B']){const v=$('av'+k),c=$('ac'+k),tr=trOf(k);if(v&&c&&tr&&v.readyState>=1){const fr=frameAt(k,AN.t);if(!AN.play){const tt=(fr?.t)??AN.t*v.duration;if(Math.abs(v.currentTime-tt)>.05)v.currentTime=tt}draw2D(c,v,[[fr,COLS[k==='A'?0:1]]])}}
  drawChart()}
-function drawChart(){const cv=$('aChart');if(!cv)return;const ctx=cv.getContext('2d');const W=cv.width=cv.clientWidth*devicePixelRatio,H=cv.height=cv.clientHeight*devicePixelRatio;ctx.clearRect(0,0,W,H);
+function drawChart(){const cv=$('aChart');if(!cv)return;const ctx=cv.getContext('2d');const dpr=devicePixelRatio;const W=cv.width=cv.clientWidth*dpr,H=cv.height=cv.clientHeight*dpr;ctx.clearRect(0,0,W,H);
  const k=AN.met||'knee';const lines=[];const A=trOf('A'),B=trOf('B');
- if(A)lines.push([series(A)[k],COLS[0],null]);if(B){let s=series(B)[k];if(AN.cmp&&A){const n=A.frames.length;const m=new Array(n).fill(null);for(const[i,j]of AN.cmp.path)m[i]=s[j];s=m}lines.push([s,COLS[1]])}
+ const tp=AN.tempo.A;if(A&&tp){const f=A.frames.filter(Boolean);const t0=f[0]?.t,t1=f.at(-1)?.t;if(t1>t0){ctx.strokeStyle='rgba(197,140,255,.25)';ctx.lineWidth=1;for(const b of tp.beats){if(b<t0||b>t1)continue;const x=(b-t0)/(t1-t0)*W;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}}}
+ if(A)lines.push([series(A)[k],COLS[0]]);if(B){let s=series(B)[k];if(AN.cmp&&A){const n=A.frames.length;const m=new Array(n).fill(null);for(const[i,j]of AN.cmp.path)m[i]=s[j];s=m}lines.push([s,COLS[1]])}
  const all=lines.flatMap(l=>l[0].filter(x=>x!=null));if(!all.length)return;let lo=Math.min(...all),hi=Math.max(...all);if(hi-lo<1e-6)hi=lo+1;
- for(const[s,c]of lines){ctx.strokeStyle=c;ctx.lineWidth=2*devicePixelRatio;ctx.beginPath();let st=false;s.forEach((v,i)=>{if(v==null){st=false;return}const x=i/(s.length-1||1)*W,y=H-8-(v-lo)/(hi-lo)*(H-16);st?ctx.lineTo(x,y):ctx.moveTo(x,y);st=true});ctx.stroke()}
+ for(const[s,c]of lines){ctx.strokeStyle=c;ctx.lineWidth=2*dpr;ctx.beginPath();let st=false;s.forEach((v,i)=>{if(v==null){st=false;return}const x=i/(s.length-1||1)*W,y=H-8-(v-lo)/(hi-lo)*(H-16);st?ctx.lineTo(x,y):ctx.moveTo(x,y);st=true});ctx.stroke()}
  ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1;const x=AN.t*W;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
- ctx.fillStyle='rgba(255,255,255,.5)';ctx.font=`${11*devicePixelRatio}px Inter,sans-serif`;const m=METRICS.find(x=>x.k===k);ctx.fillText(fmtM(hi,m),4,12*devicePixelRatio);ctx.fillText(fmtM(lo,m),4,H-4)}
+ ctx.fillStyle='rgba(255,255,255,.5)';ctx.font=`${11*dpr}px Inter,sans-serif`;const m=METRICS.find(x=>x.k===k);ctx.fillText(fmtM(hi,m),4,12*dpr);ctx.fillText(fmtM(lo,m),4,H-4)}
 let aRaf=0,aLast=0;
-function animLoop(ts){if(!AN.play){aRaf=0;return}const A=trOf('A')||trOf('B');const dur=A?A.frames.length/(AN.A?.seq?.fps||AN.B?.seq?.fps||12):4;
- if(aLast)AN.t=(AN.t+(ts-aLast)/1000/dur)%1;aLast=ts;const r=$('aT');if(r)r.value=Math.round(AN.t*1000);
+function animLoop(ts){if(!AN.play){aRaf=0;return}const A=trOf('A')||trOf('B');const dur=A?A.frames.length/(fpsOf('A')||fpsOf('B')):4;
+ if(aLast)AN.t=(AN.t+(ts-aLast)/1000/dur*AN.speed)%1;aLast=ts;const r=$('aT');if(r)r.value=Math.round(AN.t*1000);
  for(const k of['A','B']){const v=$('av'+k),fr=frameAt(k,AN.t);if(v&&fr&&Math.abs(v.currentTime-fr.t)>.25)v.currentTime=fr.t}
  drawAnalFrame();aRaf=requestAnimationFrame(animLoop)}
+const seekIdx=(k,i)=>{const tr=trOf(k);if(!tr)return;AN.t=i/Math.max(1,tr.frames.length-1);AN.play=false;renderAnal();$('a3d')?.scrollIntoView({behavior:'smooth',block:'center'})};
 function bindAnal(){const cv=$('a3d');if(cv){let drag=null;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;AN.rot.y+=(e.clientX-drag[0])/150;AN.rot.x=Math.max(-1.4,Math.min(1.4,AN.rot.x+(e.clientY-drag[1])/150));drag=[e.clientX,e.clientY];drawAnalFrame()};cv.onpointerup=()=>drag=null;
   cv.onwheel=e=>{e.preventDefault();AN.rot.z=Math.max(.4,Math.min(3,AN.rot.z*(e.deltaY<0?1.1:.9)));drawAnalFrame()}}
  const r=$('aT');if(r)r.oninput=()=>{AN.t=r.value/1000;drawAnalFrame()};
+ const mo=$('aMorph');if(mo)mo.oninput=()=>{AN.morph=mo.value/100;drawAnalFrame()};
  const m=$('aMet');if(m)m.onchange=()=>{AN.met=m.value;drawChart()};
- for(const k of['A','B']){const v=$('av'+k);if(v)v.onloadeddata=()=>drawAnalFrame()}}
+ for(const k of['A','B']){const v=$('av'+k);if(v){v.onloadeddata=()=>drawAnalFrame();v.onloadedmetadata=()=>{const s=AN[k];if(s&&!s.dur&&isFinite(v.duration)){s.dur=v.duration;if(s.t1==null)s.t1=Math.min(v.duration,AN.ctx&&k==='A'?v.duration:30);if(!s.seq)renderAnal()}}}}}
+const guessDance=t=>{const g=guessStyles(t||'').map(s=>STYLE2D[s]).filter(Boolean);return g.length===1?g[0]:null};
 document.addEventListener('change',async e=>{const d=e.target.dataset;
- if(d.afile){const f=e.target.files[0];if(!f)return;AN[d.afile]={url:URL.createObjectURL(f),name:f.name.replace(/\.[^.]+$/,''),tr:0};AN.cmp=null;renderAnal()}
- if(d.aload){const p=POSES.find(x=>x.id===e.target.value);if(p){AN[d.aload]={seq:p.seq,name:p.name,tr:0,saved:true};AN.cmp=null;renderAnal()}}});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-apdel],[data-arun],[data-aclear],[data-atr],[data-aplay],[data-aover],[data-aview],[data-asave],[data-apose]');if(!b)return;const d=b.dataset;
+ if(d.afile){const f=e.target.files[0];if(!f)return;AN[d.afile]={url:URL.createObjectURL(f),file:f,name:f.name.replace(/\.[^.]+$/,''),tr:0};AN.cmp=null;AN.ai=null;if(!AN.dance)AN.dance=guessDance(f.name);renderAnal()}
+ if(d.aload){const p=POSES.find(x=>x.id===e.target.value);if(p){AN[d.aload]={seq:p.seq,name:p.name,tr:0,saved:true};if(p.fig&&d.aload==='A'){AN.fig=p.fig;AN.dance=p.fig.split('|')[0]}if(!AN.dance)AN.dance=guessDance(p.name);AN.cmp=null;AN.ai=null;renderAnal()}}
+ if(d.atrim){const s=AN[d.atrim];if(s){s[d.e]=Math.max(0,Math.min(s.dur||1e9,+e.target.value||0));renderAnal()}}
+ if('afig'in d){AN.fig=e.target.value||null;renderAnal()}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-apdel],[data-arun],[data-aclear],[data-atr],[data-aplay],[data-aover],[data-aview],[data-asave],[data-apose],[data-adance],[data-aspeed],[data-alab],[data-aarr],[data-ahl],[data-akf],[data-adiff],[data-aset],[data-atempo],[data-atry],[data-aai],[data-akey],[data-anyt]');if(!b)return;const d=b.dataset;
  if(d.apdel){if(!confirm('Usunąć zapisany wzorzec 3D?'))return;await idbDel(d.apdel);POSES=POSES.filter(p=>p.id!==d.apdel);renderFig();return}
- if(d.arun){const k=d.arun,v=$('av'+k);if(!v)return;AN.busy=k;renderAnal();const v2=$('av'+k);
-  try{if(v2.readyState<1)await new Promise(r=>v2.onloadedmetadata=r);toast('Wczytuję model AI…');const seq=await analyzeVideo(v2,p=>{const x=$('ap'+k);if(x)x.style.width=(p*100)+'%'});
-   if(!seq.tracks.length)toast('Nie znalazłem sylwetki – użyj nagrania, na którym widać całe ciało');else{AN[k].seq=seq;AN[k].tr=0;AN.cmp=null}}
+ if('anyt'in d){if(!cur)return;const it=itemOf(cur.o);AN.ctx={title:it.title,yt:it.ytId,from:loop?loop[0]:null,to:loop?loop[1]:null};AN.dance=STYLE2D[(it.styles||[]).find(s=>STYLE2D[s])]||AN.dance;AN.A=null;AN.cmp=null;$('detDlg').close();location.hash='#analiza';return}
+ if(d.arun){const k=d.arun,s=AN[k];const v=$('av'+k);if(!v||!s)return;AN.busy=k;renderAnal();const v2=$('av'+k);
+  try{if(v2.readyState<1)await new Promise(r=>v2.onloadedmetadata=r);s.dur=v2.duration;const t0=s.t0??0,t1=Math.min(v2.duration,s.t1??Math.min(v2.duration,30));
+   toast('Wczytuję model AI…');const seq=await analyzeVideo(v2,p=>{const x=$('ap'+k);if(x)x.style.width=(p*100)+'%'},12,t0,t1);
+   if(!seq.tracks.length)toast('Nie znalazłem sylwetki – użyj nagrania, na którym widać całe ciało');else{s.seq=seq;s.tr=0;AN.cmp=null;AN.ai=null;AN.t=0;
+    if(k==='A'&&s.file){audioTempo(s.file,t0,t1,AN.dance).then(tp=>{if(tp){AN.tempo.A=tp;if(!$('vAnal').hidden)renderAnal()}})}}}
   catch(err){console.error(err);toast('Nie udało się uruchomić analizy: '+(err.message||err))}
   AN.busy='';renderAnal()}
- else if(d.aclear){const s=AN[d.aclear];if(s?.url)URL.revokeObjectURL(s.url);AN[d.aclear]=null;AN.cmp=null;renderAnal()}
- else if(d.atr){AN[d.atr].tr=+d.i;AN.cmp=null;renderAnal()}
+ else if(d.aclear){const s=AN[d.aclear];if(s?.url)URL.revokeObjectURL(s.url);AN[d.aclear]=null;if(d.aclear==='A'){AN.tempo={};AN.ctx=null}AN.cmp=null;AN.ai=null;AN.morph=0;renderAnal()}
+ else if(d.atr){AN[d.atr].tr=+d.i;AN.cmp=null;AN.ai=null;renderAnal()}
  else if('aplay'in d){AN.play=!AN.play;aLast=0;if(AN.play&&!aRaf)aRaf=requestAnimationFrame(animLoop);b.textContent=AN.play?'⏸ Pauza':'▶ Odtwórz'}
+ else if(d.aspeed){AN.speed=+d.aspeed;document.querySelectorAll('[data-aspeed]').forEach(x=>x.classList.toggle('on',+x.dataset.aspeed===AN.speed))}
+ else if('alab'in d){AN.labels=!AN.labels;b.classList.toggle('on',AN.labels);drawAnalFrame()}
  else if('aover'in d){AN.overlay=!AN.overlay;b.classList.toggle('on',AN.overlay);drawAnalFrame()}
+ else if('aarr'in d){AN.arrows=!AN.arrows;b.classList.toggle('on',AN.arrows);drawAnalFrame()}
+ else if('ahl'in d){AN.hl=AN.hl===d.ahl||!d.ahl?null:d.ahl;renderAnal();if(AN.hl)$('a3d')?.scrollIntoView({behavior:'smooth',block:'center'})}
+ else if(d.akf){AN.hl=d.aq||AN.hl;seekIdx('A',+d.akf)}
+ else if(d.adiff){const c=AN.cmp;if(!c)return;let bi=0,bv=-1;for(const[i,j]of c.path){const a=c.SA[d.adiff][i],x=c.SB[d.adiff][j];if(a!=null&&x!=null&&Math.abs(a-x)>bv){bv=Math.abs(a-x);bi=i}}AN.overlay=true;AN.arrows=true;seekIdx('A',bi)}
+ else if(d.aset){const s=AN[d.aset],v=$('av'+d.aset);if(s&&v){s[d.e]=v.currentTime;renderAnal()}}
+ else if(d.atempo){const s=AN[d.atempo];if(!s?.file)return;b.disabled=true;b.textContent='Liczę…';const f=s.seq.tracks[0].frames.filter(Boolean);const tp=await audioTempo(s.file,f[0]?.t||0,f.at(-1)?.t,AN.dance);if(tp){AN.tempo[d.atempo]=tp;renderAnal()}else{toast('Nie udało się odczytać muzyki z nagrania');b.textContent='Brak dźwięku'}}
+ else if('atry'in d){const sc=simScore(AN.cmp);const x=fs(AN.fig);setF(AN.fig,{tries:[...(x.tries||[]),{d:todayS(),sc,top:AN.cmp.rows.filter(r=>r.bad).slice(0,3).map(r=>r.m.k)}].slice(-30)});renderAnal();toast(`Zapisano próbę: ${sc}/100`)}
+ else if(d.akey){if(d.akey==='save'){const v=$('aKey').value.trim();if(!/^sk-ant-/.test(v)){toast('To nie wygląda na klucz API Anthropic (sk-ant-…)');return}localStorage.setItem(AK,v)}else{if(!confirm('Usunąć klucz API z tego urządzenia?'))return;localStorage.removeItem(AK);AN.ai=null}renderAnal()}
+ else if('aai'in d)aiCoach();
+ else if(d.adance){AN.dance=AN.dance===d.adance?null:d.adance;if(AN.fig&&AN.fig.split('|')[0]!==AN.dance)AN.fig=null;AN.ai=null;renderAnal()}
  else if(d.aview){AN.rot={...AN.rot,...{front:{x:.1,y:0},side:{x:.1,y:Math.PI/2},top:{x:1.35,y:0}}[d.aview]};drawAnalFrame()}
  else if(d.asave){const k=d.asave,s=AN[k];const tr=trOf(k);if(!tr)return;
-  const q=prompt('Nazwa wzorca (np. „Rumba – Alemana, pro”). Figurę wybierzesz dalej.',s.name||'');if(q===null)return;
-  const fq=prompt('Figura PTT (wpisz fragment nazwy, np. „alemana”, albo zostaw puste):','');let fig=null;
-  if(fq){const c=FIGS.filter(f=>f.n.toLowerCase().includes(fq.toLowerCase()));if(c.length===1)fig=c[0].k;else if(c.length){const pick=prompt('Pasuje kilka figur – wpisz numer:\n'+c.slice(0,15).map((f,i)=>`${i+1}. ${DANCES[f.d][0]}: ${f.n}`).join('\n'),'1');const f=c[+pick-1];if(f)fig=f.k}}
-  const rec={id:uid(),name:q||s.name||'Wzorzec',fig,created:Date.now(),seq:{fps:s.seq.fps,dur:s.seq.dur,tracks:[tr]}};await idbPut(rec);POSES.push(rec);s.saved=true;renderAnal();toast(fig?'Zapisano przy figurze '+fig.split('|')[1]:'Zapisano')}
- else if(d.apose){const p=POSES.find(x=>x.id===d.apose);if(!p)return;AN.A={seq:p.seq,name:p.name,tr:0,saved:true};AN.B=null;AN.cmp=null;location.hash='#analiza'}
+  const q=prompt('Nazwa wzorca (np. „Rumba – Alemana, pro”).',s.name||'');if(q===null)return;let fig=AN.fig;
+  if(!fig){const fq=prompt('Figura PTT (wpisz fragment nazwy, np. „alemana”, albo zostaw puste):','');
+   if(fq){const c=FIGS.filter(f=>f.n.toLowerCase().includes(fq.toLowerCase())&&(!AN.dance||f.d===AN.dance));if(c.length===1)fig=c[0].k;else if(c.length){const pick=prompt('Pasuje kilka figur – wpisz numer:\n'+c.slice(0,15).map((f,i)=>`${i+1}. ${DANCES[f.d][0]}: ${f.n}`).join('\n'),'1');const f=c[+pick-1];if(f)fig=f.k}}}
+  const rec={id:uid(),name:q||s.name||'Wzorzec',fig,created:Date.now(),seq:{fps:s.seq.fps,dur:s.seq.dur,tracks:[tr]}};await idbPut(rec);POSES.push(rec);s.saved=true;if(fig&&!AN.fig&&k==='A')AN.fig=fig;renderAnal();toast(fig?'Zapisano przy figurze '+fig.split('|')[1]:'Zapisano')}
+ else if(d.apose){const p=POSES.find(x=>x.id===d.apose);if(!p)return;AN.A={seq:p.seq,name:p.name,tr:0,saved:true};AN.B=null;AN.cmp=null;AN.ai=null;AN.tempo={};if(p.fig){AN.fig=p.fig;AN.dance=p.fig.split('|')[0]}location.hash='#analiza'}
 });
 
 /* ---- views ---- */
