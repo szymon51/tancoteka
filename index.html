@@ -422,6 +422,33 @@ i.n{background:#c58cff}
  body.fig #fab,body.start #fab{display:none}
 }
 
+.ntags{margin:-4px 0 12px}
+.sbook{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.slist{position:sticky;top:calc(var(--hh,110px) + 10px);display:flex;flex-direction:column;gap:4px}
+.slist h3{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:12px 4px 2px}
+.sgrp{display:flex;flex-direction:column;gap:4px}
+.sitem{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n d" "c d";text-align:left;background:var(--card);border-radius:12px;padding:9px 12px;border-left:3px solid transparent}
+.sitem b{grid-area:n;font-size:15px}.sitem small{grid-area:c;color:var(--mute);font-size:12px}.sitem i{grid-area:d;font-style:normal;color:var(--mute);font-size:11.5px;align-self:center}
+.sitem.on{border-left-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.sitem.empty b{color:var(--mute);font-weight:500}
+.sitem:hover{filter:brightness(1.12)}
+.spane{background:var(--card);border-radius:16px;padding:16px 18px;min-width:0}
+.sphd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}.sphd h2{font-size:28px;margin:0;flex:1}
+.sback{display:none}
+.ssec{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px}.ssec small{font-weight:400}
+.spane .rule{margin-bottom:8px}
+.spane .nentry{background:var(--bg2)}
+.nirow{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.nirow.off{opacity:.5}.nirow>input{width:auto;margin-top:12px}
+.nimain{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.nimain .row{gap:6px;flex-wrap:wrap}.nititle{flex:1;min-width:180px;padding:7px 10px;font-weight:600}
+.nimain input[type=date]{width:auto;padding:6px 8px;font-size:14px}
+.nidc .chip{font-size:12px;min-height:26px;padding:2px 9px}
+.nimain summary{cursor:pointer}
+@media(max-width:900px){.sbook{grid-template-columns:1fr}.slist{position:static}.sbook.has .slist{display:none}.sbook:not(.has) .spane{display:none}.sback{display:inline-flex}
+ .sgrp{display:grid;grid-template-columns:1fr 1fr}.sitem{grid-template-areas:"n" "c" "d";grid-template-columns:1fr}.sitem i{align-self:start}}
+@media(max-width:700px){.nidc .chip{font-size:11px;min-height:24px;padding:1px 7px}.nirow>input{margin-top:10px}.spane{padding:12px;margin:0 -4px}.sphd h2{font-size:24px}.nirow{padding:8px}}
+
 /* figures birds-eye */
 .famgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
 .famh{font-size:26px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
@@ -441,8 +468,8 @@ i.n{background:#c58cff}
 .tr.wide{display:flex;height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:8px}
 .fsum .big{line-height:1}
 /* import */
-#impDlg,#cleanDlg{display:none;flex-direction:column}#impDlg[open],#cleanDlg[open]{display:flex}
-#impDlg .mbody,#cleanDlg .mbody{flex:1}
+#impDlg,#cleanDlg,#nimpDlg{display:none;flex-direction:column}#impDlg[open],#cleanDlg[open],#nimpDlg[open]{display:flex}
+#impDlg .mbody,#cleanDlg .mbody,#nimpDlg .mbody{flex:1}
 .isec{margin-bottom:22px}.isec h3{font-size:19px}.isec h3 small{font:13px Inter;color:var(--mute)}
 .ilist{display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .irow{display:flex;gap:10px;align-items:center;padding:6px;border-radius:10px;cursor:pointer;background:var(--card)}
@@ -553,6 +580,9 @@ i.n{background:#c58cff}
   <p class="hint">Na Macu w Safari: <b>Plik → Eksportuj → Zakładki…</b> Zapisany plik <i>Safari Bookmarks.html</i> wybierz poniżej. Wczytam tylko linki do YouTube.</p>
   <input type="file" id="bmFile" accept=".html,.htm,text/html">
   <p class="hint">Filmy taneczne zaznaczę automatycznie i przypiszę im style oraz – gdy tytuł na to wskazuje – figury PTT. Resztę przejrzysz przed importem.</p>
+  <h3 style="margin-top:24px">Notatki z Apple Notes</h3>
+  <p class="hint">Wklej notatki – podzielę je na wpisy i przypiszę do stylów (z podglądem przed zapisem).</p>
+  <div class="row"><button class="btn" data-nimp data-close>⇪ Importuj notatki</button></div>
   <h3 style="margin-top:24px">Kopia zapasowa</h3>
   <p class="hint">Plik kopii możesz trzymać w iCloud Drive (na iPhonie: Pobierz → Zachowaj w Plikach). Wczytanie kopii łączy dane, niczego nie kasuje.</p>
   <div class="row"><button class="btn" id="expBtn">Pobierz kopię (.json)</button><button class="btn" id="copyBtn">Kopiuj do schowka</button><label class="btn" for="impFile">Wczytaj kopię…</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>
@@ -596,6 +626,12 @@ i.n{background:#c58cff}
  <div class="mhead"><h2>Porządki w bibliotece</h2><button class="x" data-close>&times;</button></div>
  <div class="mbody"><div id="cleanBody"></div></div>
  <div class="ifoot"><span class="hint">Usunięte zsynchronizują się na wszystkich urządzeniach.</span><button class="btn pri" id="clGo">Usuń zaznaczone</button></div>
+</dialog>
+<!-- Notes import -->
+<dialog id="nimpDlg">
+ <div class="mhead"><h2>Import notatek</h2><button class="x" data-close>&times;</button></div>
+ <div class="mbody" id="nimpBody"></div>
+ <div class="ifoot"><span class="hint" id="nimpInfo"></span><button class="btn pri" id="nimpGo" hidden>Importuj</button></div>
 </dialog>
 <!-- Note dialog -->
 <dialog id="noteDlg">
@@ -2089,9 +2125,9 @@ document.addEventListener('change',e=>{
 /* ---- notes (dziennik + zasady) ---- */
 const D2STYLE=Object.fromEntries(Object.entries(STYLE2D).map(([a,b])=>[b,a]));
 const NK=KEY+'.notes';
-let NF={tab:'dz',q:'',dances:new Set,tags:new Set,per:'all',ses:true,day:null,cm:null,exp:new Set,side:false};
-try{const o=JSON.parse(localStorage.getItem(NK))||{};if(o.tab)NF.tab=o.tab;if('ses'in o)NF.ses=o.ses;if(o.exp)NF.exp=new Set(o.exp)}catch(e){}
-const saveNF=()=>localStorage.setItem(NK,JSON.stringify({tab:NF.tab,ses:NF.ses,exp:[...NF.exp]}));
+let NF={style:null,tab:'zas',q:'',dances:new Set,tags:new Set,per:'all',ses:true,day:null,cm:null,exp:new Set,side:false};
+try{const o=JSON.parse(localStorage.getItem(NK))||{};if(o.tab2)NF.tab=o.tab2;if('ses'in o)NF.ses=o.ses;if(o.exp)NF.exp=new Set(o.exp)}catch(e){}
+const saveNF=()=>localStorage.setItem(NK,JSON.stringify({tab2:NF.tab,ses:NF.ses,exp:[...NF.exp]}));
 const plain=s=>String(s||'').split('\n').map(l=>l.replace(/^\s*[-*•]\s+/,'').replace(/\*\*/g,'')).filter(l=>l.trim()).join(' · ');
 const md=s=>{const L=esc(s||'').split('\n');let h='',ul=false;for(const l of L){const m=l.match(/^\s*[-*•]\s+(.*)/);if(m){if(!ul){h+='<ul>';ul=true}h+='<li>'+m[1]+'</li>';continue}if(ul){h+='</ul>';ul=false}h+=l.trim()?'<p>'+l+'</p>':''}if(ul)h+='</ul>';return h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')};
 const noteTags=()=>{const m=new Map;for(const n of db.notes)for(const t of n.tags||[])m.set(t,(m.get(t)||0)+1);return[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pl'))};
@@ -2117,48 +2153,168 @@ function entryHtml(e){
  const n=e.n,s=sesOf(n.ses);
  return`<article class="nentry ${n.pin?'pin':''}" data-nedit="${n.id}" tabindex="0">${dt}<div class="nmain"><div class="nhead"><h3>${n.pin?'📌 ':''}${esc(n.title||'Bez tytułu')}</h3></div>
   <div class="meta">${(n.dances||[]).map(x=>`<span class="tag s">${DANCES[x][0]}</span>`).join('')}${(n.tags||[]).map(t=>`<span class="tag i">#${esc(t)}</span>`).join('')}${s?`<span class="tag">${sesShort(s)}</span>`:''}</div>
-  <div class="nbody">${md(n.body)}</div>${(n.figs||[]).length?`<div class="nfigs">${n.figs.map(k=>`<span class="chip">${esc(figName(k))}</span>`).join('')}</div>`:''}</div></article>`}
+  ${(n.body||'').trim()!==(n.title||'').trim()?`<div class="nbody">${md(n.body)}</div>`:''}${(n.figs||[]).length?`<div class="nfigs">${n.figs.map(k=>`<span class="chip">${esc(figName(k))}</span>`).join('')}</div>`:''}</div></article>`}
 function miniCal(){
  const t=todayS();if(!NF.cm)NF.cm=(NF.day||t).slice(0,7);const[y,m]=NF.cm.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,nd=new Date(y,m,0).getDate();
  const has=new Set(db.notes.filter(n=>n.kind!=='zas').map(n=>n.date)),hs=new Set(db.sessions.map(s=>s.date));
  let h=`<div class="mcal"><div class="row"><button class="btn sm" data-ncm="-1">‹</button><b style="flex:1;text-align:center">${MONTHS[m-1]} ${y}</b><button class="btn sm" data-ncm="1">›</button></div><div class="mgrid">${['P','W','Ś','C','P','S','N'].map(x=>`<span class="wd">${x}</span>`).join('')}`+'<span></span>'.repeat(off);
  for(let i=1;i<=nd;i++){const d=`${NF.cm}-${String(i).padStart(2,'0')}`;h+=`<button class="${has.has(d)?'hn':''} ${hs.has(d)?'hs':''} ${d===t?'td':''} ${d===NF.day?'on':''}" data-nday="${d}">${i}</button>`}
  return h+`</div>${NF.day?`<button class="chip on" data-nday="${NF.day}" style="margin-top:6px">${dLabel(NF.day)} ✕</button>`:''}</div>`}
+const STYLE_CODES=['GEN',...ORDER];
+const stName=c=>c==='GEN'?'Ogólne':DANCES[c][0];
+const inStyle=(n,c)=>c==='GEN'?!(n.dances||[]).length:(n.dances||[]).includes(c);
+function styleNotes(c){const q=NF.q;const save=NF.dances;NF.dances=new Set;const all=db.notes.filter(n=>inStyle(n,c)&&noteMatch(n));NF.dances=save;
+ const fn=c==='GEN'?[]:Object.entries(db.figs).filter(([k,f])=>k.startsWith(c+'|')&&f.notes?.trim()&&(!q||(k+' '+f.notes).toLowerCase().includes(q.toLowerCase()))&&!NF.tags.size);
+ const ses=c==='GEN'||!NF.ses||NF.tags.size?[]:db.sessions.filter(s=>s.done&&s.notes&&(s.dances||[]).includes(c)&&!db.notes.some(n=>n.ses===s.id)&&(!q||(s.notes+' '+(s.goal||'')).toLowerCase().includes(q.toLowerCase())));
+ return{rules:all.filter(n=>n.kind==='zas').sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(a.title||'').localeCompare(b.title||'','pl')),
+  entries:all.filter(n=>n.kind!=='zas').sort((a,b)=>b.date.localeCompare(a.date)||(b.upd||0)-(a.upd||0)),fn,ses}}
 function renderNotes(){
  const tags=noteTags(),j=NF.tab==='dz';
  const dch=(c,n)=>`<button class="chip ${NF.dances.has(c)?'on':''}" data-ndance="${c}">${n}</button>`;
- const side=`<aside class="naside ${NF.side?'open':''}">
-  ${j?miniCal():''}
-  <h3>Styl</h3><div class="chips">${dch('GEN','Ogólne')}</div><div class="hint" style="margin:6px 0 4px">Standard</div><div class="chips">${ORDER.filter(d=>DANCES[d][1]==='ST').map(d=>dch(d,DANCES[d][0])).join('')}</div><div class="hint" style="margin:6px 0 4px">Latin</div><div class="chips">${ORDER.filter(d=>DANCES[d][1]==='LA').map(d=>dch(d,DANCES[d][0])).join('')}</div>
-  ${tags.length?`<h3>Tagi</h3><div class="chips">${tags.map(([t,c])=>`<button class="chip ${NF.tags.has(t)?'on':''}" data-ntag="${esc(t)}">#${esc(t)}<small>${c}</small></button>`).join('')}</div>`:''}
-  ${j?`<h3>Okres</h3><select id="nPer">${[['all','Cały czas'],['m','Ten miesiąc'],['3m','Ostatnie 3 miesiące'],['y','Ten rok']].map(([k,n])=>`<option value="${k}" ${NF.per===k?'selected':''}>${n}</option>`).join('')}</select>
-  <label class="f"><input type="checkbox" id="nSesT" style="width:auto" ${NF.ses?'checked':''}> Pokazuj notatki z odbytych treningów</label>`:''}
-  ${NF.dances.size||NF.tags.size||NF.q||NF.day||NF.per!=='all'?'<button class="btn sm" data-nclear style="margin-top:10px">Wyczyść filtry</button>':''}</aside>`;
- let main='';
- if(j){const E=journal();const g=new Map;for(const e of E){const k=e.date.slice(0,7);if(!g.has(k))g.set(k,[]);g.get(k).push(e)}
-  main=E.length?[...g].map(([k,a])=>{const[y,m]=k.split('-').map(Number);return`<section class="nmonth"><h2>${MONTHS[m-1]} ${y}<small>${a.length}</small></h2>${a.map(entryHtml).join('')}</section>`}).join('')
-  :`<div class="empty"><h2>${db.notes.length?'Nic nie pasuje':'Twój dziennik treningowy'}</h2><p>${db.notes.length?'Zmień filtry lub wyszukiwanie.':'Zapisuj, czego się nauczyłeś na treningu, uwagi trenera i rzeczy do poprawy. Wpisy łączą się z kalendarzem treningów po dacie.'}</p><button class="btn pri" data-nnew="${todayS()}">+ Pierwszy wpis</button></div>`}
- else{
-  const R=db.notes.filter(n=>n.kind==='zas'&&noteMatch(n));
-  const rule=n=>`<div class="rule ${n.pin?'pin':''}" data-nedit="${n.id}" tabindex="0"><h4>${n.pin?'📌 ':''}${esc(n.title||'Bez tytułu')}</h4><div class="nbody">${md(n.body)}</div>${(n.tags||[]).length?`<div class="meta">${n.tags.map(t=>`<span class="tag i">#${esc(t)}</span>`).join('')}</div>`:''}</div>`;
-  const sortR=a=>a.sort((x,y)=>(y.pin?1:0)-(x.pin?1:0)||(x.title||'').localeCompare(y.title||'','pl'));
-  const box=(code,name)=>{const rs=sortR(R.filter(n=>code==='GEN'?!(n.dances||[]).length:(n.dances||[]).includes(code)));
-   const fn=code==='GEN'?[]:Object.entries(db.figs).filter(([k,f])=>k.startsWith(code+'|')&&f.notes?.trim()&&(!NF.q||(k+f.notes).toLowerCase().includes(NF.q.toLowerCase())));
-   const jn=code==='GEN'?0:db.notes.filter(n=>n.kind!=='zas'&&(n.dances||[]).includes(code)).length;
-   const open=NF.exp.has(code)||NF.q;if(NF.dances.size&&!NF.dances.has(code))return'';if(NF.tags.size&&!rs.length)return'';
-   return`<section class="dance rbox ${open?'open':''}"><button class="dhead" data-nexp="${code}"><span class="dn">${name}</span><span class="dsum">${rs.length} ${rs.length===1?'zasada':rs.length%10>=2&&rs.length%10<=4&&(rs.length%100<10||rs.length%100>=20)?'zasady':'zasad'}${fn.length?` · ${fn.length} notatek do figur`:''}${jn?` · ${jn} w dzienniku`:''}</span><span class="chev">›</span>
-    ${!open&&rs.length?`<span class="rprev">${rs.slice(0,3).map(n=>esc(n.title||'Bez tytułu')).join(' · ')}</span>`:''}</button>
-    ${open?`<div class="rbody">${rs.map(rule).join('')||'<p class="hint">Brak zasad. Dodaj pierwszą – np. postawę, rytm, charakter tańca, najczęstsze uwagi trenera.</p>'}
-     ${fn.length?`<h5>Notatki do figur</h5>${fn.map(([k,f])=>`<div class="rule fnote"><h4>${esc(k.split('|')[1])} <small class="hint">${STN[f.s||0]}</small></h4><div class="nbody">${md(f.notes)}</div></div>`).join('')}`:''}
-     <div class="row"><button class="btn sm pri" data-nrule="${code}">+ Zasada</button>${jn?`<button class="btn sm" data-njour="${code}">Wpisy w dzienniku (${jn})</button>`:''}</div></div>`:''}</section>`};
-  main=`${box('GEN','Ogólne – technika, postawa, kondycja')}<div class="famgrid"><div class="famcol"><h2 class="famh">Standard</h2>${ORDER.filter(d=>DANCES[d][1]==='ST').map(d=>box(d,DANCES[d][0])).join('')}</div><div class="famcol"><h2 class="famh">Latin</h2>${ORDER.filter(d=>DANCES[d][1]==='LA').map(d=>box(d,DANCES[d][0])).join('')}</div></div>`}
- const nD=db.notes.filter(n=>n.kind!=='zas').length,nZ=db.notes.length-nD;
- $('vNotes').innerHTML=`<section class="nhero"><div><h1>Notatki</h1><p class="hint">Dziennik treningów połączony z kalendarzem i zbiór zasad dla każdego stylu.</p></div>
-  <div class="row"><button class="btn pri" data-nnew="${todayS()}">+ Wpis w dzienniku</button><button class="btn" data-nrule="${NF.dances.size===1?[...NF.dances][0]:'GEN'}">+ Zasada</button></div></section>
-  <div class="nbar"><div class="seg"><button class="${j?'on':''}" data-ntab="dz">📓 Dziennik <small>${nD}</small></button><button class="${!j?'on':''}" data-ntab="zas">📐 Zasady wg stylu <small>${nZ}</small></button></div>
-  <input id="nq" type="search" placeholder="Szukaj w notatkach…" value="${esc(NF.q)}"><button class="btn" data-nside>Filtry${NF.dances.size+NF.tags.size+(NF.day?1:0)?` (${NF.dances.size+NF.tags.size+(NF.day?1:0)})`:''}</button></div>
-  <div class="nwrap">${side}<div class="nlist">${main}</div></div>`;
+ const tagRow=tags.length?`<div class="chips ntags">${tags.map(([t,c])=>`<button class="chip ${NF.tags.has(t)?'on':''}" data-ntag="${esc(t)}">#${esc(t)}<small>${c}</small></button>`).join('')}</div>`:'';
+ let body='';
+ if(j){
+  const side=`<aside class="naside ${NF.side?'open':''}">${miniCal()}
+   <h3>Styl</h3><div class="chips">${dch('GEN','Ogólne')}</div><div class="hint" style="margin:6px 0 4px">Standard</div><div class="chips">${ORDER.filter(d=>DANCES[d][1]==='ST').map(d=>dch(d,DANCES[d][0])).join('')}</div><div class="hint" style="margin:6px 0 4px">Latin</div><div class="chips">${ORDER.filter(d=>DANCES[d][1]==='LA').map(d=>dch(d,DANCES[d][0])).join('')}</div>
+   ${tags.length?`<h3>Tagi</h3>${tagRow}`:''}
+   <h3>Okres</h3><select id="nPer">${[['all','Cały czas'],['m','Ten miesiąc'],['3m','Ostatnie 3 miesiące'],['y','Ten rok']].map(([k,n])=>`<option value="${k}" ${NF.per===k?'selected':''}>${n}</option>`).join('')}</select>
+   <label class="f"><input type="checkbox" id="nSesT" style="width:auto" ${NF.ses?'checked':''}> Pokazuj notatki z odbytych treningów</label>
+   ${NF.dances.size||NF.tags.size||NF.q||NF.day||NF.per!=='all'?'<button class="btn sm" data-nclear style="margin-top:10px">Wyczyść filtry</button>':''}</aside>`;
+  const E=journal();const g=new Map;for(const e of E){const k=e.date.slice(0,7);if(!g.has(k))g.set(k,[]);g.get(k).push(e)}
+  const main=E.length?[...g].map(([k,a])=>{const[y,m]=k.split('-').map(Number);return`<section class="nmonth"><h2>${MONTHS[m-1]} ${y}<small>${a.length}</small></h2>${a.map(entryHtml).join('')}</section>`}).join('')
+   :`<div class="empty"><h2>${db.notes.length?'Nic nie pasuje':'Dziennik jest pusty'}</h2><p>${db.notes.length?'Zmień filtry lub wyszukiwanie.':'Tu zobaczysz wszystkie wpisy w kolejności dat.'}</p></div>`;
+  body=`<div class="nwrap">${side}<div class="nlist">${main}</div></div>`;
+ }else{
+  const S=Object.fromEntries(STYLE_CODES.map(c=>[c,styleNotes(c)]));
+  const cnt=c=>S[c].rules.length+S[c].entries.length+S[c].fn.length+S[c].ses.length;
+  const wide=matchMedia('(min-width:901px)').matches;
+  if(!NF.style&&wide)NF.style=STYLE_CODES.find(c=>cnt(c))||'GEN';
+  const last=c=>S[c].entries[0]?.date;
+  const item=c=>`<button class="sitem ${NF.style===c?'on':''} ${cnt(c)?'':'empty'}" data-nstyle="${c}"><b>${stName(c)}</b><small>${S[c].rules.length?`${S[c].rules.length} zasad${S[c].rules.length===1?'a':S[c].rules.length<5?'y':''}`:''}${S[c].rules.length&&S[c].entries.length?' · ':''}${S[c].entries.length?`${S[c].entries.length} wpis${S[c].entries.length===1?'':S[c].entries.length<5?'y':'ów'}`:''}${!S[c].rules.length&&!S[c].entries.length?(cnt(c)?'notatki do figur':'pusto'):''}</small>${last(c)?`<i>${dLabel(last(c))}</i>`:''}</button>`;
+  const list=`<nav class="slist"><div class="sgrp">${item('GEN')}</div><h3>Standard</h3><div class="sgrp">${ORDER.filter(d=>DANCES[d][1]==='ST').map(item).join('')}</div><h3>Latin</h3><div class="sgrp">${ORDER.filter(d=>DANCES[d][1]==='LA').map(item).join('')}</div></nav>`;
+  let pane='';
+  if(NF.style){const c=NF.style,x=S[c];
+   const rule=n=>`<div class="rule ${n.pin?'pin':''}" data-nedit="${n.id}" tabindex="0"><h4>${n.pin?'📌 ':''}${esc(n.title||'Bez tytułu')}</h4>${(n.body||'').trim()!==(n.title||'').trim()?`<div class="nbody">${md(n.body)}</div>`:''}${(n.tags||[]).length||(n.dances||[]).length>1?`<div class="meta">${(n.dances||[]).filter(d=>d!==c).map(d=>`<span class="tag s">${DANCES[d][0]}</span>`).join('')}${(n.tags||[]).map(t=>`<span class="tag i">#${esc(t)}</span>`).join('')}</div>`:''}</div>`;
+   const ent=[...x.entries.map(n=>({date:n.date,n})),...x.ses.map(s=>({date:s.date,s}))].sort((a,b)=>b.date.localeCompare(a.date));
+   pane=`<section class="spane"><div class="sphd"><button class="btn sm sback" data-nstyle="">‹ Style</button><h2>${stName(c)}</h2>
+    <div class="row"><button class="btn sm pri" data-nnew="${todayS()}" data-ndn="${c}">+ Wpis</button><button class="btn sm" data-nrule="${c}">+ Zasada</button></div></div>
+    <h3 class="ssec">📐 Zasady i stałe notatki <small>${x.rules.length}</small></h3>${x.rules.map(rule).join('')||`<p class="hint">Brak. Zapisz tu rzeczy, które zawsze obowiązują w ${c==='GEN'?'tańcu':'tym tańcu'}: postawa, rytm, charakter, uwagi trenera.</p>`}
+    <h3 class="ssec">📓 Wpisy <small>${ent.length}</small></h3>${ent.map(entryHtml).join('')||'<p class="hint">Brak wpisów z datą.</p>'}
+    ${x.fn.length?`<h3 class="ssec">🩰 Notatki do figur <small>${x.fn.length}</small></h3>${x.fn.map(([k,f])=>`<div class="rule fnote"><h4>${esc(k.split('|')[1])} <small class="hint">${STN[f.s||0]}</small></h4><div class="nbody">${md(f.notes)}</div></div>`).join('')}`:''}</section>`}
+  body=`${tagRow}<div class="sbook ${NF.style?'has':''}">${list}${pane}</div>`;
+ }
+ const nD=db.notes.filter(n=>n.kind!=='zas').length;
+ $('vNotes').innerHTML=`<section class="nhero"><div><h1>Notatki</h1><p class="hint">Zeszyt dla każdego stylu: stałe zasady na górze, a pod nimi wpisy z datami.</p></div>
+  <div class="row"><button class="btn pri" data-nnew="${todayS()}" ${NF.style&&NF.style!=='GEN'&&!j?`data-ndn="${NF.style}"`:''}>+ Notatka</button><button class="btn" data-nimp>⇪ Importuj z Apple Notes</button></div></section>
+  <div class="nbar"><div class="seg"><button class="${!j?'on':''}" data-ntab="zas">📚 Wg stylu</button><button class="${j?'on':''}" data-ntab="dz">📓 Dziennik <small>${nD}</small></button></div>
+  <input id="nq" type="search" placeholder="Szukaj w notatkach…" value="${esc(NF.q)}">${j?`<button class="btn" data-nside>Filtry${NF.dances.size+NF.tags.size+(NF.day?1:0)?` (${NF.dances.size+NF.tags.size+(NF.day?1:0)})`:''}</button>`:''}</div>${body}`;
 }
+/* ---- import notes (Apple Notes) ---- */
+const PLM={sty:1,lut:2,mar:3,kwi:4,maj:5,cze:6,lip:7,sie:8,wrz:9,'paź':10,paz:10,lis:11,gru:12};
+function findDate(s,cy){let m,y,mo,d;
+ if(m=s.match(/\b(20\d\d)[-./](\d{1,2})[-./](\d{1,2})\b/))[y,mo,d]=[+m[1],+m[2],+m[3]];
+ else if(m=s.match(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})\b/))[d,mo,y]=[+m[1],+m[2],+m[3]<100?2000+ +m[3]:+m[3]];
+ else if(m=s.match(/\b(\d{1,2})\s+(sty|lut|mar|kwi|maj|cze|lip|sie|wrz|paź|paz|lis|gru)[a-ząćęłńóśźż]*\.?(?:\s+(20\d\d))?/i)){d=+m[1];mo=PLM[m[2].toLowerCase()];y=m[3]?+m[3]:0}
+ else if(m=s.match(/(?:^|\s)(\d{1,2})\.(\d{1,2})(?:\.|\s|$)/)){d=+m[1];mo=+m[2];y=0}
+ else return null;
+ if(!(mo>=1&&mo<=12&&d>=1&&d<=31))return null;
+ if(!y&&cy)y=cy;
+ if(!y){const n=new Date();y=n.getFullYear();if(dS(new Date(y,mo-1,d))>todayS())y--}
+ return{date:dS(new Date(y,mo-1,d)),len:m[0].length}}
+const D_ONLY=/^[\s(]*(?:\w+,?\s+)?\S*\d[\d./ -]*\S*[\s)]*$/;
+function segDances(t){const g=guessStyles(t).map(s=>STYLE2D[s]).filter(Boolean);if(g.length)return[...new Set(g)];
+ const f=matchFigs(t,null).filter(x=>x.a.includes(' ')||x.al);const ds=new Set(f.map(x=>x.f.d));return ds.size===1?[...ds]:[]}
+function htmlToText(h){const d=new DOMParser().parseFromString(h.replace(/<li[^>]*>/gi,'\n- ').replace(/<(br|\/p|\/div|\/h\d|\/li|\/tr)[^>]*>/gi,'\n'),'text/html');return d.body.textContent}
+function splitNotes(src,mode){
+ // src: [{text,name,date}]
+ const out=[];
+ for(const f of src){
+  const lines=f.text.replace(/\r\n?/g,'\n').replace(/\u2028/g,'\n').split('\n').map(l=>l.replace(/^\s*[•◦▪●·]\s*/,'- ').replace(/^\s*[☐☑✓✔]\s*/,'- ').replace(/\s+$/,''));
+  let ctxD=null,ctxStyle=[],cur=null,firstTitle=true;
+  const start=(title,date,styles,ft)=>{if(cur)out.push(cur);cur={title:title||'',lines:[],date:date||ctxD,ctxS:styles||ctxStyle,file:f,ft}};
+  const flush=()=>{if(cur)out.push(cur);cur=null};
+  let blank=0;
+  for(let i=0;i<lines.length;i++){const l=lines[i],t=l.trim();
+   if(!t){blank++;if(cur)cur.lines.push('');continue}
+   const wasBlank=blank;blank=0;
+   if(/^([-*_=~]\s*){3,}$/.test(t)){flush();ctxStyle=[];ctxD=null;firstTitle=true;continue}
+   if(mode==='whole'){if(!cur)start(t.replace(/^#+\s*/,''));else cur.lines.push(l);continue}
+   const h=t.match(/^#{1,4}\s+(.+)/);
+   const dt=findDate(t,ctxD?+ctxD.slice(0,4):0);
+   const short=t.length<=48&&!/[.!?:;]$/.test(t)&&t.split(/\s+/).length<=6&&!t.startsWith('- ');
+   const sty=short?segDances(t):[];
+   const isDate=dt&&(t.length-dt.len)<=18&&!t.startsWith('- ');
+   if(h||(!cur&&firstTitle)){const ht=h?h[1]:t;const hs=segDances(ht),hd=findDate(ht,ctxD?+ctxD.slice(0,4):0);
+     if(hs.length&&ht.length<=40){ctxStyle=hs;ctxD=null}
+     if(hd)ctxD=hd.date;
+     start(ht,hd?.date,hs.length?hs:ctxStyle,!h&&!hs.length);firstTitle=false;continue}
+   if(isDate){ctxD=dt.date;const rest=t.replace(/[\d./-]+|\b\d{1,2}\s+\S+(\s+20\d\d)?/,'').replace(/^[\s,–-]+|[\s,–-]+$/g,'');start(rest&&!/^\w{0,3}$/.test(rest)?rest:'',dt.date,ctxStyle);continue}
+   if(sty.length&&(wasBlank||!cur||!cur.lines.some(x=>x.trim()))){ctxStyle=sty;ctxD=null;start(t,null,sty);continue}
+   if(!cur)start('');
+   cur.lines.push(l);
+  }
+  flush();
+ }
+ // build segments
+ let segs=out.map(c=>{const body=c.lines.join('\n').replace(/^\n+|\n+$/g,'').replace(/\n{3,}/g,'\n\n');return{title:c.title,body,date:c.date,ctx:c.ctxS,file:c.file,ft:c.ft}}).filter(s=>s.body||s.title);
+ // drop pure context headers (style header with empty body followed by more)
+ if(mode!=='whole')segs=segs.filter(s=>{if(s.body.trim())return true;if(s.ft)return false;let t=s.title;for(const[,r]of STYLES)t=t.replace(r,'');t=t.replace(/[\d./-]+/g,'').trim();if(t.split(/\s+/).filter(w=>w.length>1).length>=2){s.body=s.title;return true}return false});
+ // auto: split multi-style segments by paragraphs
+ if(mode!=='whole'){const res=[];for(const s of segs){const own=segDances(s.title+' '+s.body);const paras=s.body.split(/\n\s*\n/);
+   if(own.length>1&&paras.length>1){let acc=null;for(const p of paras){const pd=segDances(p);const key=pd.join(',');
+     if(acc&&(!pd.length||key===acc.key)){acc.body+='\n\n'+p;continue}
+     if(acc)res.push(acc);acc={...s,body:p,key,title:pd.length?(s.title?s.title+' – ':'')+pd.map(d=>DANCES[d][0]).join(', '):s.title,forceD:pd}}
+    if(acc)res.push(acc)}else res.push(s)}segs=res}
+ return segs.map(s=>{const text=s.title+'\n'+s.body;
+  let ds=s.forceD?.length?s.forceD:segDances(text);if(!ds.length)ds=s.ctx||[];
+  const inBody=!s.date&&findDate(s.body.split('\n')[0]||'');
+  const date=s.date||(inBody?inBody.date:null);
+  const figs=ds.length?matchFigs(text,ds).slice(0,8).map(x=>x.f.k):[];
+  const tags=[];if(!ds.length){if(/standard/i.test(text))tags.push('standard');if(/latin|łacin/i.test(text))tags.push('latin')}
+  for(const st of guessStyles(text))if(!STYLE2D[st])tags.push(st.toLowerCase());
+  let title=(s.title||'').replace(/^#+\s*/,'').trim();
+  if(!title||title.length<3){const fl=(s.body.split('\n').find(l=>l.trim())||'').replace(/^-\s*/,'');title=(title?title+' ':'')+fl.slice(0,60)}
+  const h=hashS(title+'\n'+s.body);
+  const dup=db.notes.some(n=>n.src===h||(n.body===s.body&&s.body));
+  return{title:title.slice(0,90),body:s.body,date:date||s.file.date||todayS(),dated:!!date,kind:date?'dz':'zas',dances:ds,figs,tags,src:h,inc:!dup,dup}})}
+const hashS=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+let NIMP=null;
+function openNImp(){NIMP={src:[],segs:null,mode:'auto'};drawNImp();$('nimpDlg').showModal()}
+function drawNImp(){
+ const b=$('nimpBody');
+ if(!NIMP.segs){$('nimpGo').hidden=true;$('nimpInfo').textContent='';
+  b.innerHTML=`<p class="hint" style="margin-top:0"><b>Jak skopiować z Apple Notes:</b> otwórz notatkę → zaznacz cały tekst (iPhone: przytrzymaj → <i>Zaznacz wszystko</i>, Mac: ⌘A) → Kopiuj → wklej poniżej. Kilka notatek możesz wkleić jedną pod drugą – najlepiej oddziel je linią <code>---</code>.</p>
+  <details class="hint"><summary>Wiele notatek naraz (skrót iOS)</summary><p>W aplikacji <b>Skróty</b> utwórz skrót: <i>Znajdź notatki</i> (filtr: folder z tańcem) → <i>Powtórz z każdym</i> → w środku <i>Tekst</i>: <code>[Powtórz – element]</code>, nowa linia, <code>---</code> → za pętlą <i>Kopiuj do schowka</i>. Uruchom skrót i wklej tutaj. Możesz też wybrać pliki .txt / .md / .html z wyeksportowanymi notatkami.</p></details>
+  <textarea id="nimpText" rows="12" placeholder="Wklej tu notatki…">${esc(NIMP.raw||'')}</textarea>
+  <div class="row" style="margin-top:10px"><label class="btn" for="nimpFile">Wybierz pliki…</label><input type="file" id="nimpFile" multiple accept=".txt,.md,.markdown,.html,.htm,text/plain,text/markdown,text/html" hidden><span class="hint" id="nimpFiles">${NIMP.src.length?NIMP.src.length+' plik(ów)':''}</span>
+   <select id="nimpMode" style="width:auto;margin-left:auto"><option value="auto" ${NIMP.mode==='auto'?'selected':''}>Dziel na sekcje (wg stylów, dat, nagłówków)</option><option value="whole" ${NIMP.mode==='whole'?'selected':''}>Każda notatka = jeden wpis</option></select>
+   <button class="btn pri" id="nimpSplit">Podziel i pokaż →</button></div>`;return}
+ const S=NIMP.segs,on=S.filter(s=>s.inc).length;
+ const grp=new Map;S.forEach((s,i)=>{const k=s.dances[0]||'GEN';if(!grp.has(k))grp.set(k,[]);grp.get(k).push(i)});
+ const row=i=>{const s=S[i];return`<div class="nirow ${s.inc?'':'off'}"><input type="checkbox" data-nii="${i}" ${s.inc?'checked':''}>
+  <div class="nimain"><div class="row"><input class="nititle" data-nit="${i}" value="${esc(s.title)}"><button type="button" class="btn sm ${s.kind==='zas'?'on':''}" data-nik="${i}" title="Stała zasada / wpis z datą">${s.kind==='zas'?'📐 Zasada':'📓 Wpis'}</button><input type="date" data-nid="${i}" value="${s.date}" ${s.kind==='zas'?'hidden':''}>${i>0?`<button type="button" class="btn sm" data-nij="${i}" title="Połącz z poprzednim">⤒ Połącz</button>`:''}</div>
+  <div class="chips nidc">${ORDER.map(d=>`<button type="button" class="chip ${s.dances.includes(d)?'on':''}" data-nidn="${i}" data-d="${d}">${DANCES[d][0]}</button>`).join('')}</div>
+  <details><summary class="hint">${esc(plain(s.body).slice(0,150))||'(bez treści)'}${s.dup?' · <b>już zaimportowane</b>':''}${s.figs.length?' · figury: '+s.figs.map(k=>k.split('|')[1]).join(', '):''}</summary><div class="nbody">${md(s.body)}</div></details></div></div>`};
+ b.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn sm" id="nimpBack">‹ Wróć do tekstu</button><span class="hint">Wykryłem <b>${S.length}</b> ${S.length===1?'wpis':'wpisów'}: ${[...grp].map(([k,a])=>`${stName(k)} ${a.length}`).join(' · ')}. Sprawdź style i tytuły, możesz łączyć sąsiednie wpisy.</span></div>`+
+  [...grp].sort((a,b)=>STYLE_CODES.indexOf(a[0])-STYLE_CODES.indexOf(b[0])).map(([k,a])=>`<section class="isec"><h3>${stName(k)} <small>${a.length}</small></h3>${a.map(row).join('')}</section>`).join('');
+ $('nimpGo').hidden=false;$('nimpGo').textContent=`Importuj ${on}`;$('nimpInfo').textContent='Wpisy bez daty trafią do „Zasad i stałych notatek” danego stylu.';
+}
+$('nimpDlg').addEventListener('click',async e=>{const b=e.target.closest('button,input[type=checkbox]');if(!b)return;const d=b.dataset;
+ if(b.id==='nimpSplit'){NIMP.raw=$('nimpText').value;NIMP.mode=$('nimpMode').value;const src=[...NIMP.src];if(NIMP.raw.trim())src.unshift({text:NIMP.raw,name:'wklejone',date:null});if(!src.length){toast('Wklej tekst albo wybierz pliki');return}
+  NIMP.segs=splitNotes(src,NIMP.mode);if(!NIMP.segs.length){toast('Nie znalazłem treści');NIMP.segs=null;return}drawNImp();$('nimpBody').scrollTop=0}
+ else if(b.id==='nimpBack'){NIMP.segs=null;drawNImp()}
+ else if(d.nii!==undefined){NIMP.segs[d.nii].inc=b.checked;drawNImp()}
+ else if(d.nik!==undefined){const s=NIMP.segs[d.nik];s.kind=s.kind==='zas'?'dz':'zas';drawNImp()}
+ else if(d.nidn!==undefined){const s=NIMP.segs[d.nidn];s.dances=s.dances.includes(d.d)?s.dances.filter(x=>x!==d.d):ORDER.filter(x=>x===d.d||s.dances.includes(x));drawNImp()}
+ else if(d.nij!==undefined){const i=+d.nij,a=NIMP.segs[i-1],c=NIMP.segs[i];a.body=[a.body,(c.title&&!a.body.includes(c.title)?'**'+c.title+'**':''),c.body].filter(Boolean).join('\n\n');a.dances=ORDER.filter(x=>a.dances.includes(x)||c.dances.includes(x));a.figs=[...new Set([...a.figs,...c.figs])];a.tags=[...new Set([...a.tags,...c.tags])];NIMP.segs.splice(i,1);drawNImp()}
+});
+$('nimpDlg').addEventListener('input',e=>{const d=e.target.dataset;if(d.nit!==undefined)NIMP.segs[d.nit].title=e.target.value;if(d.nid!==undefined)NIMP.segs[d.nid].date=e.target.value||todayS()});
+$('nimpDlg').addEventListener('change',async e=>{if(e.target.id==='nimpFile'){NIMP.raw=$('nimpText').value;NIMP.src=[];for(const f of e.target.files){let t=await f.text();if(/\.html?$/i.test(f.name)||/^\s*</.test(t))t=htmlToText(t);NIMP.src.push({text:t,name:f.name,date:f.lastModified?dS(new Date(f.lastModified)):null})}$('nimpFiles').textContent=NIMP.src.length+' plik(ów)'}});
+$('nimpGo').onclick=()=>{const L=NIMP.segs.filter(s=>s.inc);let n=0;
+ for(const s of L){db.notes.push({id:uid(),added:Date.now(),kind:s.kind,date:s.date,title:s.title.trim()||plain(s.body).slice(0,60),body:s.body,dances:s.dances,tags:s.tags,figs:s.figs,ses:null,pin:false,src:s.src});n++}
+ save();$('nimpDlg').close();NF.tab='zas';saveNF();const f=L.find(s=>s.dances.length);NF.style=matchMedia('(min-width:901px)').matches?(f?.dances[0]||'GEN'):null;
+ if(location.hash!=='#notatki')location.hash='#notatki';else renderNotes();toast(`Zaimportowano ${n} notatek`)};
+
 /* editor */
 let editN=null,nD=new Set,nF=new Set,nKind='dz';
 function openNote(id,o={}){
@@ -2200,8 +2356,10 @@ $('nDel').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.te
 $('noteDlg').addEventListener('close',()=>{$('nDel').textContent='Usuń';delete $('nDel').dataset.sure});
 function refreshViews(){if(!$('vNotes').hidden)renderNotes();if(!$('vPlan').hidden)renderPlan();if(!$('vStart').hidden)renderStart()}
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-nnew],[data-nedit],[data-nrule],[data-ntab],[data-ndance],[data-ntag],[data-nday],[data-ncm],[data-nclear],[data-nexp],[data-nside],[data-njour],[data-golib],[data-gofig],[data-sact]');if(!b)return;const d=b.dataset;
- if('nnew'in d){const s=d.nses?sesOf(d.nses):null;openNote(null,{date:d.nnew||todayS(),ses:d.nses,dances:s?.dances||[],figs:s?.figs||[]})}
+ const b=e.target.closest('[data-nnew],[data-nedit],[data-nstyle],[data-nimp],[data-nrule],[data-ntab],[data-ndance],[data-ntag],[data-nday],[data-ncm],[data-nclear],[data-nexp],[data-nside],[data-njour],[data-golib],[data-gofig],[data-sact]');if(!b)return;const d=b.dataset;
+ if('nnew'in d){const s=d.nses?sesOf(d.nses):null;openNote(null,{date:d.nnew||todayS(),ses:d.nses,dances:s?.dances||(d.ndn&&d.ndn!=='GEN'?[d.ndn]:[]),figs:s?.figs||[]})}
+ else if(d.nstyle!==undefined){NF.style=d.nstyle||null;renderNotes();if(!matchMedia('(min-width:901px)').matches)scrollTo(0,0)}
+ else if('nimp'in d)openNImp();
  else if(d.nedit)openNote(d.nedit);
  else if(d.nrule)openNote(null,{kind:'zas',dances:d.nrule==='GEN'?[]:[d.nrule]});
  else if(d.ntab){NF.tab=d.ntab;saveNF();if(location.hash!=='#notatki')location.hash='#notatki';else renderNotes()}
