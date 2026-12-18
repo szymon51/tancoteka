@@ -330,6 +330,98 @@ i.r,.tdot.r{background:var(--acc)}i.o,.tdot.o{background:var(--gold)}i.s{backgro
  .cnum{font-size:14px;width:28px;height:28px}
 }
 
+/* start */
+.shero{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#3a1420,#251d2a 70%);border-radius:20px;padding:22px 24px;margin-bottom:18px}
+.shero h1{font-size:34px;margin:0 0 4px}.shero p{margin:0;font-size:15px}.shero p::first-letter{text-transform:uppercase}
+.qa{display:flex;gap:8px;flex-wrap:wrap}
+.sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.scard{background:var(--card);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.s-next{grid-column:span 5}.s-sug{grid-column:span 7}.s-fig{grid-column:span 4}.s-lib{grid-column:span 4}.s-notes{grid-column:span 4}
+.scard .sh{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}.scard h2{font-size:20px;margin:0;flex:1}
+.scard .sh a{color:var(--mute);font-size:13px;text-decoration:none}.scard .sh a:hover{color:var(--ink)}
+.scard h3{font-size:13px;color:var(--mute);margin:8px 0 0;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.srow,.snote,.srule{display:flex;gap:12px;align-items:center;text-align:left;background:var(--bg2);border-radius:12px;padding:9px 12px;width:100%}
+.srow:hover,.snote:hover,.srule:hover,.sthumb:hover,.sbar:hover,.sfam button:hover{filter:brightness(1.15)}
+.srow b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srow>span:last-child{display:flex;flex-direction:column;min-width:0}.srow small{color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.snote,.srule{flex-direction:column;align-items:flex-start;gap:2px}.snote small{color:var(--mute);font-size:12px}.snote span,.srule span{color:var(--mute);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srule{border-left:3px solid var(--gold)}
+.salert{display:block;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);border-radius:10px;padding:8px 12px;font-size:13.5px;text-decoration:none}
+.sthumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sthumbs.sm{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sthumb{display:flex;flex-direction:column;gap:6px;text-align:left;min-width:0}
+.sthumb .th{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#000 center/cover}
+.sthumb .th i{position:absolute;top:5px;left:5px;background:rgba(0,0,0,.7);border-radius:6px;padding:0 5px;font-style:normal;font-size:12px}
+.sthumb .tt{display:flex;flex-direction:column;min-width:0}.sthumb b{font-size:13px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sthumb small{color:var(--gold);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbig{display:flex;align-items:baseline;gap:10px}.sbig b{font:700 38px/1 Outfit,sans-serif}.sbig span{color:var(--mute);font-size:13px}
+.sbars{display:flex;flex-direction:column;gap:4px}
+.sbar{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;font-size:13px;text-align:left;padding:3px 4px;border-radius:6px}
+.sbar .tr{height:7px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;display:flex}.sbar .tr i{height:100%}
+.sbar small{color:var(--mute);text-align:right}
+.sfam{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
+.sfam button{background:var(--bg2);border-radius:12px;padding:10px;text-align:left;font-size:12.5px;color:var(--mute);display:flex;flex-direction:column}
+.sfam b{font:700 24px Outfit,sans-serif;color:var(--ink)}
+.link{color:var(--gold);text-decoration:underline;font-size:inherit;padding:0}
+.more-g{display:block;margin:12px auto 0}
+@media(max-width:1100px){.s-next,.s-sug{grid-column:span 12}.s-fig,.s-lib,.s-notes{grid-column:span 6}.s-notes{grid-column:span 12}}
+/* notes */
+.nhero{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.nhero h1{font-size:34px;margin:0}.nhero p{margin:2px 0 0}
+.nbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.nbar .seg{flex:0 0 auto}.nbar .seg button{padding:7px 14px;white-space:nowrap}.nbar .seg small{color:var(--mute);margin-left:3px}
+.nbar input{flex:1;min-width:180px}
+.nbar [data-nside]{display:none}
+.nwrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.naside{position:sticky;top:calc(var(--hh,110px) + 10px);background:var(--card);border-radius:14px;padding:12px 14px;max-height:calc(100vh - var(--hh,110px) - 30px);overflow:auto}
+.naside h3{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px}
+.naside select{padding:7px 10px;font-size:14px}
+.mcal .row{gap:4px}.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px;text-align:center}
+.mgrid .wd{font-size:11px;color:var(--mute)}
+.mgrid button{font-size:12.5px;padding:5px 0;border-radius:7px;position:relative}
+.mgrid button:hover{background:var(--bg2)}
+.mgrid button.hs{color:#7fb3ff}.mgrid button.hn::after{content:'';position:absolute;left:50%;bottom:1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#c58cff}
+.mgrid button.td{box-shadow:inset 0 0 0 1.5px var(--acc)}.mgrid button.on{background:var(--gold);color:#1a1206}
+.nmonth{margin-bottom:18px}.nmonth h2{font-size:22px;margin:0 0 10px;display:flex;gap:8px;align-items:baseline}.nmonth h2 small{font:14px Inter;color:var(--mute)}
+.nentry{display:flex;gap:14px;background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:8px;cursor:pointer;border-left:3px solid #c58cff}
+.nentry.ses{border-left-color:#7fb3ff;cursor:default}.nentry.pin{border-left-color:var(--gold)}
+.nentry:hover{filter:brightness(1.08)}
+.ndate{flex:none;width:44px;text-align:center;display:flex;flex-direction:column;font-size:12px;color:var(--mute);line-height:1.15}
+.ndate b{font:700 24px Outfit,sans-serif;color:var(--ink)}
+.nmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.nhead{display:flex;gap:8px;align-items:baseline}.nhead h3{font-size:17px;margin:0;flex:1}.stars-s{color:var(--gold)}
+.nbody{font-size:14.5px;line-height:1.5;color:color-mix(in srgb,var(--ink) 88%,var(--mute))}
+.nbody p{margin:0 0 4px}.nbody ul{margin:2px 0 4px;padding-left:20px}.nbody li{margin:1px 0}
+.nentry .nbody{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.nfigs{display:flex;flex-wrap:wrap;gap:4px}.nfigs .chip{font-size:12px;min-height:24px;padding:2px 8px}
+.rbox .dhead{grid-template-areas:"n c" "s c" "p c";grid-template-columns:minmax(0,1fr) 22px}
+.dsum{grid-area:s;color:var(--mute);font-size:13px}.rprev{grid-area:p;font-size:13px;color:var(--gold);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbox .dn{grid-area:n}.rbox .chev{grid-area:c}
+.rbody{border-top:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.rbody h5{margin:8px 0 0;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.rule{background:var(--bg2);border-radius:10px;padding:10px 12px;cursor:pointer;border-left:3px solid #c58cff}.rule.pin{border-left-color:var(--gold)}.rule.fnote{cursor:default;border-left-color:#5fd49a}
+.rule h4{margin:0 0 4px;font-size:15px}
+#vNotes>.rbox{margin-bottom:18px}
+.ev.note{border-color:#c58cff}
+i.n{background:#c58cff}
+#noteDlg{width:min(980px,96vw)}#nKind{margin-bottom:4px}
+#moreBtn svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media(max-width:900px){.nwrap{grid-template-columns:1fr}.naside{position:static;max-height:none;display:none}.naside.open{display:block}.nbar [data-nside]{display:inline-flex}}
+@media(max-width:700px){
+ .shero{padding:16px;border-radius:16px}.shero h1{font-size:26px}.qa{width:100%}.qa .btn{flex:1}
+ .sgrid{gap:12px}.s-fig,.s-lib,.s-notes{grid-column:span 12}.scard{padding:14px}
+ .sthumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sbar{grid-template-columns:96px 1fr 40px}
+ .nhero h1{font-size:26px}.nhero .row{width:100%}.nhero .row .btn{flex:1}
+ .nbar .seg{width:100%}.nbar .seg button{flex:1}
+ .nentry{padding:12px;gap:10px}.ndate{width:36px}.ndate b{font-size:20px}
+ #moreBtn{display:grid!important;place-items:center;padding:0;width:40px;min-height:40px;background:none;border:0}
+ #moreBtn svg{display:block}#moreBtn span{display:none}
+ #navMore{display:none!important}
+ .nav a{font-size:10.5px}.nav .lx{display:none}
+ body.fig #fab,body.start #fab{display:none}
+}
+
 /* figures birds-eye */
 .famgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
 .famh{font-size:26px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
@@ -399,17 +491,21 @@ i.r,.tdot.r{background:var(--acc)}i.o,.tdot.o{background:var(--gold)}i.s{backgro
  <input id="q" type="search" placeholder="Szukaj: tytuł, opis, instruktor, komentarz…">
  <button class="btn" id="filtBtn">Filtry</button>
  <button class="sync" id="syncBtn" title="Synchronizacja"><i></i><span id="syncTxt">Tylko to urządzenie</span></button>
- <button class="btn" id="moreBtn">Ustawienia</button>
+ <button class="btn" id="moreBtn" aria-label="Ustawienia"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Ustawienia</span></button>
  <button class="btn pri" id="addBtn">+ Dodaj film</button>
 </div>
 <nav class="nav" id="nav">
+ <a href="#start" data-view="start"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Start</a>
  <a href="#biblioteka" data-view="lib"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4.5-2.5z" fill="currentColor"/><path d="M7 21h10"/></svg>Biblioteka</a>
- <a href="#figury" data-view="fig"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 4-4M4 15l2 2 4-4M13 7h7M13 15h7"/></svg>Figury PTT</a>
- <a href="#plan" data-view="plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan treningów</a>
+ <a href="#figury" data-view="fig"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 4-4M4 15l2 2 4-4M13 7h7M13 15h7"/></svg>Figury<span class="lx"> PTT</span></a>
+ <a href="#plan" data-view="plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan<span class="lx"> treningów</span></a>
+ <a href="#notatki" data-view="notes"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>Notatki</a>
  <a href="#" data-view="more" id="navMore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Ustawienia</a>
 </nav>
 </header>
 <button id="fab" aria-label="Dodaj">+</button>
+<div id="vStart" class="view" hidden></div>
+<div id="vNotes" class="view" hidden></div>
 <div id="vFig" class="view" hidden></div>
 <div id="vPlan" class="view" hidden></div>
 
@@ -500,6 +596,30 @@ i.r,.tdot.r{background:var(--acc)}i.o,.tdot.o{background:var(--gold)}i.s{backgro
  <div class="mhead"><h2>Porządki w bibliotece</h2><button class="x" data-close>&times;</button></div>
  <div class="mbody"><div id="cleanBody"></div></div>
  <div class="ifoot"><span class="hint">Usunięte zsynchronizują się na wszystkich urządzeniach.</span><button class="btn pri" id="clGo">Usuń zaznaczone</button></div>
+</dialog>
+<!-- Note dialog -->
+<dialog id="noteDlg">
+ <div class="mhead"><h2 id="noteTitle">Notatka</h2><button class="x" data-close>&times;</button></div>
+ <form class="mbody" id="noteForm">
+  <div class="cols">
+   <div>
+    <div class="seg" id="nKind"><button type="button" data-nk="dz">📓 Wpis w dzienniku</button><button type="button" data-nk="zas">📐 Zasada stylu</button></div>
+    <div class="two"><div id="nDateBox"><label class="f" for="nDate">Data</label><input type="date" id="nDate"></div><div id="nSesBox"><label class="f" for="nSes">Trening z tego dnia</label><select id="nSes"></select></div></div>
+    <label class="f" for="nTitle">Tytuł</label><input id="nTitle" placeholder="np. Rumba – praca bioder w Alemanie">
+    <label class="f">Style</label><div class="chips" id="nDances"></div>
+    <label class="f" for="nBody">Treść</label><textarea id="nBody" rows="11"></textarea>
+    <p class="hint" style="margin:4px 0 0">„- ” na początku linii = punkt listy, **tekst** = pogrubienie.</p>
+    <label class="f" for="nTags">Tagi (po przecinku)</label><input id="nTags" list="dlNTags" placeholder="postawa, prowadzenie, rytm" autocapitalize="off"><datalist id="dlNTags"></datalist>
+    <label class="f"><input type="checkbox" id="nPin" style="width:auto"> 📌 Przypnij (pokazuj na starcie przed treningami)</label>
+   </div>
+   <div>
+    <label class="f">Figury <span id="nFigCount"></span></label>
+    <input id="nFigQ" placeholder="Szukaj figury…" style="margin-bottom:6px">
+    <div class="picker" id="nFigs"></div>
+   </div>
+  </div>
+  <div class="row" style="margin-top:16px"><button type="button" class="btn sm danger" id="nDel">Usuń</button><button class="btn pri" style="margin-left:auto">Zapisz</button></div>
+ </form>
 </dialog>
 <!-- Tournament dialog -->
 <dialog id="tourDlg" class="small">
@@ -1208,11 +1328,11 @@ const ago=ts=>new Date(ts).toLocaleDateString('pl-PL',{day:'numeric',month:'shor
 /* ---------- data ---------- */
 let db={videos:[],clips:[]};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.videos)db=d}catch(e){}
-db.clips||=[];db.figs||={};db.sessions||=[];db.deleted||={};db.ignored||={};db.cls||='D';
+db.clips||=[];db.notes||=[];db.figs||={};db.sessions||=[];db.deleted||={};db.ignored||={};db.cls||='D';
 /* ---- change stamping (for merge) ---- */
 const hc=new Map;
 const hk=x=>{const{upd,seen,...r}=x;return JSON.stringify(r)};
-const allRecs=()=>[...db.videos.map(v=>[v.id,v]),...db.clips.map(c=>[c.id,c]),...db.sessions.map(s=>[s.id,s]),...Object.entries(db.figs).map(([k,f])=>['fig:'+k,f])];
+const allRecs=()=>[...db.videos.map(v=>[v.id,v]),...db.clips.map(c=>[c.id,c]),...db.sessions.map(s=>[s.id,s]),...db.notes.map(n=>[n.id,n]),...Object.entries(db.figs).map(([k,f])=>['fig:'+k,f])];
 function stamp(init){
  const now=Date.now(),ids=new Set;
  for(const[id,x]of allRecs()){ids.add(id);const h=hk(x);if(init){x.upd||=x.added||1}else if(hc.get(id)!==h)x.upd=now;hc.set(id,h)}
@@ -1247,6 +1367,7 @@ function merge(r){
  db.videos=db.videos.filter(v=>!del[v.id]||del[v.id]<(v.upd||0)||byYt.get(v.ytId)===v);
  db.clips=m(db.clips,r.clips).map(c=>Object.assign({collections:[],comments:[],desc:'',fav:false},c));
  db.sessions=m(db.sessions,r.sessions);
+ db.notes=m(db.notes||[],r.notes);
  const figs={...db.figs};for(const[k,f]of Object.entries(r.figs||{}))if(!figs[k]||(f.upd||0)>(figs[k].upd||0))figs[k]=f;db.figs=figs;
  if(r.clsAt>(db.clsAt||0)){db.cls=r.cls;db.clsAt=r.clsAt}
  db.deleted=del;
@@ -1254,7 +1375,7 @@ function merge(r){
  try{buildTours()}catch(e){}
  db.ignored={...(r.ignored||{}),...(db.ignored||{})};
 }
-const canon=d=>JSON.stringify({v:d.videos,c:d.clips,s:d.sessions,f:Object.keys(d.figs||{}).sort().map(k=>[k,d.figs[k]]),x:d.deleted,l:d.cls,i:Object.keys(d.ignored||{}).sort(),t:d.tours?.at||0});
+const canon=d=>JSON.stringify({v:d.videos,c:d.clips,s:d.sessions,n:d.notes||[],f:Object.keys(d.figs||{}).sort().map(k=>[k,d.figs[k]]),x:d.deleted,l:d.cls,i:Object.keys(d.ignored||{}).sort(),t:d.tours?.at||0});
 async function syncNow(manual){
  if(!SY)return;if(syncBusy){syncAgain=true;return}
  syncBusy=true;syncErr='';syncUi();
@@ -1318,7 +1439,7 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('#syncBtn'))openSettings();
 });
 function openSettings(){renderSyncBox();tourInfo();$('moreDlg').showModal()}
-function refreshAll(){const a=document.activeElement,typing=a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.id!=='q';render();if(typing)return;if(!$('vFig').hidden)renderFig();if(!$('vPlan').hidden)renderPlan()}
+function refreshAll(){const a=document.activeElement,typing=a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.id!=='q';render();if(typing)return;if(!$('vStart').hidden)renderStart();if(!$('vNotes').hidden)renderNotes();if(!$('vFig').hidden)renderFig();if(!$('vPlan').hidden)renderPlan()}
 
 const V=id=>db.videos.find(v=>v.id===id);
 const C=id=>db.clips.find(c=>c.id===id);
@@ -1388,6 +1509,8 @@ function card(i){
 }
 function styleSec(){const c=counts('styles');if(!c.length)return'';const grp={ST:[],LA:[],'':[]};for(const x of c)grp[famOfStyle(x[0])].push(x);
  return'<h3>Styl tańca</h3>'+[['ST','Standard'],['LA','Latin'],['','Inne']].filter(([k])=>grp[k].length).map(([k,n])=>`<div class="hint" style="margin:6px 0 4px">${n}</div><div class="chips">${grp[k].map(([n,x])=>`<button class="chip ${F.styles.has(n)?'on':''}" data-f="styles" data-v="${esc(n)}">${esc(n)}<small>${x}</small></button>`).join('')}</div>`).join('')}
+const LIM=8,LEXP=new Set;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lexp]');if(b){LEXP.add(b.dataset.lexp);render()}});
 function render(){
  // sidebar
  const sec=(t,k,set)=>{const c=counts(k);return c.length?`<h3>${t}</h3><div class="chips">${c.map(([n,x])=>`<button class="chip ${set.has(n)?'on':''}" data-f="${k}" data-v="${esc(n)}">${esc(n)}<small>${x}</small></button>`).join('')}</div>`:''};
@@ -1407,7 +1530,7 @@ function render(){
  if(!F.group){$('list').innerHTML=banner+`<div class="grid">${items.map(card).join('')}</div>`;return}
  const k={style:'styles',instructor:'instructors',collection:'collections'}[F.group];
  const g=new Map;for(const i of items){const fm=famOf(i);const ks=F.group==='fam'?(fm==='MIX'?['Standard','Latin']:[FAMN[fm]||'— inne / bez stylu —']):(i[k].length?i[k]:['— bez przypisania —']);for(const x of ks){if(!g.has(x))g.set(x,[]);g.get(x).push(i)}}
- $('list').innerHTML=banner+[...g].sort((a,b)=>a[0].startsWith('—')?1:b[0].startsWith('—')?-1:F.group==='fam'?(a[0]==='Standard'?-1:1):a[0].localeCompare(b[0],'pl')).map(([n,a])=>`<section class="group"><h2>${esc(n)}<small>${a.length}</small></h2><div class="grid">${a.map(card).join('')}</div></section>`).join('');
+ $('list').innerHTML=banner+[...g].sort((a,b)=>a[0].startsWith('—')?1:b[0].startsWith('—')?-1:F.group==='fam'?(a[0]==='Standard'?-1:1):a[0].localeCompare(b[0],'pl')).map(([n,a])=>{const lim=!(F.q||F.styles.size||F.instructors.size||F.collections.size||F.fav||LEXP.has(n))&&a.length>LIM?LIM:a.length;return`<section class="group"><h2>${esc(n)}<small>${a.length}</small></h2><div class="grid">${a.slice(0,lim).map(card).join('')}</div>${lim<a.length?`<button class="btn more-g" data-lexp="${esc(n)}">Pokaż wszystkie (${a.length})</button>`:''}</section>`}).join('');
 }
 
 /* ---------- player ---------- */
@@ -1535,7 +1658,7 @@ document.addEventListener('submit',e=>{
 });
 $('detDlg').addEventListener('close',()=>{stopPlayer();cur=null;$('playerBox').classList.remove('mirror')});
 $('list').addEventListener('click',e=>{});
-$('q').addEventListener('input',e=>{F.q=e.target.value;render()});
+$('q').addEventListener('input',e=>{F.q=e.target.value;if(!document.body.classList.contains('lib'))location.hash='#biblioteka';render()});
 $('sort').onchange=e=>{F.sort=e.target.value;saveUi();render()};
 $('groupBy').onchange=e=>{F.group=e.target.value;saveUi();render()};
 $('filtBtn').onclick=()=>$('side').classList.toggle('open');
@@ -1840,22 +1963,23 @@ function calendarHtml(t){
  if(!calSel||calSel.slice(0,7)!==calM)calSel=t.slice(0,7)===calM?t:null;
  const byDay=new Map;for(const x of TOURS)if(tourVis(x)&&x.date>=days[0]&&x.date<=days.at(-1)){(byDay.get(x.date)||byDay.set(x.date,[]).get(x.date)).push(x)}
  const sesBy=new Map;for(const s of db.sessions)if(s.date>=days[0]&&s.date<=days.at(-1))(sesBy.get(s.date)||sesBy.set(s.date,[]).get(s.date)).push(s);
+ const nBy=new Map;for(const n of db.notes)if(n.kind!=='zas'&&n.date>=days[0]&&n.date<=days.at(-1))(nBy.get(n.date)||nBy.set(n.date,[]).get(n.date)).push(n);
  const oks=[...new Set(TOURS.map(x=>x.ok).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
  const nT=TOURS.filter(x=>x.date.startsWith(calM)&&tourVis(x)).length;
  const cell=d=>{const ts=byDay.get(d)||[],ss=(sesBy.get(d)||[]).sort((a,b)=>(a.time||'').localeCompare(b.time||''));const out=d.slice(0,7)!==calM;
-  const items=[...ss.map(sesChip),...ts.filter(x=>!tourSes(x)).sort((a,b)=>b.rank-a.rank).map(tourChip)],max=3;
+  const items=[...(nBy.get(d)||[]).map(n=>`<button class="ev note" data-nedit="${n.id}">📝 ${esc(n.title||'Notatka')}</button>`),...ss.map(sesChip),...ts.filter(x=>!tourSes(x)).sort((a,b)=>b.rank-a.rank).map(tourChip)],max=3;
   return`<div class="cday ${out?'out':''} ${d===t?'today':''} ${d===calSel?'sel':''} ${d<t?'past':''}" data-cday="${d}"><div class="cnum">${pD(d).getDate()}</div>
    <div class="citems">${items.slice(0,max).join('')}${items.length>max?`<button class="more" data-cday="${d}">+${items.length-max} więcej</button>`:''}</div>
-   <div class="cdots">${ss.map(s=>`<i class="${s.done?'d':'s'}"></i>`).join('')}${ts.map(x=>`<i class="${x.rank?'r':x.okc?'o':'t'}"></i>`).join('')}</div></div>`};
+   <div class="cdots">${(nBy.get(d)||[]).length?'<i class="n"></i>':''}${ss.map(s=>`<i class="${s.done?'d':'s'}"></i>`).join('')}${ts.map(x=>`<i class="${x.rank?'r':x.okc?'o':'t'}"></i>`).join('')}</div></div>`};
  let panel='';
  if(calSel){const ts=TOURS.filter(x=>x.date===calSel&&tourVis(x)),ss=db.sessions.filter(s=>s.date===calSel);
-  panel=`<div class="dpanel"><div class="row"><h3 style="margin-right:auto">${pD(calSel).toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</h3><button class="btn sm pri" data-snew="${calSel}">+ Trening</button></div>
-  ${ss.map(sesChip).join('')}${ts.map(x=>`<button class="trow" data-tour="${x.num}"><span class="tdot ${x.rank?'r':x.okc?'o':''}"></span><span><b>${esc(x.name)}</b><small>${esc([x.place,x.ok].filter(Boolean).join(' · '))}${x.tags.length?' · '+x.tags.join(', '):''}</small></span></button>`).join('')}${!ss.length&&!ts.length?'<p class="hint" style="margin:0">Nic w tym dniu.</p>':''}</div>`}
+  panel=`<div class="dpanel"><div class="row"><h3 style="margin-right:auto">${pD(calSel).toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</h3><button class="btn sm" data-nnew="${calSel}">+ Notatka</button><button class="btn sm pri" data-snew="${calSel}">+ Trening</button></div>
+  ${db.notes.filter(n=>n.kind!=='zas'&&n.date===calSel).map(n=>`<button class="ev note" data-nedit="${n.id}">📝 ${esc(n.title||'Notatka')}</button>`).join('')}${ss.map(sesChip).join('')}${ts.map(x=>`<button class="trow" data-tour="${x.num}"><span class="tdot ${x.rank?'r':x.okc?'o':''}"></span><span><b>${esc(x.name)}</b><small>${esc([x.place,x.ok].filter(Boolean).join(' · '))}${x.tags.length?' · '+x.tags.join(', '):''}</small></span></button>`).join('')}${!ss.length&&!ts.length&&!db.notes.some(n=>n.date===calSel&&n.kind!=='zas')?'<p class="hint" style="margin:0">Nic w tym dniu.</p>':''}</div>`}
  return`<div class="calhd"><h2>${MONTHS[m-1]} ${y}</h2><span class="hint">${nT} turniej${nT===1?'':nT%10>=2&&nT%10<=4&&(nT%100<10||nT%100>=20)?'e':'ów'}</span>
   <div class="calnav"><button class="btn sm" data-cm="-1" aria-label="Poprzedni miesiąc">‹</button><button class="btn sm" data-cm="0">Dziś</button><button class="btn sm" data-cm="1" aria-label="Następny miesiąc">›</button></div></div>
  <div class="calf"><div class="seg" role="tablist">${[['all','Wszystkie turnieje'],['rank','Rangowe PTT'],['none','Bez turniejów']].map(([k,n])=>`<button class="${CAL.mode===k?'on':''}" data-cmode="${k}">${n}</button>`).join('')}</div>
   <select id="calOk" aria-label="Okręg"><option value="">Wszystkie okręgi</option>${oks.map(o=>`<option ${CAL.ok===o?'selected':''}>${esc(o)}</option>`).join('')}</select>
-  <span class="calleg"><i class="r"></i>GPP, MP, Klasy, Polish Open/Cup <i class="o"></i>Mistrz. okręgu <i class="t"></i>Inne <i class="s"></i>Twoje treningi</span></div>
+  <span class="calleg"><i class="r"></i>GPP, MP, Klasy, Polish Open/Cup <i class="o"></i>Mistrz. okręgu <i class="t"></i>Inne <i class="s"></i>Twoje treningi <i class="n"></i>Notatki</span></div>
  <div class="cal"><div class="cwd">${['pon','wt','śr','czw','pt','sob','nd'].map(d=>`<span>${d}</span>`).join('')}</div><div class="cgrid">${days.map(cell).join('')}</div></div>${panel}`;
 }
 function upcomingTours(t){const l=TOURS.filter(x=>x.date>=t&&tourVis(x)).slice(0,8);
@@ -1891,7 +2015,7 @@ function renderPlan(){
  const card=s=>`<div class="sess ${s.done?'done':''}"><div class="row"><b>${dLabel(s.date)}${s.time?' · '+esc(s.time):''}</b><span class="hint">${esc(s.type)} · ${s.dur} min${s.who?' · '+esc(s.who):''}</span>${s.done&&s.rate?`<span style="color:var(--gold);margin-left:auto">${'★'.repeat(s.rate)}</span>`:''}</div>
   <div class="meta">${(s.dances||[]).map(d=>`<span class="tag s">${DANCES[d][0]}</span>`).join('')}${s.figs?.length?`<span class="tag">figury: ${s.figs.length}</span>`:''}</div>
   ${s.goal?`<p style="margin:0">${esc(s.goal)}</p>`:''}${s.done&&s.notes?`<p class="hint" style="margin:0;white-space:pre-wrap">${esc(s.notes)}</p>`:''}
-  <div class="row">${!s.done?`<button class="btn sm pri" data-sdone="${s.id}">✓ Odbyty</button>`:''}<button class="btn sm" data-sedit="${s.id}">${s.done?'Szczegóły':'Edytuj'}</button></div></div>`;
+  <div class="row">${!s.done?`<button class="btn sm pri" data-sdone="${s.id}">✓ Odbyty</button>`:''}<button class="btn sm" data-sedit="${s.id}">${s.done?'Szczegóły':'Edytuj'}</button>${(()=>{const ln=db.notes.filter(n=>n.ses===s.id);return ln.length?ln.map(n=>`<button class="btn sm" data-nedit="${n.id}">📝 ${esc(n.title.slice(0,24))}</button>`).join(''):`<button class="btn sm" data-nnew="${s.date}" data-nses="${s.id}">📝 Notatka</button>`})()}</div></div>`;
  $('vPlan').innerHTML=`<section class="hero"><div><h1>Plan treningów</h1><p class="hint" style="font-size:15px">Planuj, odhaczaj i notuj, nad czym pracujesz.</p><button class="btn pri" data-snew="${t}" style="margin-top:10px">+ Zaplanuj trening</button></div>
   <div class="stats" style="margin:0"><div class="stat"><b>${month.length}</b><span>treningi w tym miesiącu</span></div><div class="stat"><b>${(month.reduce((a,s)=>a+sesDur(s),0)/60).toFixed(1).replace('.0','')}</b><span>godzin w tym miesiącu</span></div><div class="stat"><b>${streak}</b><span>tyg. z rzędu z treningiem</span></div><div class="stat"><b>${learning}</b><span>figur w nauce</span></div></div></section>
  ${calendarHtml(t)}
@@ -1962,13 +2086,208 @@ document.addEventListener('change',e=>{
  if(e.target.dataset?.fnote)renderFig();
 });
 
+/* ---- notes (dziennik + zasady) ---- */
+const D2STYLE=Object.fromEntries(Object.entries(STYLE2D).map(([a,b])=>[b,a]));
+const NK=KEY+'.notes';
+let NF={tab:'dz',q:'',dances:new Set,tags:new Set,per:'all',ses:true,day:null,cm:null,exp:new Set,side:false};
+try{const o=JSON.parse(localStorage.getItem(NK))||{};if(o.tab)NF.tab=o.tab;if('ses'in o)NF.ses=o.ses;if(o.exp)NF.exp=new Set(o.exp)}catch(e){}
+const saveNF=()=>localStorage.setItem(NK,JSON.stringify({tab:NF.tab,ses:NF.ses,exp:[...NF.exp]}));
+const plain=s=>String(s||'').split('\n').map(l=>l.replace(/^\s*[-*•]\s+/,'').replace(/\*\*/g,'')).filter(l=>l.trim()).join(' · ');
+const md=s=>{const L=esc(s||'').split('\n');let h='',ul=false;for(const l of L){const m=l.match(/^\s*[-*•]\s+(.*)/);if(m){if(!ul){h+='<ul>';ul=true}h+='<li>'+m[1]+'</li>';continue}if(ul){h+='</ul>';ul=false}h+=l.trim()?'<p>'+l+'</p>':''}if(ul)h+='</ul>';return h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')};
+const noteTags=()=>{const m=new Map;for(const n of db.notes)for(const t of n.tags||[])m.set(t,(m.get(t)||0)+1);return[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pl'))};
+const figName=k=>{const[d,n]=k.split('|');return`${DANCES[d]?.[0]||d}: ${n}`};
+const sesOf=id=>db.sessions.find(s=>s.id===id);
+const sesShort=s=>`${s.tour?'🏆':'📅'} ${esc(s.tour?(s.goal||'Turniej'):s.type)}`;
+function perStart(){const n=new Date();if(NF.per==='m')return dS(new Date(n.getFullYear(),n.getMonth(),1));if(NF.per==='3m')return dS(new Date(n.getFullYear(),n.getMonth()-2,1));if(NF.per==='y')return dS(new Date(n.getFullYear(),0,1));return''}
+function noteMatch(n){
+ if(NF.dances.size){const ds=n.dances||[];if(!(ds.length?ds.some(d=>NF.dances.has(d)):NF.dances.has('GEN')))return false}
+ if(NF.tags.size&&!(n.tags||[]).some(t=>NF.tags.has(t)))return false;
+ if(NF.q){const q=NF.q.toLowerCase();const s=sesOf(n.ses);const hay=[n.title,n.body,...(n.tags||[]),...(n.figs||[]).map(figName),...(n.dances||[]).map(d=>DANCES[d]?.[0]),s?.notes,s?.goal].join(' ').toLowerCase();if(!q.split(/\s+/).every(w=>hay.includes(w)))return false}
+ return true}
+function journal(){
+ const ps=perStart();const out=[];
+ for(const n of db.notes)if(n.kind!=='zas'&&noteMatch(n))out.push({date:n.date,n});
+ if(NF.ses&&!NF.tags.size)for(const s of db.sessions)if(s.done&&s.notes&&!db.notes.some(n=>n.ses===s.id)&&noteMatch({title:s.goal,body:s.notes,dances:s.dances,figs:s.figs,tags:[]}))out.push({date:s.date,s});
+ return out.filter(e=>(!ps||e.date>=ps)&&(!NF.day||e.date===NF.day)).sort((a,b)=>b.date.localeCompare(a.date)||((b.n?.upd||0)-(a.n?.upd||0)))}
+function entryHtml(e){
+ const d=pD(e.date),dt=`<div class="ndate"><b>${d.getDate()}</b>${d.toLocaleDateString('pl-PL',{month:'short'})}<small>${d.toLocaleDateString('pl-PL',{weekday:'short'})}</small></div>`;
+ if(e.s){const s=e.s;return`<article class="nentry ses">${dt}<div class="nmain"><div class="nhead"><h3>${sesShort(s)}${s.goal&&!s.tour?' – '+esc(s.goal):''}</h3>${s.rate?`<span class="stars-s">${'★'.repeat(s.rate)}</span>`:''}</div>
+  <div class="meta">${(s.dances||[]).map(x=>`<span class="tag s">${DANCES[x][0]}</span>`).join('')}<span class="tag">notatka z treningu</span></div><div class="nbody">${md(s.notes)}</div>
+  <div class="row"><button class="btn sm" data-sedit="${s.id}">Trening</button><button class="btn sm" data-nnew="${s.date}" data-nses="${s.id}">Rozwiń w dzienniku</button></div></div></article>`}
+ const n=e.n,s=sesOf(n.ses);
+ return`<article class="nentry ${n.pin?'pin':''}" data-nedit="${n.id}" tabindex="0">${dt}<div class="nmain"><div class="nhead"><h3>${n.pin?'📌 ':''}${esc(n.title||'Bez tytułu')}</h3></div>
+  <div class="meta">${(n.dances||[]).map(x=>`<span class="tag s">${DANCES[x][0]}</span>`).join('')}${(n.tags||[]).map(t=>`<span class="tag i">#${esc(t)}</span>`).join('')}${s?`<span class="tag">${sesShort(s)}</span>`:''}</div>
+  <div class="nbody">${md(n.body)}</div>${(n.figs||[]).length?`<div class="nfigs">${n.figs.map(k=>`<span class="chip">${esc(figName(k))}</span>`).join('')}</div>`:''}</div></article>`}
+function miniCal(){
+ const t=todayS();if(!NF.cm)NF.cm=(NF.day||t).slice(0,7);const[y,m]=NF.cm.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,nd=new Date(y,m,0).getDate();
+ const has=new Set(db.notes.filter(n=>n.kind!=='zas').map(n=>n.date)),hs=new Set(db.sessions.map(s=>s.date));
+ let h=`<div class="mcal"><div class="row"><button class="btn sm" data-ncm="-1">‹</button><b style="flex:1;text-align:center">${MONTHS[m-1]} ${y}</b><button class="btn sm" data-ncm="1">›</button></div><div class="mgrid">${['P','W','Ś','C','P','S','N'].map(x=>`<span class="wd">${x}</span>`).join('')}`+'<span></span>'.repeat(off);
+ for(let i=1;i<=nd;i++){const d=`${NF.cm}-${String(i).padStart(2,'0')}`;h+=`<button class="${has.has(d)?'hn':''} ${hs.has(d)?'hs':''} ${d===t?'td':''} ${d===NF.day?'on':''}" data-nday="${d}">${i}</button>`}
+ return h+`</div>${NF.day?`<button class="chip on" data-nday="${NF.day}" style="margin-top:6px">${dLabel(NF.day)} ✕</button>`:''}</div>`}
+function renderNotes(){
+ const tags=noteTags(),j=NF.tab==='dz';
+ const dch=(c,n)=>`<button class="chip ${NF.dances.has(c)?'on':''}" data-ndance="${c}">${n}</button>`;
+ const side=`<aside class="naside ${NF.side?'open':''}">
+  ${j?miniCal():''}
+  <h3>Styl</h3><div class="chips">${dch('GEN','Ogólne')}</div><div class="hint" style="margin:6px 0 4px">Standard</div><div class="chips">${ORDER.filter(d=>DANCES[d][1]==='ST').map(d=>dch(d,DANCES[d][0])).join('')}</div><div class="hint" style="margin:6px 0 4px">Latin</div><div class="chips">${ORDER.filter(d=>DANCES[d][1]==='LA').map(d=>dch(d,DANCES[d][0])).join('')}</div>
+  ${tags.length?`<h3>Tagi</h3><div class="chips">${tags.map(([t,c])=>`<button class="chip ${NF.tags.has(t)?'on':''}" data-ntag="${esc(t)}">#${esc(t)}<small>${c}</small></button>`).join('')}</div>`:''}
+  ${j?`<h3>Okres</h3><select id="nPer">${[['all','Cały czas'],['m','Ten miesiąc'],['3m','Ostatnie 3 miesiące'],['y','Ten rok']].map(([k,n])=>`<option value="${k}" ${NF.per===k?'selected':''}>${n}</option>`).join('')}</select>
+  <label class="f"><input type="checkbox" id="nSesT" style="width:auto" ${NF.ses?'checked':''}> Pokazuj notatki z odbytych treningów</label>`:''}
+  ${NF.dances.size||NF.tags.size||NF.q||NF.day||NF.per!=='all'?'<button class="btn sm" data-nclear style="margin-top:10px">Wyczyść filtry</button>':''}</aside>`;
+ let main='';
+ if(j){const E=journal();const g=new Map;for(const e of E){const k=e.date.slice(0,7);if(!g.has(k))g.set(k,[]);g.get(k).push(e)}
+  main=E.length?[...g].map(([k,a])=>{const[y,m]=k.split('-').map(Number);return`<section class="nmonth"><h2>${MONTHS[m-1]} ${y}<small>${a.length}</small></h2>${a.map(entryHtml).join('')}</section>`}).join('')
+  :`<div class="empty"><h2>${db.notes.length?'Nic nie pasuje':'Twój dziennik treningowy'}</h2><p>${db.notes.length?'Zmień filtry lub wyszukiwanie.':'Zapisuj, czego się nauczyłeś na treningu, uwagi trenera i rzeczy do poprawy. Wpisy łączą się z kalendarzem treningów po dacie.'}</p><button class="btn pri" data-nnew="${todayS()}">+ Pierwszy wpis</button></div>`}
+ else{
+  const R=db.notes.filter(n=>n.kind==='zas'&&noteMatch(n));
+  const rule=n=>`<div class="rule ${n.pin?'pin':''}" data-nedit="${n.id}" tabindex="0"><h4>${n.pin?'📌 ':''}${esc(n.title||'Bez tytułu')}</h4><div class="nbody">${md(n.body)}</div>${(n.tags||[]).length?`<div class="meta">${n.tags.map(t=>`<span class="tag i">#${esc(t)}</span>`).join('')}</div>`:''}</div>`;
+  const sortR=a=>a.sort((x,y)=>(y.pin?1:0)-(x.pin?1:0)||(x.title||'').localeCompare(y.title||'','pl'));
+  const box=(code,name)=>{const rs=sortR(R.filter(n=>code==='GEN'?!(n.dances||[]).length:(n.dances||[]).includes(code)));
+   const fn=code==='GEN'?[]:Object.entries(db.figs).filter(([k,f])=>k.startsWith(code+'|')&&f.notes?.trim()&&(!NF.q||(k+f.notes).toLowerCase().includes(NF.q.toLowerCase())));
+   const jn=code==='GEN'?0:db.notes.filter(n=>n.kind!=='zas'&&(n.dances||[]).includes(code)).length;
+   const open=NF.exp.has(code)||NF.q;if(NF.dances.size&&!NF.dances.has(code))return'';if(NF.tags.size&&!rs.length)return'';
+   return`<section class="dance rbox ${open?'open':''}"><button class="dhead" data-nexp="${code}"><span class="dn">${name}</span><span class="dsum">${rs.length} ${rs.length===1?'zasada':rs.length%10>=2&&rs.length%10<=4&&(rs.length%100<10||rs.length%100>=20)?'zasady':'zasad'}${fn.length?` · ${fn.length} notatek do figur`:''}${jn?` · ${jn} w dzienniku`:''}</span><span class="chev">›</span>
+    ${!open&&rs.length?`<span class="rprev">${rs.slice(0,3).map(n=>esc(n.title||'Bez tytułu')).join(' · ')}</span>`:''}</button>
+    ${open?`<div class="rbody">${rs.map(rule).join('')||'<p class="hint">Brak zasad. Dodaj pierwszą – np. postawę, rytm, charakter tańca, najczęstsze uwagi trenera.</p>'}
+     ${fn.length?`<h5>Notatki do figur</h5>${fn.map(([k,f])=>`<div class="rule fnote"><h4>${esc(k.split('|')[1])} <small class="hint">${STN[f.s||0]}</small></h4><div class="nbody">${md(f.notes)}</div></div>`).join('')}`:''}
+     <div class="row"><button class="btn sm pri" data-nrule="${code}">+ Zasada</button>${jn?`<button class="btn sm" data-njour="${code}">Wpisy w dzienniku (${jn})</button>`:''}</div></div>`:''}</section>`};
+  main=`${box('GEN','Ogólne – technika, postawa, kondycja')}<div class="famgrid"><div class="famcol"><h2 class="famh">Standard</h2>${ORDER.filter(d=>DANCES[d][1]==='ST').map(d=>box(d,DANCES[d][0])).join('')}</div><div class="famcol"><h2 class="famh">Latin</h2>${ORDER.filter(d=>DANCES[d][1]==='LA').map(d=>box(d,DANCES[d][0])).join('')}</div></div>`}
+ const nD=db.notes.filter(n=>n.kind!=='zas').length,nZ=db.notes.length-nD;
+ $('vNotes').innerHTML=`<section class="nhero"><div><h1>Notatki</h1><p class="hint">Dziennik treningów połączony z kalendarzem i zbiór zasad dla każdego stylu.</p></div>
+  <div class="row"><button class="btn pri" data-nnew="${todayS()}">+ Wpis w dzienniku</button><button class="btn" data-nrule="${NF.dances.size===1?[...NF.dances][0]:'GEN'}">+ Zasada</button></div></section>
+  <div class="nbar"><div class="seg"><button class="${j?'on':''}" data-ntab="dz">📓 Dziennik <small>${nD}</small></button><button class="${!j?'on':''}" data-ntab="zas">📐 Zasady wg stylu <small>${nZ}</small></button></div>
+  <input id="nq" type="search" placeholder="Szukaj w notatkach…" value="${esc(NF.q)}"><button class="btn" data-nside>Filtry${NF.dances.size+NF.tags.size+(NF.day?1:0)?` (${NF.dances.size+NF.tags.size+(NF.day?1:0)})`:''}</button></div>
+  <div class="nwrap">${side}<div class="nlist">${main}</div></div>`;
+}
+/* editor */
+let editN=null,nD=new Set,nF=new Set,nKind='dz';
+function openNote(id,o={}){
+ const n=id?db.notes.find(x=>x.id===id):{date:o.date||todayS(),kind:o.kind||'dz',title:'',body:'',dances:o.dances||[],tags:[],figs:o.figs||[],ses:o.ses||undefined,pin:false};
+ if(!n)return;editN=id||null;nD=new Set(n.dances);nF=new Set(n.figs);nKind=n.kind||'dz';
+ $('noteTitle').textContent=id?(nKind==='zas'?'Zasada':'Wpis w dzienniku'):(nKind==='zas'?'Nowa zasada':'Nowy wpis');
+ $('nDate').value=n.date;$('nTitle').value=n.title;$('nBody').value=n.body;$('nTags').value=(n.tags||[]).join(', ');$('nPin').checked=!!n.pin;$('nFigQ').value='';$('nDel').hidden=!id;
+ $('dlNTags').innerHTML=noteTags().map(([t])=>`<option value="${esc(t)}">`).join('');
+ fillNSes(n.ses);drawNote();$('noteDlg').showModal();
+}
+function fillNSes(sel){const d=$('nDate').value;const ss=db.sessions.filter(s=>s.date===d);
+ if(sel===undefined)sel=ss.length===1?ss[0].id:'';
+ $('nSes').innerHTML=`<option value="">— bez powiązania —</option>`+ss.map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${s.time?esc(s.time)+' ':''}${esc(s.tour?s.goal:s.type)}${s.who&&!s.tour?' · '+esc(s.who):''}</option>`).join('');
+ $('nSesBox').hidden=nKind==='zas'}
+function drawNote(){
+ document.querySelectorAll('#nKind button').forEach(b=>b.classList.toggle('on',b.dataset.nk===nKind));
+ $('nDateBox').hidden=nKind==='zas';$('nSesBox').hidden=nKind==='zas';
+ $('nBody').placeholder=nKind==='zas'?'Np.\n- głowa w lewo, łokcie na wysokości ramion\n- **ruch z ziemi**, kolana miękkie\n- nie wyprzedzać muzyki na „4”':'Co robiliśmy, uwagi trenera, co wyszło, co poprawić…\n- …';
+ $('nDances').innerHTML=ORDER.map(d=>`<button type="button" class="chip ${nD.has(d)?'on':''}" data-nd="${d}">${DANCES[d][0]}</button>`).join('');
+ const q=$('nFigQ').value.toLowerCase();const ds=nD.size?[...nD]:CLASS[db.cls];
+ const l=FIGS.filter(f=>ds.includes(f.d)&&(nF.has(f.k)||!q||f.n.toLowerCase().includes(q)));
+ $('nFigs').innerHTML=ORDER.filter(d=>ds.includes(d)).map(d=>{const a=l.filter(f=>f.d===d);return a.length?`<h5>${DANCES[d][0]}</h5>`+a.map(f=>`<label><input type="checkbox" data-nf="${esc(f.k)}" ${nF.has(f.k)?'checked':''}>${esc(f.n)}</label>`).join(''):''}).join('');
+ $('nFigCount').textContent=nF.size?`(${nF.size})`:'';
+}
+$('noteDlg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.nd){nD.has(b.dataset.nd)?nD.delete(b.dataset.nd):nD.add(b.dataset.nd);drawNote()}
+ if(b.dataset.nk){nKind=b.dataset.nk;drawNote()}});
+$('noteDlg').addEventListener('change',e=>{if(e.target.dataset.nf){e.target.checked?nF.add(e.target.dataset.nf):nF.delete(e.target.dataset.nf);$('nFigCount').textContent=nF.size?`(${nF.size})`:''}
+ if(e.target.id==='nDate')fillNSes()});
+$('nFigQ').addEventListener('input',drawNote);
+$('noteForm').onsubmit=e=>{e.preventDefault();
+ const old=editN?db.notes.find(x=>x.id===editN):null;
+ const n={id:editN||uid(),added:old?.added||Date.now(),kind:nKind,date:nKind==='zas'?(old?.date||todayS()):($('nDate').value||todayS()),title:$('nTitle').value.trim(),body:$('nBody').value.trim(),dances:ORDER.filter(d=>nD.has(d)),
+  tags:[...new Set($('nTags').value.split(',').map(t=>t.trim().replace(/^#/,'').toLowerCase()).filter(Boolean))],figs:[...nF],ses:nKind==='zas'?null:($('nSes').value||null),pin:$('nPin').checked};
+ if(!n.title&&!n.body){toast('Wpisz tytuł lub treść');return}
+ if(!n.title)n.title=n.body.split('\n')[0].replace(/^[-*•]\s*/,'').slice(0,60);
+ const i=db.notes.findIndex(x=>x.id===n.id);i>=0?db.notes[i]=n:db.notes.push(n);save();$('noteDlg').close();refreshViews();toast('Zapisano')};
+$('nDel').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Na pewno?';return}delete b.dataset.sure;b.textContent='Usuń';db.notes=db.notes.filter(n=>n.id!==editN);save();$('noteDlg').close();refreshViews()};
+$('noteDlg').addEventListener('close',()=>{$('nDel').textContent='Usuń';delete $('nDel').dataset.sure});
+function refreshViews(){if(!$('vNotes').hidden)renderNotes();if(!$('vPlan').hidden)renderPlan();if(!$('vStart').hidden)renderStart()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-nnew],[data-nedit],[data-nrule],[data-ntab],[data-ndance],[data-ntag],[data-nday],[data-ncm],[data-nclear],[data-nexp],[data-nside],[data-njour],[data-golib],[data-gofig],[data-sact]');if(!b)return;const d=b.dataset;
+ if('nnew'in d){const s=d.nses?sesOf(d.nses):null;openNote(null,{date:d.nnew||todayS(),ses:d.nses,dances:s?.dances||[],figs:s?.figs||[]})}
+ else if(d.nedit)openNote(d.nedit);
+ else if(d.nrule)openNote(null,{kind:'zas',dances:d.nrule==='GEN'?[]:[d.nrule]});
+ else if(d.ntab){NF.tab=d.ntab;saveNF();if(location.hash!=='#notatki')location.hash='#notatki';else renderNotes()}
+ else if(d.ndance){NF.dances.has(d.ndance)?NF.dances.delete(d.ndance):NF.dances.add(d.ndance);renderNotes()}
+ else if(d.ntag){NF.tags.has(d.ntag)?NF.tags.delete(d.ntag):NF.tags.add(d.ntag);renderNotes()}
+ else if(d.nday){NF.day=NF.day===d.nday?null:d.nday;if(NF.tab!=='dz'){NF.tab='dz';saveNF()}if(location.hash!=='#notatki')location.hash='#notatki';else renderNotes()}
+ else if(d.ncm){const[y,m]=NF.cm.split('-').map(Number);NF.cm=dS(new Date(y,m-1+ +d.ncm,1)).slice(0,7);renderNotes()}
+ else if('nclear'in d){NF.dances.clear();NF.tags.clear();NF.q='';NF.day=null;NF.per='all';renderNotes()}
+ else if(d.nexp){NF.exp.has(d.nexp)?NF.exp.delete(d.nexp):NF.exp.add(d.nexp);saveNF();renderNotes()}
+ else if('nside'in d){NF.side=!NF.side;renderNotes()}
+ else if(d.njour){NF.tab='dz';NF.dances=new Set([d.njour]);saveNF();renderNotes();scrollTo(0,0)}
+ else if(d.golib!==undefined){F.styles=new Set(d.golib?[d.golib]:[]);F.fam=d.gofam||'all';F.q='';$('q').value='';location.hash='#biblioteka';render()}
+ else if(d.gofig){FF.exp.add(d.gofig);saveExp();location.hash='#figury';setTimeout(()=>document.getElementById('d-'+d.gofig)?.scrollIntoView({block:'start'}),60)}
+ else if(d.sact==='add')openAdd();
+});
+document.addEventListener('input',e=>{if(e.target.id==='nq'){NF.q=e.target.value;renderNotes();const q=$('nq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
+document.addEventListener('change',e=>{if(e.target.id==='nPer'){NF.per=e.target.value;renderNotes()}if(e.target.id==='nSesT'){NF.ses=e.target.checked;saveNF();renderNotes()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('[data-nedit]'))openNote(e.target.dataset.nedit)});
+
+/* ---- start / overview ---- */
+const dayHash=s=>{let h=0;for(const c of s+todayS())h=(h*31+c.charCodeAt(0))|0;return h};
+function suggestions(){
+ const t=todayS(),wk=new Date();wk.setDate(wk.getDate()+7);const w=dS(wk);
+ const up=db.sessions.filter(s=>!s.done&&s.date>=t&&s.date<=w).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const out=[],seen=new Set;const push=(o,why)=>{if(!o)return;const it=itemOf(o);if(seen.has(it.ytId+(it.type==='clip'?o.id:'')))return;seen.add(it.ytId+(it.type==='clip'?o.id:''));out.push({it,why})};
+ for(const s of up)for(const k of s.figs||[])for(const m of fs(k).mat){const[a,id]=m.split(':');push(a==='clip'?C(id):V(id),`${dLabel(s.date)}: ${k.split('|')[1]}`)}
+ for(const[k,f]of Object.entries(db.figs).filter(([k,f])=>f.s===1).sort((a,b)=>dayHash(a[0])-dayHash(b[0])))for(const m of f.mat||[]){const[a,id]=m.split(':');push(a==='clip'?C(id):V(id),`Poznajesz: ${k.split('|')[1]}`)}
+ const want=new Map;for(const s of up)for(const d of s.dances||[])if(!want.has(d))want.set(d,`Na ${s.tour?'turniej':'trening'} ${dLabel(s.date)}`);
+ for(const[k]of Object.entries(db.figs).filter(([k,f])=>f.s===1)){const d=k.split('|')[0];if(!want.has(d))want.set(d,'Tańce, które ćwiczysz')}
+ for(const[d,why]of want){const st=D2STYLE[d];db.videos.filter(v=>v.styles.includes(st)).sort((a,b)=>(a.seen||0)-(b.seen||0)||dayHash(a.id)-dayHash(b.id)).slice(0,2).forEach(v=>push(v,`${why} · ${st}`))}
+ if(out.length<6){const pool=db.videos.filter(v=>v.styles.length).sort((a,b)=>((a.seen?1:0)-(b.seen?1:0))||dayHash(a.id)-dayHash(b.id));for(const v of pool){if(out.length>=6)break;push(v,v.seen?(v.fav?'Ulubiony':'Warto wrócić'):'Jeszcze nie oglądany')}}
+ return{list:out.slice(0,6),up}}
+function renderStart(){
+ const t=todayS(),now=new Date();
+ const sg=suggestions();
+ const nextS=db.sessions.filter(s=>!s.done&&s.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,3);
+ const overdue=db.sessions.filter(s=>!s.done&&s.date<t).length;
+ const nextT=TOURS.filter(x=>x.date>=t&&tourVis(x)&&!tourSes(x)).sort((a,b)=>(b.rank-a.rank)*0||a.date.localeCompare(b.date)).slice(0,3);
+ const nextR=TOURS.find(x=>x.date>=t&&x.rank);
+ // figures
+ const cls=db.cls,ds=CLASS[cls];const prog=ds.map(d=>{const l=FIGS.filter(f=>f.d===d);const k=l.filter(f=>fs(f.k).s>=2).length,ln=l.filter(f=>fs(f.k).s===1).length;return{d,n:l.length,k,ln}});
+ const tot=prog.reduce((a,p)=>a+p.n,0),kn=prog.reduce((a,p)=>a+p.k,0);
+ // library
+ const sc=new Map;for(const v of db.videos)for(const s of v.styles)sc.set(s,(sc.get(s)||0)+1);
+ const fam={ST:0,LA:0,'':0};for(const v of db.videos){const f=famOf(itemOf(v));if(f==='MIX'){fam.ST++;fam.LA++}else fam[f||'']++}
+ const recent=db.videos.slice().sort((a,b)=>b.added-a.added).slice(0,4);
+ const notes=db.notes.filter(n=>n.kind!=='zas').sort((a,b)=>b.date.localeCompare(a.date)||(b.upd||0)-(a.upd||0)).slice(0,3);
+ const rules=db.notes.filter(n=>n.kind==='zas');
+ const upD=new Set(sg.up.flatMap(s=>s.dances||[]));const remind=rules.filter(r=>r.pin||(r.dances||[]).some(d=>upD.has(d))).sort((a,b)=>dayHash(a.id)-dayHash(b.id)).slice(0,2);
+ const ns=noStyle().length;
+ const thumbRow=(o,why)=>{const it=itemOf(o);return`<button class="sthumb" data-open="${it.type}:${esc(o.id)}"><span class="th" style="background-image:url('${thumb(esc(it.ytId))}')">${it.type==='clip'?'<i>✂</i>':''}</span><span class="tt"><b>${esc(it.title)}</b>${why?`<small>${esc(why)}</small>`:''}</span></button>`};
+ const sesRow=s=>`<button class="srow" data-sedit="${s.id}"><span class="tdate"><b>${pD(s.date).getDate()}</b>${pD(s.date).toLocaleDateString('pl-PL',{month:'short'})}</span><span><b>${sesShort(s)}${s.time?' · '+esc(s.time):''}</b><small>${esc([(s.dances||[]).map(d=>DANCES[d][0]).join(', '),s.who].filter(Boolean).join(' · ')||s.goal||'')}</small></span></button>`;
+ const hr=now.getHours(),hi=hr<5?'Dobranoc':hr<12?'Dzień dobry':hr<18?'Cześć':'Dobry wieczór';
+ $('vStart').innerHTML=`<section class="shero"><div><h1>${hi}!</h1><p class="hint">${now.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})} · klasa ${cls}${nextS[0]?` · najbliższy trening: <b>${dLabel(nextS[0].date)}</b>`:''}</p></div>
+  <div class="qa"><button class="btn pri" data-snew="${t}">+ Trening</button><button class="btn" data-nnew="${t}">+ Notatka</button><button class="btn" data-sact="add">+ Film</button></div></section>
+ <div class="sgrid">
+  <section class="scard s-next"><div class="sh"><h2>Najbliżej</h2><a href="#plan">Kalendarz →</a></div>
+   ${overdue?`<a class="salert" href="#plan">${overdue} ${overdue===1?'trening czeka':'treningi czekają'} na odhaczenie →</a>`:''}
+   ${nextS.map(sesRow).join('')||`<p class="hint">Nic nie zaplanowano. <button class="link" data-snew="${t}">Zaplanuj trening</button></p>`}
+   ${nextT.length?`<h3>Turnieje PTT${CAL.ok?` · ${esc(CAL.ok)}`:''}</h3>${nextT.map(x=>`<button class="srow" data-tour="${x.num}"><span class="tdate"><b>${pD(x.date).getDate()}</b>${pD(x.date).toLocaleDateString('pl-PL',{month:'short'})}</span><span><b>${esc(x.tags[0]?x.tags[0]+' · '+placeShort(x):x.name)}</b><small>${esc(x.tags[0]?x.name:[x.place,x.ok].filter(Boolean).join(' · '))}</small></span></button>`).join('')}`:''}
+   ${nextR&&!nextT.includes(nextR)?`<p class="hint" style="margin:6px 0 0">Najbliższy rangowy: <button class="link" data-tour="${nextR.num}">${esc(nextR.tags[0])} · ${placeShort(nextR)}, ${dLabel(nextR.date)}</button></p>`:''}</section>
+  <section class="scard s-sug"><div class="sh"><h2>Propozycje na dziś</h2><a href="#biblioteka">Biblioteka →</a></div>
+   ${remind.map(r=>`<button class="srule" data-nedit="${r.id}"><b>📐 ${esc(r.title)}</b><span>${esc(plain(r.body).slice(0,140))}</span></button>`).join('')}
+   ${sg.list.length?`<div class="sthumbs">${sg.list.map(x=>thumbRow(x.it.o,x.why)).join('')}</div>`:`<p class="hint">Dodaj filmy i oznacz figury jako „Poznaję”, a podpowiem, co obejrzeć przed treningiem.</p>`}
+   ${ns?`<a class="salert" href="#biblioteka" data-tristart>${ns} ${ns===1?'film bez stylu':'filmów bez stylu'} – przypisz szybko →</a>`:''}</section>
+  <section class="scard s-fig"><div class="sh"><h2>Figury PTT · klasa ${cls}</h2><a href="#figury">Wszystkie →</a></div>
+   <div class="sbig"><b>${tot?Math.round(kn/tot*100):0}%</b><span>${kn} z ${tot} figur umiem · ${prog.reduce((a,p)=>a+p.ln,0)} w nauce</span></div>
+   <div class="sbars">${prog.map(p=>`<button class="sbar" data-gofig="${p.d}"><span>${DANCES[p.d][0]}</span><span class="tr"><i style="width:${p.n?p.k/p.n*100:0}%;background:#5fd49a"></i><i style="width:${p.n?p.ln/p.n*100:0}%;background:var(--gold)"></i></span><small>${p.k}/${p.n}</small></button>`).join('')}</div></section>
+  <section class="scard s-lib"><div class="sh"><h2>Biblioteka</h2><a href="#biblioteka">Otwórz →</a></div>
+   <div class="sfam"><button data-golib="" data-gofam="ST"><b>${fam.ST}</b>Standard</button><button data-golib="" data-gofam="LA"><b>${fam.LA}</b>Latin</button><button data-golib="" data-gofam="all"><b>${db.videos.length}</b>wszystkie · ${db.clips.length} wycinków</button></div>
+   <div class="chips">${Object.keys(STYLE2D).filter(s=>sc.has(s)).map(s=>`<button class="chip" data-golib="${esc(s)}">${esc(s)}<small>${sc.get(s)}</small></button>`).join('')}</div>
+   ${recent.length?`<h3>Ostatnio dodane</h3><div class="sthumbs sm">${recent.map(v=>thumbRow(v,'')).join('')}</div>`:`<p class="hint">Biblioteka jest pusta. <button class="link" data-sact="add">Dodaj pierwszy film</button></p>`}</section>
+  <section class="scard s-notes"><div class="sh"><h2>Notatki</h2><a href="#notatki">Dziennik →</a></div>
+   ${notes.map(n=>`<button class="snote" data-nedit="${n.id}"><small>${dLabel(n.date)}${(n.dances||[]).length?' · '+n.dances.map(d=>DANCES[d][0]).join(', '):''}</small><b>${esc(n.title)}</b><span>${esc(plain(n.body).slice(0,120))}</span></button>`).join('')||'<p class="hint">Brak wpisów. Zapisuj po każdym treningu, czego się nauczyłeś.</p>'}
+   <div class="row"><button class="btn sm" data-nnew="${t}">+ Wpis</button><button class="btn sm" data-ntab="zas">📐 Zasady (${rules.length})</button></div></section>
+ </div>`;
+}
+
 /* ---- views ---- */
 function route(){
  if(location.hash.startsWith('#pair=')){try{const c=JSON.parse(b64d(decodeURIComponent(location.hash.slice(6))));history.replaceState(null,'',location.pathname);connect(c.repo,c.token).catch(e=>toast(e.message))}catch(e){toast('Nieprawidłowy link parujący')}}
  if($('detDlg').open)$('detDlg').close();
- const v={'#figury':'fig','#plan':'plan'}[location.hash]||'lib';
- for(const c of['lib','fig','plan'])document.body.classList.toggle(c,v===c);
- $('vLib').hidden=v!=='lib';$('vFig').hidden=v!=='fig';$('vPlan').hidden=v!=='plan';
+ const v={'#biblioteka':'lib','#figury':'fig','#plan':'plan','#notatki':'notes'}[location.hash]||'start';
+ for(const c of['start','lib','fig','plan','notes'])document.body.classList.toggle(c,v===c);
+ $('vLib').hidden=v!=='lib';$('vFig').hidden=v!=='fig';$('vPlan').hidden=v!=='plan';$('vStart').hidden=v!=='start';$('vNotes').hidden=v!=='notes';
+ if(v==='start')renderStart();if(v==='notes')renderNotes();
  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.view===v));
  if(v==='fig')renderFig();if(v==='plan')renderPlan();
 }
@@ -1977,7 +2296,7 @@ function route(){
 addEventListener('hashchange',route);route();
 $('navMore').onclick=e=>{e.preventDefault();openSettings()};
 $('moreBtn').onclick=openSettings;
-$('fab').onclick=()=>{if(document.body.classList.contains('plan'))openSes(null,todayS());else openAdd()};
+$('fab').onclick=()=>{const c=document.body.classList;if(c.contains('plan'))openSes(null,todayS());else if(c.contains('notes'))NF.tab==='zas'?openNote(null,{kind:'zas',dances:NF.dances.size===1?[...NF.dances].filter(d=>d!=='GEN'):[]}):openNote(null,{date:NF.day||todayS()});else openAdd()};
 $('pasteBtn').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t){const a=$('addUrls');a.value=(a.value.trim()?a.value.trim()+'\n':'')+t.trim()}else toast('Schowek jest pusty')}catch(e){toast('Brak dostępu do schowka – wklej ręcznie')}};
 $('shortcutUrl').textContent=location.origin+location.pathname+'?add=';
 {const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');addEventListener('resize',hh);new ResizeObserver(hh).observe(document.querySelector('header'));hh()}
