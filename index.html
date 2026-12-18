@@ -564,6 +564,35 @@ i.n{background:#c58cff}
 .tch .chip{min-height:34px;padding:4px 10px}
 @media(max-width:700px){.tri{flex-direction:column}.tthumb{width:100%}.tch .chip{flex:1 0 auto}.tribar h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- Analiza: tryb „Solo: ocena techniki z klatek” (analiza-klatek.js) ---- */
+.amode{margin:-4px 0 14px}
+.akl{background:var(--card);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.akl h3{font-size:13px;color:var(--mute);margin:10px 0 0;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.akl h4{margin:12px 0 4px;font-size:15px}
+.akl .lead{color:var(--mute);margin:0;max-width:70ch}
+.akl .small{color:var(--mute);font-size:13px;margin:0}
+.akl .warn{background:rgba(255,79,94,.12);color:#ff8a93;border-radius:10px;padding:10px 12px;font-size:14px;margin:0}
+.akl details{background:var(--bg2);border-radius:10px;padding:8px 12px;font-size:14px}.akl summary{cursor:pointer;font-weight:600}
+.akl .mini{background:var(--bg2);border:1px solid var(--line);border-radius:999px;min-height:34px;padding:0 13px;font-size:13px;white-space:nowrap}
+.akl .mini:hover{border-color:var(--mute)}
+.akl .go,.akl .ai-go{background:var(--acc);color:#fff;border-radius:10px;min-height:42px;padding:0 18px;font-weight:600}
+.akl .go:disabled,.akl .ai-go:disabled{opacity:.55;cursor:default}
+.akl .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.akl .filebtn{position:relative;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.akl .filebtn input{position:absolute;opacity:0;width:1px;height:1px}.akl .filebtn:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.akl input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--acc);vertical-align:-3px}
+.akl input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc)}
+.akl .bar{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:0}.akl .bar span{display:block;height:100%;background:var(--acc)}
+.akl .stage{display:flex;flex-direction:column;gap:6px}.akl .stage canvas{width:100%;height:auto;max-height:65vh;object-fit:contain;border-radius:10px;background:#000}
+.akl .dsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.akl .dsum div{background:var(--bg2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}.akl .dsum strong{font-size:26px;line-height:1.1}.akl .dsum span{font-size:12px;color:var(--mute)}
+.akl .ai{background:var(--bg2);border:1px solid var(--acc);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.akl .aform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.akl .aform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.akl .aform .wide{grid-column:1/-1}
+.akl .akeys{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.akl .akey{display:flex;flex-direction:column;gap:4px;font-size:14px;cursor:pointer}.akl .akey canvas{width:100%;height:auto;border-radius:8px;background:#000}.akl .akey small{color:var(--mute);font-size:12px}
+.akl .atab{width:100%;border-collapse:collapse;font-size:14px}.akl .atab th,.akl .atab td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}.akl .atab th{font-weight:600;color:var(--mute);font-size:13px}
+#kChart .gl{stroke:var(--line)}#kChart .tl{fill:var(--mute);font-size:11px}#kChart .ln{fill:none;stroke-width:2}#kChart .l{stroke:#3fd6e3}#kChart .r{stroke:var(--gold)}#kChart .s{stroke:var(--ink)}#kChart .kf{fill:var(--ink)}#kChart .cur{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}#kChart{cursor:pointer}
+.akl .sw{display:inline-block;width:14px;height:3px;border-radius:2px;margin:0 4px 3px 0;vertical-align:middle}.akl .sw.l{background:#3fd6e3}.akl .sw.r{background:var(--gold);margin-left:10px}
+.akl .afb{background:var(--bg2);border-radius:14px;padding:4px 16px 12px}.akl .aerr li{margin:10px 0}.akl .aerr .row{margin-top:6px}
+@media(max-width:600px){.akl .aform{grid-template-columns:1fr}.akl{padding:14px}}
 </style>
 </head>
 <body>
@@ -2722,6 +2751,14 @@ async function aiCoach(){const key=localStorage.getItem(AK);if(!key)return;AN.ai
   else AN.ai={text:res.content.filter(b=>b.type==='text').map(b=>b.text).join('\n').trim()||'(pusta odpowiedź)',trunc:res.stop_reason==='max_tokens'}}
  catch(e){AN.ai={err:e?.status===401?'Nieprawidłowy klucz API – sprawdź go w ustawieniach poniżej.':e?.status===429?'Limit zapytań – spróbuj za chwilę.':e?.status?`Błąd API (${e.status}): ${e.message||''}`:'Brak połączenia z API Claude – sprawdź internet.'}}
  renderAnal()}
+// Ocena techniki z klatek: obrazy (base64 JPEG) + prompt, odpowiedź tekstowa (JSON parsuje moduł)
+async function askFrames(prompt,images){const key=localStorage.getItem(AK);if(!key)throw new Error('brak klucza');
+ const {default:Anthropic}=await import(new URL('vendor/anthropic/anthropic-sdk.mjs',location.href).href);
+ const client=new Anthropic({apiKey:key,dangerouslyAllowBrowser:true});
+ const res=await client.beta.messages.create({model:'claude-opus-5-5',max_tokens:8000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',thinking:{type:'adaptive'},output_config:{effort:'medium'},
+  messages:[{role:'user',content:[...images.map(data=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data}})),{type:'text',text:prompt}]}]});
+ if(res.stop_reason==='refusal')throw new Error('Model odmówił odpowiedzi.');
+ return res.content.filter(b=>b.type==='text').map(b=>b.text).join('\n')}
 const mdx=s=>md(String(s||'').replace(/^#{1,4}\s+(.*)$/gm,'**$1**'));
 // ---- 3D view ----
 function draw3D(cv,skels,rot,opt={}){const ctx=cv.getContext('2d');const dpr=devicePixelRatio;const W=cv.width=cv.clientWidth*dpr,H=cv.height=cv.clientHeight*dpr;ctx.clearRect(0,0,W,H);
@@ -2743,7 +2780,7 @@ function draw2D(cv,video,frames,col){const ctx=cv.getContext('2d');cv.width=vide
  for(const[fr,c]of frames){if(!fr)continue;const n=fr.n;const vw=video.videoWidth,vh=video.videoHeight,cw=cv.width,ch=cv.height;const s=Math.min(cw/vw,ch/vh),ox=(cw-vw*s)/2,oy=(ch-vh*s)/2;const X=p=>[ox+p[0]*vw*s,oy+p[1]*vh*s];
   ctx.strokeStyle=c;ctx.lineWidth=3;ctx.lineCap='round';for(const[a,b]of BONES){const pa=X(n[a]),pb=X(n[b]);ctx.beginPath();ctx.moveTo(...pa);ctx.lineTo(...pb);ctx.stroke()}}}
 // ---- state & UI ----
-const AN={A:null,B:null,rot:{x:.15,y:.5,z:1},t:0,play:false,overlay:false,cmp:null,busy:'',dance:null,fig:null,speed:1,labels:true,hl:null,morph:0,arrows:false,tempo:{},ctx:null,ai:null};
+const AN={mode:'para',A:null,B:null,rot:{x:.15,y:.5,z:1},t:0,play:false,overlay:false,cmp:null,busy:'',dance:null,fig:null,speed:1,labels:true,hl:null,morph:0,arrows:false,tempo:{},ctx:null,ai:null};
 const COLS=['#f0b94d','#7fb3ff'];
 const fmtS=s=>{s=Math.max(0,s||0);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
 function slotHtml(k){const s=AN[k];const lab=k==='A'?'Profesjonaliści (wzorzec)':'Ja (do porównania)';
@@ -2791,11 +2828,16 @@ function aiHtml(){const key=localStorage.getItem(AK);const a=AN.ai;
   :`<p class="hint" style="margin-top:0">Claude (Anthropic) może opisać słowami, co robią profesjonaliści i jak dojść do tego krok po kroku. Wysyłane są <b>tylko liczby</b> z analizy (kąty, zakresy, porównanie) – bez nagrania i bez danych osobowych. Potrzebny jest Twój własny klucz API z console.anthropic.com (płatny wg cennika API, zwykle kilka groszy za omówienie). Klucz zostaje tylko na tym urządzeniu i nie jest synchronizowany.</p>
    <div class="row"><input type="password" id="aKey" placeholder="sk-ant-…" autocomplete="off" style="flex:1;min-width:200px"><button class="btn" data-akey="save">Zapisz klucz</button></div>`}</section>`}
 function renderAnal(){
+ const modeHtml=`<div class="row amode" role="group" aria-label="Tryb analizy"><button class="btn sm ${AN.mode!=='klatki'?'on':''}" data-amode="para">Para: wzorzec i porównanie</button><button class="btn sm ${AN.mode==='klatki'?'on':''}" data-amode="klatki">Solo: ocena techniki z klatek</button></div>`;
+ if(AN.mode==='klatki'){AN.play=false;
+  $('vAnal').innerHTML=`<section class="nhero"><div><h1>Analiza ruchu <small class="tag">beta</small></h1><p class="hint">Wgraj krótki fragment swojego tańca – w każdej klatce wykryję pozę, policzę kąty, symetrię i stabilność, a Claude oceni technikę na kluczowych klatkach.</p></div></section>${modeHtml}<div id="aKl" class="akl"><p class="hint">Wczytywanie…</p></div>`;
+  import('./analiza-klatek.js').then(m=>m.mountFrames($('aKl'),{ask:askFrames,getKey:()=>localStorage.getItem(AK),setKey:v=>v?localStorage.setItem(AK,v):localStorage.removeItem(AK),note:toast})).catch(e=>{console.warn(e);$('aKl').innerHTML='<p class="danger">Nie udało się wczytać modułu analizy.</p>'});
+  return}
  const A=trOf('A'),B=trOf('B');
  if(A&&B&&!AN.cmp)AN.cmp=compare(A,B);
  const any=A||B;const both=A&&B;
  const figs=AN.dance?FIGS.filter(f=>f.d===AN.dance):[];
- $('vAnal').innerHTML=`<section class="nhero"><div><h1>Analiza ruchu <small class="tag">beta</small></h1><p class="hint">Wczytaj nagranie pary zawodowej – AI rozpozna szkielet, pokaże go w 3D i wyjaśni, co robią, że wygląda to tak dobrze. Dodaj swoje nagranie, żeby zobaczyć różnice i plan poprawy. Nagrania są analizowane tylko na tym urządzeniu.</p></div></section>
+ $('vAnal').innerHTML=`<section class="nhero"><div><h1>Analiza ruchu <small class="tag">beta</small></h1><p class="hint">Wczytaj nagranie pary zawodowej – AI rozpozna szkielet, pokaże go w 3D i wyjaśni, co robią, że wygląda to tak dobrze. Dodaj swoje nagranie, żeby zobaczyć różnice i plan poprawy. Nagrania są analizowane tylko na tym urządzeniu.</p></div></section>${modeHtml}
  <div class="adance"><span class="hint">Taniec:</span>${ORDER.map(d=>`<button class="chip ${AN.dance===d?'on':''}" data-adance="${d}">${DANCES[d][0]}</button>`).join('')}
   ${figs.length?`<select data-afig style="width:auto;max-width:260px"><option value="">Figura (opcjonalnie)…</option>${figs.map(f=>`<option value="${esc(f.k)}" ${AN.fig===f.k?'selected':''}>${esc(f.n)}</option>`).join('')}</select>`:''}</div>
  <div class="agrid">${slotHtml('A')}${slotHtml('B')}</div>
@@ -2852,7 +2894,8 @@ document.addEventListener('change',async e=>{const d=e.target.dataset;
  if(d.aload){const p=POSES.find(x=>x.id===e.target.value);if(p){AN[d.aload]={seq:p.seq,name:p.name,tr:0,saved:true};if(p.fig&&d.aload==='A'){AN.fig=p.fig;AN.dance=p.fig.split('|')[0]}if(!AN.dance)AN.dance=guessDance(p.name);AN.cmp=null;AN.ai=null;renderAnal()}}
  if(d.atrim){const s=AN[d.atrim];if(s){s[d.e]=Math.max(0,Math.min(s.dur||1e9,+e.target.value||0));renderAnal()}}
  if('afig'in d){AN.fig=e.target.value||null;renderAnal()}});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-apdel],[data-arun],[data-aclear],[data-atr],[data-aplay],[data-aover],[data-aview],[data-asave],[data-apose],[data-adance],[data-aspeed],[data-alab],[data-aarr],[data-ahl],[data-akf],[data-adiff],[data-aset],[data-atempo],[data-atry],[data-aai],[data-akey],[data-anyt]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-apdel],[data-arun],[data-aclear],[data-atr],[data-aplay],[data-aover],[data-aview],[data-asave],[data-apose],[data-adance],[data-aspeed],[data-alab],[data-aarr],[data-ahl],[data-akf],[data-adiff],[data-aset],[data-atempo],[data-atry],[data-aai],[data-akey],[data-anyt],[data-amode]');if(!b)return;const d=b.dataset;
+ if(d.amode){AN.mode=d.amode;AN.play=false;renderAnal();return}
  if(d.apdel){if(!confirm('Usunąć zapisany wzorzec 3D?'))return;await idbDel(d.apdel);POSES=POSES.filter(p=>p.id!==d.apdel);renderFig();return}
  if('anyt'in d){if(!cur)return;const it=itemOf(cur.o);AN.ctx={title:it.title,yt:it.ytId,from:loop?loop[0]:null,to:loop?loop[1]:null};AN.dance=STYLE2D[(it.styles||[]).find(s=>STYLE2D[s])]||AN.dance;AN.A=null;AN.cmp=null;$('detDlg').close();location.hash='#analiza';return}
  if(d.arun){const k=d.arun,s=AN[k];const v=$('av'+k);if(!v||!s)return;AN.busy=k;renderAnal();const v2=$('av'+k);
