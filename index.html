@@ -419,7 +419,7 @@ i.n{background:#c58cff}
  #moreBtn svg{display:block}#moreBtn span{display:none}
  #navMore{display:none!important}
  .nav a{font-size:10.5px}.nav .lx{display:none}
- body.fig #fab,body.start #fab{display:none}
+ body.fig #fab,body.start #fab,body.anal #fab{display:none}
 }
 
 .ntags{margin:-4px 0 12px}
@@ -461,6 +461,25 @@ i.n{background:#c58cff}
 #detDlg.th #panel{overflow:auto;padding:6px 18px 24px;border-left:1px solid var(--line)}
 @media(max-width:1100px) and (min-width:701px){#detDlg.th .mbody{overflow:auto;display:block}#detDlg.th .det{grid-template-columns:1fr}#detDlg.th .player{width:min(100%,calc((100dvh - 230px)*16/9))}#detDlg.th #panel{border:0;max-width:900px;margin:0 auto;width:100%}}
 @media(max-width:700px){.thbtn{display:none}#detDlg.th .mbody{display:block;overflow:auto;padding:0 12px 20px}#detDlg.th .det{grid-template-columns:1fr}#detDlg.th .det>div:first-child{background:var(--bg2);padding:0 0 6px;margin:0 -12px;position:sticky;top:0;z-index:2}#detDlg.th .player{width:100%;border-radius:0}#detDlg.th .ctl{width:auto;margin:6px 0 0;padding:0 10px}#detDlg.th #panel{border:0;padding:0}}
+
+/* analysis */
+.nhero h1 .tag{font:600 12px Inter;vertical-align:middle}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.aslot{background:var(--card);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.aslot .sh{display:flex;align-items:center;gap:8px}.aslot h2{font-size:18px;margin:0;flex:1;display:flex;align-items:center;gap:8px}.aslot h2 i{width:12px;height:12px;border-radius:50%}
+.adrop{display:flex;flex-direction:column;gap:4px;border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;color:var(--mute);font-size:13px}
+.adrop b{color:var(--ink);font-size:16px}.adrop:hover{border-color:var(--mute)}
+.avid{position:relative;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+.avid video,.avid canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.aprog{height:4px;background:var(--bg2);border-radius:9px;overflow:hidden}.aprog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.a3d{margin-bottom:16px}.a3d .sh{flex-wrap:wrap}
+#a3d{width:100%;height:min(58vh,520px);background:radial-gradient(circle at 50% 40%,#2a2131,#141017);border-radius:12px;touch-action:none;cursor:grab}
+#aT{width:100%;padding:0;accent-color:var(--acc)}
+#aChart{width:100%;height:120px;background:var(--bg2);border-radius:10px}
+.ains{background:var(--bg2);border-radius:10px;padding:10px 12px;border-left:3px solid var(--line)}.ains.bad{border-left-color:var(--gold)}
+.ains b{display:block}.ains span{color:var(--mute);font-size:13px}.ains p{margin:4px 0 0;font-size:14px}
+.atab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.atab td,.atab th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.atab th{color:var(--mute);font-weight:500}.atab tr.bad td{color:var(--gold)}
+@media(max-width:800px){.agrid{grid-template-columns:1fr}}
 
 /* figures birds-eye */
 .famgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
@@ -539,6 +558,7 @@ i.n{background:#c58cff}
  <a href="#biblioteka" data-view="lib"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4.5-2.5z" fill="currentColor"/><path d="M7 21h10"/></svg>Biblioteka</a>
  <a href="#figury" data-view="fig"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 4-4M4 15l2 2 4-4M13 7h7M13 15h7"/></svg>Figury<span class="lx"> PTT</span></a>
  <a href="#plan" data-view="plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan<span class="lx"> treningów</span></a>
+ <a href="#analiza" data-view="anal"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6l-3 7M12 13l3 7M6 10l6-1 6 1"/></svg>Analiza</a>
  <a href="#notatki" data-view="notes"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>Notatki</a>
  <a href="#" data-view="more" id="navMore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Ustawienia</a>
 </nav>
@@ -546,6 +566,7 @@ i.n{background:#c58cff}
 <button id="fab" aria-label="Dodaj">+</button>
 <div id="vStart" class="view" hidden></div>
 <div id="vNotes" class="view" hidden></div>
+<div id="vAnal" class="view" hidden></div>
 <div id="vFig" class="view" hidden></div>
 <div id="vPlan" class="view" hidden></div>
 
@@ -1961,14 +1982,14 @@ function renderFig(){
 function figRow(f){
  const x=fs(f.k),pr=practiced(f.k);const open=FF.open===f.k;
  let h=`<div class="fig"><div class="frow" data-fopen="${esc(f.k)}"><div class="st">${[1,2,3].map(s=>`<button class="v${s} ${x.s>=s?'on v'+x.s:''}" data-fset="${esc(f.k)}" data-s="${s}" title="${STN[s]}" aria-label="${STN[s]}">${s}</button>`).join('')}</div>
-  <div class="nm">${esc(f.n)}<small>${esc(f.src)}</small></div><span class="ic">${x.notes?'📝 ':''}${x.mat.length?'🎬'+x.mat.length+' ':''}${pr.length?'🔁'+pr.length:''}</span></div>`;
+  <div class="nm">${esc(f.n)}<small>${esc(f.src)}</small></div><span class="ic">${x.notes?'📝 ':''}${POSES.some(p=>p.fig===f.k)?'🦴 ':''}${x.mat.length?'🎬'+x.mat.length+' ':''}${pr.length?'🔁'+pr.length:''}</span></div>`;
  if(open){
   const mats=x.mat.map(m=>{const[t,id]=m.split(':');const o=t==='clip'?C(id):V(id);if(!o)return'';const it=itemOf(o);return`<div class="mat"><img src="${thumb(esc(it.ytId))}" alt=""><span>${esc(it.title)}${t==='clip'?` <small class="hint">${fmt(o.start)}–${fmt(o.end)}</small>`:''}</span><button class="btn sm" data-open="${esc(m)}">▶</button><button class="btn sm" data-unmat="${esc(f.k)}" data-m="${esc(m)}" aria-label="Odłącz">×</button></div>`}).join('');
   const opts=allItems().filter(i=>!x.mat.includes(i.type+':'+i.o.id)).sort((a,b)=>(b.styles.includes(DANCES[f.d][0])-a.styles.includes(DANCES[f.d][0]))||a.title.localeCompare(b.title,'pl'));
   h+=`<div class="fed"><div><label class="f">Status</label><div class="seg">${STN.map((n,i)=>`<button data-fset="${esc(f.k)}" data-s="${i}" data-exact class="${x.s===i?'on':''}">${n}</button>`).join('')}</div>
    <label class="f" for="fn-${esc(f.k)}">Notatki</label><textarea id="fn-${esc(f.k)}" data-fnote="${esc(f.k)}" rows="4" placeholder="Liczenie, praca stóp, prowadzenie, uwagi trenera…">${esc(x.notes)}</textarea>
    ${f.cnt?`<p class="hint">Rozliczenie alternatywne: ${esc(f.cnt)}</p>`:''}<p class="hint">${pr.length?`Ćwiczona na ${pr.length} treningach, ostatnio ${dLabel(pr.map(s=>s.date).sort().pop())}`:'Jeszcze nie ćwiczona na zaplanowanym treningu'}</p></div>
-   <div><label class="f">Materiały z biblioteki</label>${mats||'<p class="hint">Brak podpiętych filmów.</p>'}
+   <div>${(()=>{const ps=POSES.filter(p=>p.fig===f.k);return ps.length?`<label class="f">Wzorce 3D</label><div class="row">${ps.map(p=>`<button class="btn sm" data-apose="${p.id}">🦴 ${esc(p.name)}</button><button class="btn sm" data-apdel="${p.id}" aria-label="Usuń wzorzec">×</button>`).join('')}</div>`:''})()}<label class="f">Materiały z biblioteki</label>${mats||'<p class="hint">Brak podpiętych filmów.</p>'}
    ${opts.length?`<select data-addmat="${esc(f.k)}" style="margin-top:8px"><option value="">+ Podepnij film lub wycinek…</option>${opts.map(i=>`<option value="${i.type}:${esc(i.o.id)}">${i.type==='clip'?'✂ ':''}${esc(i.title)}</option>`).join('')}</select>`:''}</div></div>`;
  }
  return h+'</div>';
@@ -2454,14 +2475,186 @@ function renderStart(){
  </div>`;
 }
 
+/* ---- Analiza ruchu (MediaPipe Pose, wszystko lokalnie) ---- */
+const MP_URL=new URL('vendor/mediapipe',location.href).href;
+const MP_MODEL=MP_URL+'/pose_landmarker_full.task';
+let poseLm=null,mpTs=0;
+async function getPose(){if(poseLm)return poseLm;const m=await import(MP_URL+'/vision_bundle.mjs');
+ const fs_=await m.FilesetResolver.forVisionTasks(MP_URL+'/wasm');
+ const mk=d=>m.PoseLandmarker.createFromOptions(fs_,{baseOptions:{modelAssetPath:MP_MODEL,delegate:d},runningMode:'VIDEO',numPoses:2,minPoseDetectionConfidence:.4,minTrackingConfidence:.4});
+ try{poseLm=await mk('GPU')}catch(e){poseLm=await mk('CPU')}return poseLm}
+// IndexedDB for skeletons (local only; can be big)
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('tancoteka-pose',1);r.onupgradeneeded=()=>r.result.createObjectStore('seqs',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idbAll(){const d=await idb();return new Promise(r=>{const q=d.transaction('seqs').objectStore('seqs').getAll();q.onsuccess=()=>r(q.result||[])})}
+async function idbPut(x){const d=await idb();return new Promise(r=>{const t=d.transaction('seqs','readwrite');t.objectStore('seqs').put(x);t.oncomplete=r})}
+async function idbDel(id){const d=await idb();return new Promise(r=>{const t=d.transaction('seqs','readwrite');t.objectStore('seqs').delete(id);t.oncomplete=r})}
+let POSES=[];const poseIdx=()=>{const m=new Map;for(const p of POSES)if(p.fig)m.set(p.fig,(m.get(p.fig)||0)+1);return m};
+idbAll().then(a=>{POSES=a;if(!$('vFig').hidden)renderFig();if(!$('vAnal').hidden)renderAnal()}).catch(()=>{});
+const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[27,31],[27,29],[29,31],[24,26],[26,28],[28,32],[28,30],[30,32],[0,11],[0,12]];
+const KEEP=[0,11,12,13,14,15,16,23,24,25,26,27,28,29,30,31,32];
+const r3=x=>Math.round(x*1000)/1000;
+// analysis of one video file -> {fps,dur,tracks:[{frames:[{t,w:[[x,y,z]..33],n:[[x,y]..33]}|null]}]}
+async function analyzeVideo(video,onProg,fps=12){
+ const lm=await getPose();const dur=video.duration;const N=Math.max(1,Math.floor(dur*fps));const tracks=[[],[]];let prev=[null,null];
+ for(let i=0;i<N;i++){const t=i/fps;video.currentTime=t;await new Promise(r=>{const f=()=>{video.removeEventListener('seeked',f);r()};video.addEventListener('seeked',f);setTimeout(f,1500)});
+  mpTs+=Math.round(1000/fps)+(i?0:5000);const res=lm.detectForVideo(video,mpTs);const ps=(res.landmarks||[]).map((n,k)=>({n,w:res.worldLandmarks[k],c:[(n[23].x+n[24].x)/2,(n[23].y+n[24].y)/2]}));
+  // keep identity: match to previous hip centers
+  let asg=[null,null];
+  if(ps.length){const d=(a,b)=>a&&b?Math.hypot(a.c[0]-b.c[0],a.c[1]-b.c[1]):9;
+   if(ps.length===1){const p=ps[0];asg[d(p,prev[0])<=d(p,prev[1])||!prev[1]?(prev[0]||!prev[1]?0:1):1]=p;if(!prev[0]&&!prev[1])asg=[p,null]}
+   else{const s1=d(ps[0],prev[0])+d(ps[1],prev[1]),s2=d(ps[1],prev[0])+d(ps[0],prev[1]);asg=s1<=s2?[ps[0],ps[1]]:[ps[1],ps[0]];if(!prev[0]&&!prev[1])asg.sort((a,b)=>a.c[0]-b.c[0])}}
+  for(const k of[0,1]){const p=asg[k];if(p)prev[k]=p;tracks[k].push(p?{t,w:p.w.map(q=>[r3(q.x),r3(q.y),r3(q.z)]),n:p.n.map(q=>[r3(q.x),r3(q.y)])}:null)}
+  onProg?.(i/N)}
+ return{fps,dur,tracks:tracks.filter(tr=>tr.filter(Boolean).length>tr.length*.15).map(frames=>({frames}))}}
+// ---- metrics ----
+const V3=(a,b)=>[b[0]-a[0],b[1]-a[1],b[2]-a[2]];const LEN=v=>Math.hypot(...v);
+const ANG=(a,b,c)=>{const u=V3(b,a),v=V3(b,c);const d=(u[0]*v[0]+u[1]*v[1]+u[2]*v[2])/(LEN(u)*LEN(v)||1);return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI};
+const MID=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];
+const YAW=(a,b)=>Math.atan2(b[2]-a[2],b[0]-a[0])*180/Math.PI;
+const wrap=a=>((a+540)%360)-180;
+const METRICS=[
+ {k:'knee',n:'Ugięcie kolan',u:'°',f:(w)=>((180-ANG(w[23],w[25],w[27]))+(180-ANG(w[24],w[26],w[28])))/2},
+ {k:'contra',n:'Skręt barków względem bioder',u:'°',f:w=>Math.abs(wrap(YAW(w[11],w[12])-YAW(w[23],w[24])))},
+ {k:'tilt',n:'Pochylenie tułowia',u:'°',f:w=>{const v=V3(MID(w[23],w[24]),MID(w[11],w[12]));return Math.acos(Math.min(1,Math.abs(v[1])/(LEN(v)||1)))*180/Math.PI}},
+ {k:'elbow',n:'Wyprost ramion (łokcie)',u:'°',f:w=>(ANG(w[11],w[13],w[15])+ANG(w[12],w[14],w[16]))/2},
+ {k:'arms',n:'Rozpiętość ramion / szer. barków',u:'×',f:w=>LEN(V3(w[15],w[16]))/(LEN(V3(w[11],w[12]))||1)},
+ {k:'step',n:'Rozstaw stóp',u:'m',f:w=>LEN(V3(w[27],w[28]))},
+ {k:'rise',n:'Wysokość (rise & fall)',u:'%',img:true,f:(w,n)=>{const tor=Math.abs(MID(n[11],n[12])[1]-MID(n[23],n[24])[1])||.2;return -((n[23][1]+n[24][1])/2)/tor*100}},
+ {k:'hipsway',n:'Ruch bioder w bok',u:'%',img:true,f:(w,n)=>{const sw=Math.abs(n[11][0]-n[12][0])||.1;return(((n[23][0]+n[24][0])/2)-((n[27][0]+n[28][0])/2))/sw*100}},
+];
+const MID2=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+function series(tr){if(tr._s)return tr._s;const fr=tr.frames;const out={};for(const m of METRICS){let a=fr.map(x=>x?m.f(x.w,x.n.map(p=>[p[0],p[1],0])):null);
+  if(m.img){const v=a.filter(x=>x!=null);const mean=v.reduce((s,x)=>s+x,0)/(v.length||1);a=a.map(x=>x==null?null:x-mean)}
+  // smooth
+  out[m.k]=a.map((x,i)=>{let s=0,c=0;for(let j=i-1;j<=i+1;j++)if(a[j]!=null){s+=a[j];c++}return c?s/c:null})}Object.defineProperty(tr,'_s',{value:out,configurable:true});return out}
+const stat=a=>{const v=a.filter(x=>x!=null);if(!v.length)return{avg:0,min:0,max:0,rng:0};const avg=v.reduce((s,x)=>s+x,0)/v.length;const so=v.slice().sort((x,y)=>x-y);const lo=so[Math.floor(v.length*.05)],hi=so[Math.floor(v.length*.95)];return{avg,min:lo,max:hi,rng:hi-lo}};
+// DTW on feature vectors
+function dtw(SA,SB){const keys=['knee','contra','tilt','elbow'];const fa=i=>keys.map(k=>SA[k][i]),fb=j=>keys.map(k=>SB[k][j]);const n=SA.knee.length,m=SB.knee.length;
+ const sc=[60,40,25,60];const d=(i,j)=>{const a=fa(i),b=fb(j);let s=0;for(let k=0;k<4;k++){if(a[k]==null||b[k]==null){s+=1;continue}s+=Math.abs(a[k]-b[k])/sc[k]}return s};
+ const D=new Float32Array((n+1)*(m+1)).fill(Infinity);D[0]=0;const W=m+1;
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i*W+j]=d(i-1,j-1)+Math.min(D[(i-1)*W+j],D[i*W+j-1],D[(i-1)*W+j-1]);
+ const path=[];let i=n,j=m;while(i>0&&j>0){path.push([i-1,j-1]);const a=D[(i-1)*W+j-1],b=D[(i-1)*W+j],c=D[i*W+j-1];if(a<=b&&a<=c){i--;j--}else if(b<c)i--;else j--}
+ return path.reverse()}
+const FAMTIP={
+ knee:{lo:'Mocniej pracuj kolanami – u wzorca kolana uginają się wyraźniej, ruch idzie „z podłogi”.',hi:'U Ciebie kolana są bardziej ugięte – wzorzec ma dłuższe, wyprostowane linie nóg.'},
+ contra:{lo:'Więcej skrętu barków względem bioder (CBM / praca tułowia) – wzorzec mocniej skręca tułów.',hi:'Skręcasz tułów mocniej niż wzorzec – sprawdź, czy nie „otwierasz” ramion za wcześnie.'},
+ tilt:{lo:'Wzorzec bardziej pochyla tułów (np. sway / pozycje) – ćwicz kontrolowane pochylenia.',hi:'Twój tułów jest bardziej pochylony – trzymaj pion i długą szyję.'},
+ elbow:{lo:'Wyprostuj bardziej ręce – wzorzec kończy ruch rąk pełną linią.',hi:'Ramiona bardziej proste niż u wzorca – w ramie standardowej łokcie powinny być lekko zgięte.'},
+ arms:{lo:'Szersze, dłuższe linie rąk – wzorzec otwiera ramiona szerzej.',hi:'Ramiona szerzej niż wzorzec.'},
+ step:{lo:'Wzorzec stawia większe kroki – dłuższe przejścia ciężaru.',hi:'Twoje kroki są szersze niż u wzorca – mniejsze, kontrolowane kroki.'},
+ rise:{lo:'Mniejszy zakres „rise & fall” niż u wzorca – więcej podnoszenia i opadania.',hi:'Większe podnoszenie i opadanie niż u wzorca.'},
+ hipsway:{lo:'Mniej akcji bioder w bok niż u wzorca – więcej pracy bioder (latin).',hi:'Więcej ruchu bioder w bok niż u wzorca.'}};
+const TH={knee:6,contra:6,tilt:4,elbow:10,arms:.25,step:.06,rise:8,hipsway:8};
+function compare(A,B){const SA=series(A),SB=series(B);const path=dtw(SA,SB);const out=[];
+ for(const m of METRICS){const pa=[],pb=[];for(const[i,j]of path){if(SA[m.k][i]!=null&&SB[m.k][j]!=null){pa.push(SA[m.k][i]);pb.push(SB[m.k][j])}}
+  const a=stat(pa),b=stat(pb);const useR=m.img||m.k==='contra'||m.k==='knee';const va=useR&&m.img?a.rng:a.avg,vb=useR&&m.img?b.rng:b.avg;const diff=vb-va;
+  out.push({m,a,b,va,vb,diff,bad:Math.abs(diff)>TH[m.k],tip:Math.abs(diff)>TH[m.k]?FAMTIP[m.k][diff<0?'lo':'hi']:''})}
+ // tempo: where B is slower/faster
+ let speed='';{const n=path.length;if(n>10){const q=Math.floor(n/4);const parts=[0,1,2,3].map(k=>{const s=path[k*q],e=path[Math.min(n-1,(k+1)*q)];return(e[1]-s[1]+1)/(e[0]-s[0]+1)});const bad=parts.map((r,k)=>r>1.35?`część ${k+1}: wolniej`:r<.74?`część ${k+1}: szybciej`:'').filter(Boolean);if(bad.length)speed='Tempo względem wzorca – '+bad.join(', ')+'.'}}
+ return{rows:out.sort((x,y)=>(y.bad-x.bad)||Math.abs(y.diff/TH[y.m.k])-Math.abs(x.diff/TH[x.m.k])),path,speed,SA,SB}}
+// ---- 3D view ----
+function draw3D(cv,skels,rot){const ctx=cv.getContext('2d');const W=cv.width=cv.clientWidth*devicePixelRatio,H=cv.height=cv.clientHeight*devicePixelRatio;ctx.clearRect(0,0,W,H);
+ const cy=Math.cos(rot.y),sy=Math.sin(rot.y),cx=Math.cos(rot.x),sx=Math.sin(rot.x),S=Math.min(W,H)*.42*rot.z;
+ const P=(p,off)=>{let x=p[0],y=-p[1],z=p[2];const x1=x*cy-z*sy,z1=x*sy+z*cy;const y1=y*cx-z1*sx,z2=y*sx+z1*cx;return[W/2+(x1+off)*S,H*.5-y1*S,z2]};
+ // floor grid
+ ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;for(let g=-2;g<=2;g+=.5){const a=P([g,.9,-2],0),b=P([g,.9,2],0),c=P([-2,.9,g],0),d=P([2,.9,g],0);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.moveTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.stroke()}
+ const segs=[];skels.forEach(({w,col,off})=>{if(!w)return;for(const[a,b]of BONES){const pa=P(w[a],off),pb=P(w[b],off);const left=[11,13,15,23,25,27,29,31].includes(b);segs.push({pa,pb,z:(pa[2]+pb[2])/2,col,left})}
+  const h=P(w[0],off);segs.push({head:h,z:h[2],col})});
+ segs.sort((a,b)=>b.z-a.z);
+ for(const s of segs){if(s.head){ctx.fillStyle=s.col;ctx.beginPath();ctx.arc(s.head[0],s.head[1],7*devicePixelRatio,0,7);ctx.fill();continue}
+  ctx.strokeStyle=s.col;ctx.globalAlpha=s.left?1:.6;ctx.lineWidth=5*devicePixelRatio;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(s.pa[0],s.pa[1]);ctx.lineTo(s.pb[0],s.pb[1]);ctx.stroke();ctx.globalAlpha=1}}
+function draw2D(cv,video,frames,col){const ctx=cv.getContext('2d');cv.width=video.clientWidth;cv.height=video.clientHeight;ctx.clearRect(0,0,cv.width,cv.height);
+ for(const[fr,c]of frames){if(!fr)continue;const n=fr.n;const vw=video.videoWidth,vh=video.videoHeight,cw=cv.width,ch=cv.height;const s=Math.min(cw/vw,ch/vh),ox=(cw-vw*s)/2,oy=(ch-vh*s)/2;const X=p=>[ox+p[0]*vw*s,oy+p[1]*vh*s];
+  ctx.strokeStyle=c;ctx.lineWidth=3;ctx.lineCap='round';for(const[a,b]of BONES){const pa=X(n[a]),pb=X(n[b]);ctx.beginPath();ctx.moveTo(...pa);ctx.lineTo(...pb);ctx.stroke()}}}
+// ---- state & UI ----
+const AN={A:null,B:null,rot:{x:.15,y:.5,z:1},t:0,play:false,overlay:false,cmp:null,busy:''};
+const COLS=['#f0b94d','#7fb3ff'];
+function slotHtml(k){const s=AN[k];const lab=k==='A'?'Wzorzec (profesjonaliści)':'Ja / do porównania';
+ return`<section class="aslot"><div class="sh"><h2><i style="background:${COLS[k==='A'?0:1]}"></i>${lab}</h2>${s?`<button class="btn sm" data-aclear="${k}">✕</button>`:''}</div>
+ ${s?.url?`<div class="avid"><video id="av${k}" src="${s.url}" playsinline muted preload="auto"></video><canvas id="ac${k}"></canvas></div>`:''}
+ ${s?.seq?`<div class="row">${s.seq.tracks.length>1?`<span class="hint">Osoba:</span>${s.seq.tracks.map((_,i)=>`<button class="btn sm ${s.tr===i?'on':''}" data-atr="${k}" data-i="${i}">${i?'prawa':'lewa'} (${i+1})</button>`).join('')}`:''}<span class="hint">${s.name?esc(s.name)+' · ':''}${s.seq.tracks[s.tr]?.frames.filter(Boolean).length||0} klatek</span>${!s.saved?`<button class="btn sm" data-asave="${k}">💾 Zapisz jako wzorzec figury</button>`:'<span class="tag">zapisane</span>'}</div>`
+  :s?.url?`<button class="btn pri" data-arun="${k}" ${AN.busy?'disabled':''}>${AN.busy===k?'Analizuję…':'🦴 Analizuj ruch'}</button><div class="aprog"><i id="ap${k}"></i></div>`
+  :`<label class="adrop" for="af${k}"><b>Wybierz nagranie</b><span>np. nagranie ekranu z YouTube (iPhone: Centrum sterowania → Nagrywanie ekranu) albo Twój film z treningu</span></label><input type="file" id="af${k}" accept="video/*" hidden data-afile="${k}">
+   ${POSES.length?`<select data-aload="${k}"><option value="">…albo wczytaj zapisany szkielet</option>${POSES.map(p=>`<option value="${p.id}">${esc(p.name)}${p.fig?' · '+esc(p.fig.split('|')[1]):''}</option>`).join('')}</select>`:''}`}</section>`}
+const trOf=k=>AN[k]?.seq?.tracks[AN[k].tr||0];
+function renderAnal(){
+ const A=trOf('A'),B=trOf('B');
+ if(A&&B&&!AN.cmp)AN.cmp=compare(A,B);
+ const single=A&&!B?series(A):null;
+ let ins='';
+ if(AN.cmp){const c=AN.cmp;ins=`<section class="scard"><div class="sh"><h2>Co poprawić względem wzorca</h2></div>
+  ${c.rows.filter(r=>r.bad).map(r=>`<div class="ains bad"><b>${r.m.n}</b><span>wzorzec ${fmtM(r.va,r.m)} · Ty ${fmtM(r.vb,r.m)}</span><p>${r.tip}</p></div>`).join('')||'<p class="hint">Bardzo blisko wzorca w mierzonych parametrach 👏</p>'}
+  ${c.speed?`<div class="ains"><b>Tempo</b><p>${c.speed}</p></div>`:''}
+  <details><summary class="hint">Wszystkie parametry</summary><table class="atab"><tr><th></th><th>Wzorzec</th><th>Ty</th></tr>${c.rows.map(r=>`<tr class="${r.bad?'bad':''}"><td>${r.m.n}${r.m.img?' (zakres)':''}</td><td>${fmtM(r.va,r.m)}</td><td>${fmtM(r.vb,r.m)}</td></tr>`).join('')}</table></details>
+  <p class="hint">To analiza geometrii ruchu z jednej kamery (MediaPipe Pose). Najlepiej porównywać tę samą figurę nagraną z podobnego ujęcia, całą sylwetkę w kadrze.</p></section>`}
+ else if(single){ins=`<section class="scard"><div class="sh"><h2>Jak to robią</h2></div><p class="hint" style="margin:0">Charakterystyka ruchu wzorca – wczytaj swoje nagranie po prawej, żeby zobaczyć różnice.</p>
+  <table class="atab"><tr><th></th><th>średnio</th><th>zakres</th></tr>${METRICS.map(m=>{const s=stat(single[m.k]);return`<tr><td>${m.n}</td><td>${m.img?'–':fmtM(s.avg,m)}</td><td>${fmtM(s.min,m)} – ${fmtM(s.max,m)}</td></tr>`}).join('')}</table></section>`}
+ const any=A||B;
+ $('vAnal').innerHTML=`<section class="nhero"><div><h1>Analiza ruchu <small class="tag">beta</small></h1><p class="hint">Model AI rozpoznaje szkielet tancerzy na nagraniu, pokazuje go w 3D i porównuje Twój ruch ze wzorcem. Wszystko liczy się na tym urządzeniu – nagrania nigdzie nie są wysyłane.</p></div></section>
+ <div class="agrid">${slotHtml('A')}${slotHtml('B')}</div>
+ ${any?`<section class="scard a3d"><div class="sh"><h2>Szkielet 3D</h2><div class="row"><button class="btn sm" data-aplay>${AN.play?'⏸ Pauza':'▶ Odtwórz'}</button>${A&&B?`<button class="btn sm ${AN.overlay?'on':''}" data-aover>Nałóż</button>`:''}<button class="btn sm" data-aview="front">Przód</button><button class="btn sm" data-aview="side">Bok</button><button class="btn sm" data-aview="top">Góra</button></div></div>
+  <canvas id="a3d"></canvas><input type="range" id="aT" min="0" max="1000" value="${Math.round(AN.t*1000)}"><p class="hint" style="margin:0">Przeciągnij, by obracać · kółko/szczypanie = zoom. Lewa strona ciała pełnym kolorem.</p>
+  <div class="row"><label class="hint">Wykres:</label><select id="aMet" style="width:auto">${METRICS.map(m=>`<option value="${m.k}" ${AN.met===m.k?'selected':''}>${m.n}</option>`).join('')}</select></div><canvas id="aChart"></canvas></section>`:''}
+ ${ins}`;
+ bindAnal();drawAnalFrame();
+}
+const fmtM=(v,m)=>m.u==='m'?v.toFixed(2)+' m':m.u==='×'?v.toFixed(2)+'×':Math.round(v)+(m.u==='%'?'%':'°');
+function frameAt(k,t){const s=AN[k],tr=trOf(k);if(!tr)return null;const fr=tr.frames;let i=Math.round(t*(fr.length-1));
+ if(k==='B'&&AN.cmp&&trOf('A')){const ia=Math.round(t*(trOf('A').frames.length-1));const p=AN.cmp.path.find(x=>x[0]>=ia);if(p)i=p[1]}
+ for(let d=0;d<6;d++){if(fr[i+d])return fr[i+d];if(fr[i-d])return fr[i-d]}return null}
+function drawAnalFrame(){const cv=$('a3d');if(!cv)return;const fa=frameAt('A',AN.t),fb=frameAt('B',AN.t);const both=fa&&fb;
+ draw3D(cv,[{w:fa?.w,col:COLS[0],off:both&&!AN.overlay?-.55:0},{w:fb?.w,col:COLS[1],off:both&&!AN.overlay?.55:0}],AN.rot);
+ for(const k of['A','B']){const v=$('av'+k),c=$('ac'+k),tr=trOf(k);if(v&&c&&tr&&v.readyState>=1){const fr=frameAt(k,AN.t);if(!AN.play){const tt=(fr?.t)??AN.t*v.duration;if(Math.abs(v.currentTime-tt)>.05)v.currentTime=tt}draw2D(c,v,[[fr,COLS[k==='A'?0:1]]])}}
+ drawChart()}
+function drawChart(){const cv=$('aChart');if(!cv)return;const ctx=cv.getContext('2d');const W=cv.width=cv.clientWidth*devicePixelRatio,H=cv.height=cv.clientHeight*devicePixelRatio;ctx.clearRect(0,0,W,H);
+ const k=AN.met||'knee';const lines=[];const A=trOf('A'),B=trOf('B');
+ if(A)lines.push([series(A)[k],COLS[0],null]);if(B){let s=series(B)[k];if(AN.cmp&&A){const n=A.frames.length;const m=new Array(n).fill(null);for(const[i,j]of AN.cmp.path)m[i]=s[j];s=m}lines.push([s,COLS[1]])}
+ const all=lines.flatMap(l=>l[0].filter(x=>x!=null));if(!all.length)return;let lo=Math.min(...all),hi=Math.max(...all);if(hi-lo<1e-6)hi=lo+1;
+ for(const[s,c]of lines){ctx.strokeStyle=c;ctx.lineWidth=2*devicePixelRatio;ctx.beginPath();let st=false;s.forEach((v,i)=>{if(v==null){st=false;return}const x=i/(s.length-1||1)*W,y=H-8-(v-lo)/(hi-lo)*(H-16);st?ctx.lineTo(x,y):ctx.moveTo(x,y);st=true});ctx.stroke()}
+ ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1;const x=AN.t*W;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.5)';ctx.font=`${11*devicePixelRatio}px Inter,sans-serif`;const m=METRICS.find(x=>x.k===k);ctx.fillText(fmtM(hi,m),4,12*devicePixelRatio);ctx.fillText(fmtM(lo,m),4,H-4)}
+let aRaf=0,aLast=0;
+function animLoop(ts){if(!AN.play){aRaf=0;return}const A=trOf('A')||trOf('B');const dur=A?A.frames.length/(AN.A?.seq?.fps||AN.B?.seq?.fps||12):4;
+ if(aLast)AN.t=(AN.t+(ts-aLast)/1000/dur)%1;aLast=ts;const r=$('aT');if(r)r.value=Math.round(AN.t*1000);
+ for(const k of['A','B']){const v=$('av'+k),fr=frameAt(k,AN.t);if(v&&fr&&Math.abs(v.currentTime-fr.t)>.25)v.currentTime=fr.t}
+ drawAnalFrame();aRaf=requestAnimationFrame(animLoop)}
+function bindAnal(){const cv=$('a3d');if(cv){let drag=null;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;AN.rot.y+=(e.clientX-drag[0])/150;AN.rot.x=Math.max(-1.4,Math.min(1.4,AN.rot.x+(e.clientY-drag[1])/150));drag=[e.clientX,e.clientY];drawAnalFrame()};cv.onpointerup=()=>drag=null;
+  cv.onwheel=e=>{e.preventDefault();AN.rot.z=Math.max(.4,Math.min(3,AN.rot.z*(e.deltaY<0?1.1:.9)));drawAnalFrame()}}
+ const r=$('aT');if(r)r.oninput=()=>{AN.t=r.value/1000;drawAnalFrame()};
+ const m=$('aMet');if(m)m.onchange=()=>{AN.met=m.value;drawChart()};
+ for(const k of['A','B']){const v=$('av'+k);if(v)v.onloadeddata=()=>drawAnalFrame()}}
+document.addEventListener('change',async e=>{const d=e.target.dataset;
+ if(d.afile){const f=e.target.files[0];if(!f)return;AN[d.afile]={url:URL.createObjectURL(f),name:f.name.replace(/\.[^.]+$/,''),tr:0};AN.cmp=null;renderAnal()}
+ if(d.aload){const p=POSES.find(x=>x.id===e.target.value);if(p){AN[d.aload]={seq:p.seq,name:p.name,tr:0,saved:true};AN.cmp=null;renderAnal()}}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-apdel],[data-arun],[data-aclear],[data-atr],[data-aplay],[data-aover],[data-aview],[data-asave],[data-apose]');if(!b)return;const d=b.dataset;
+ if(d.apdel){if(!confirm('Usunąć zapisany wzorzec 3D?'))return;await idbDel(d.apdel);POSES=POSES.filter(p=>p.id!==d.apdel);renderFig();return}
+ if(d.arun){const k=d.arun,v=$('av'+k);if(!v)return;AN.busy=k;renderAnal();const v2=$('av'+k);
+  try{if(v2.readyState<1)await new Promise(r=>v2.onloadedmetadata=r);toast('Wczytuję model AI…');const seq=await analyzeVideo(v2,p=>{const x=$('ap'+k);if(x)x.style.width=(p*100)+'%'});
+   if(!seq.tracks.length)toast('Nie znalazłem sylwetki – użyj nagrania, na którym widać całe ciało');else{AN[k].seq=seq;AN[k].tr=0;AN.cmp=null}}
+  catch(err){console.error(err);toast('Nie udało się uruchomić analizy: '+(err.message||err))}
+  AN.busy='';renderAnal()}
+ else if(d.aclear){const s=AN[d.aclear];if(s?.url)URL.revokeObjectURL(s.url);AN[d.aclear]=null;AN.cmp=null;renderAnal()}
+ else if(d.atr){AN[d.atr].tr=+d.i;AN.cmp=null;renderAnal()}
+ else if('aplay'in d){AN.play=!AN.play;aLast=0;if(AN.play&&!aRaf)aRaf=requestAnimationFrame(animLoop);b.textContent=AN.play?'⏸ Pauza':'▶ Odtwórz'}
+ else if('aover'in d){AN.overlay=!AN.overlay;b.classList.toggle('on',AN.overlay);drawAnalFrame()}
+ else if(d.aview){AN.rot={...AN.rot,...{front:{x:.1,y:0},side:{x:.1,y:Math.PI/2},top:{x:1.35,y:0}}[d.aview]};drawAnalFrame()}
+ else if(d.asave){const k=d.asave,s=AN[k];const tr=trOf(k);if(!tr)return;
+  const q=prompt('Nazwa wzorca (np. „Rumba – Alemana, pro”). Figurę wybierzesz dalej.',s.name||'');if(q===null)return;
+  const fq=prompt('Figura PTT (wpisz fragment nazwy, np. „alemana”, albo zostaw puste):','');let fig=null;
+  if(fq){const c=FIGS.filter(f=>f.n.toLowerCase().includes(fq.toLowerCase()));if(c.length===1)fig=c[0].k;else if(c.length){const pick=prompt('Pasuje kilka figur – wpisz numer:\n'+c.slice(0,15).map((f,i)=>`${i+1}. ${DANCES[f.d][0]}: ${f.n}`).join('\n'),'1');const f=c[+pick-1];if(f)fig=f.k}}
+  const rec={id:uid(),name:q||s.name||'Wzorzec',fig,created:Date.now(),seq:{fps:s.seq.fps,dur:s.seq.dur,tracks:[tr]}};await idbPut(rec);POSES.push(rec);s.saved=true;renderAnal();toast(fig?'Zapisano przy figurze '+fig.split('|')[1]:'Zapisano')}
+ else if(d.apose){const p=POSES.find(x=>x.id===d.apose);if(!p)return;AN.A={seq:p.seq,name:p.name,tr:0,saved:true};AN.B=null;AN.cmp=null;location.hash='#analiza'}
+});
+
 /* ---- views ---- */
 function route(){
  if(location.hash.startsWith('#pair=')){try{const c=JSON.parse(b64d(decodeURIComponent(location.hash.slice(6))));history.replaceState(null,'',location.pathname);connect(c.repo,c.token).catch(e=>toast(e.message))}catch(e){toast('Nieprawidłowy link parujący')}}
  if($('detDlg').open)$('detDlg').close();
- const v={'#biblioteka':'lib','#figury':'fig','#plan':'plan','#notatki':'notes'}[location.hash]||'start';
- for(const c of['start','lib','fig','plan','notes'])document.body.classList.toggle(c,v===c);
- $('vLib').hidden=v!=='lib';$('vFig').hidden=v!=='fig';$('vPlan').hidden=v!=='plan';$('vStart').hidden=v!=='start';$('vNotes').hidden=v!=='notes';
- if(v==='start')renderStart();if(v==='notes')renderNotes();
+ const v={'#biblioteka':'lib','#figury':'fig','#plan':'plan','#notatki':'notes','#analiza':'anal'}[location.hash]||'start';
+ if(v!=='anal')AN.play=false;
+ for(const c of['start','lib','fig','plan','notes','anal'])document.body.classList.toggle(c,v===c);
+ $('vLib').hidden=v!=='lib';$('vFig').hidden=v!=='fig';$('vPlan').hidden=v!=='plan';$('vStart').hidden=v!=='start';$('vNotes').hidden=v!=='notes';$('vAnal').hidden=v!=='anal';
+ if(v==='start')renderStart();if(v==='notes')renderNotes();if(v==='anal')renderAnal();
  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.view===v));
  if(v==='fig')renderFig();if(v==='plan')renderPlan();
 }
