@@ -449,6 +449,19 @@ i.n{background:#c58cff}
  .sgrp{display:grid;grid-template-columns:1fr 1fr}.sitem{grid-template-areas:"n" "c" "d";grid-template-columns:1fr}.sitem i{align-self:start}}
 @media(max-width:700px){.nidc .chip{font-size:11px;min-height:24px;padding:1px 7px}.nirow>input{margin-top:10px}.spane{padding:12px;margin:0 -4px}.sphd h2{font-size:24px}.nirow{padding:8px}}
 
+/* theater: wide player + details column (falls back to stacked on narrow screens) */
+#detDlg.th{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;flex-direction:column}
+#detDlg.th[open]{display:flex}
+#detDlg.th .mhead{padding:8px 18px}
+#detDlg.th .mbody{flex:1;max-height:none;padding:0;overflow:hidden;display:flex}
+#detDlg.th .det{flex:1;grid-template-columns:minmax(0,1fr) 380px;gap:0;min-height:0}
+#detDlg.th .det>div:first-child{padding:14px 18px;overflow:auto;background:#000}
+#detDlg.th .player{width:min(100%,calc((100dvh - 150px)*16/9));margin:0 auto;border-radius:8px}
+#detDlg.th .ctl{width:min(100%,calc((100dvh - 150px)*16/9));margin:10px auto 0}
+#detDlg.th #panel{overflow:auto;padding:6px 18px 24px;border-left:1px solid var(--line)}
+@media(max-width:1100px) and (min-width:701px){#detDlg.th .mbody{overflow:auto;display:block}#detDlg.th .det{grid-template-columns:1fr}#detDlg.th .player{width:min(100%,calc((100dvh - 230px)*16/9))}#detDlg.th #panel{border:0;max-width:900px;margin:0 auto;width:100%}}
+@media(max-width:700px){.thbtn{display:none}#detDlg.th .mbody{display:block;overflow:auto;padding:0 12px 20px}#detDlg.th .det{grid-template-columns:1fr}#detDlg.th .det>div:first-child{background:var(--bg2);padding:0 0 6px;margin:0 -12px;position:sticky;top:0;z-index:2}#detDlg.th .player{width:100%;border-radius:0}#detDlg.th .ctl{width:auto;margin:6px 0 0;padding:0 10px}#detDlg.th #panel{border:0;padding:0}}
+
 /* figures birds-eye */
 .famgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
 .famh{font-size:26px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
@@ -1576,7 +1589,7 @@ async function mountPlayer(id,start=0){
  stopPlayer();$('playerBox').innerHTML='<div id="yt"></div>';
  const fb=`<div class="fallback"><div>Nie mogę odtworzyć filmu tutaj.<br>${location.protocol==='file:'?'Otwórz aplikację przez adres http(s) (patrz instrukcja) — YouTube nie działa z pliku lokalnego.<br>':''}<a href="https://www.youtube.com/watch?v=${esc(id)}&t=${Math.floor(start)}s" target="_blank" rel="noopener">Otwórz na YouTube ↗</a></div></div>`;
  try{await ytReady()}catch(e){$('playerBox').innerHTML=fb;return}
- player=new YT.Player('yt',{videoId:id,playerVars:{start:Math.floor(start),rel:0,playsinline:1,modestbranding:1},events:{onReady:e=>{e.target.setPlaybackRate(rate)},onError:()=>{$('playerBox').innerHTML=fb;player=null}}});
+ player=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:{start:Math.floor(start),rel:0,playsinline:1,modestbranding:1},events:{onReady:e=>{e.target.setPlaybackRate(rate)},onError:()=>{$('playerBox').innerHTML=fb;player=null}}});
  tick=setInterval(()=>{if(!player?.getCurrentTime)return;const t=player.getCurrentTime();if(loop&&(t>=loop[1]||t<loop[0]-1))player.seekTo(loop[0],true);const n=$('nowT');if(n)n.textContent=fmt(t)},250);
 }
 function stopPlayer(){clearInterval(tick);loop=null;try{player?.destroy()}catch(e){}player=null}
@@ -1587,6 +1600,7 @@ function renderCtl(){
  $('ctl').innerHTML=`<span>Tempo</span>${[.25,.5,.75,1].map(r=>`<button class="btn sm ${rate===r?'on':''}" data-rate="${r}">${r===1?'1×':r+'×'}</button>`).join('')}
   <button class="btn sm ${$('playerBox').classList.contains('mirror')?'on':''}" data-mirror title="Odbicie lustrzane – łatwiej powtarzać kroki">⇋ Lustro</button>
   <button class="btn sm" data-back>−5 s</button>
+  <button class="btn sm thbtn ${$('detDlg').classList.contains('th')?'on':''}" data-theater title="Tryb kinowy – szeroki film, szczegóły pod spodem">▭ Kinowy</button>
   ${loop?`<button class="btn sm on" data-unloop>Pętla ${fmt(loop[0])}–${fmt(loop[1])} ✕</button>`:''}
   <span style="margin-left:auto">⏱ <b id="nowT">0:00</b></span>`;
 }
@@ -1657,6 +1671,7 @@ document.addEventListener('click',e=>{
  if(!cur)return;const o=cur.o;
  if(d.tab){tab=d.tab;renderDet();return}
  if(d.rate){rate=+d.rate;player?.setPlaybackRate?.(rate);renderCtl();return}
+ if('theater'in d){const on=!$('detDlg').classList.contains('th');$('detDlg').classList.toggle('th',on);localStorage.setItem(KEY+'.th',on?'1':'');renderCtl();return}
  if('mirror'in d){$('playerBox').classList.toggle('mirror');renderCtl();return}
  if('back'in d){seek(Math.max(0,now()-5));return}
  if('unloop'in d){loop=null;renderCtl();return}
@@ -1692,6 +1707,7 @@ document.addEventListener('submit',e=>{
  if(e.target.id!=='cForm')return;e.preventDefault();const txt=$('cText').value.trim();if(!txt)return;
  cur.o.comments.push({id:uid(),text:txt,t:$('cTime').checked&&player?Math.floor(now()):null,at:Date.now()});save();renderDet();render();
 });
+$('detDlg').classList.toggle('th',localStorage.getItem(KEY+'.th')==='1');
 $('detDlg').addEventListener('close',()=>{stopPlayer();cur=null;$('playerBox').classList.remove('mirror')});
 $('list').addEventListener('click',e=>{});
 $('q').addEventListener('input',e=>{F.q=e.target.value;if(!document.body.classList.contains('lib'))location.hash='#biblioteka';render()});
