@@ -1608,7 +1608,7 @@ let player=null,loop=null,ytApi=null,rate=1,tick=null;
 const ytReady=()=>ytApi||(ytApi=new Promise((res,rej)=>{if(window.YT&&YT.Player)return res();window.onYouTubeIframeAPIReady=res;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=rej;document.head.append(s);setTimeout(()=>rej('timeout'),12000)}));
 async function mountPlayer(id,start=0){
  stopPlayer();$('playerBox').innerHTML='<div id="yt"></div>';
- const fb=`<div class="fallback"><div>Nie mogę odtworzyć filmu tutaj.<br>${location.protocol==='file:'?'Otwórz aplikację przez adres http(s) (patrz instrukcja) — YouTube nie działa z pliku lokalnego.<br>':''}<a href="https://www.youtube.com/watch?v=${esc(id)}&t=${Math.floor(start)}s" target="_blank" rel="noopener">Otwórz na YouTube ↗</a></div></div>`;
+ const fb=`<div class="fallback"><div>Nie mogę odtworzyć filmu tutaj.<br>${location.protocol==='file:'?'Otwórz aplikację przez adres http(s) (patrz instrukcja) — YouTube nie działa z pliku lokalnego.<br>':''}<a href="https://www.youtube.com/watch?v=${esc(id)}&t=${Math.floor(start)}s" target="_blank" rel="noopener">Otwórz na YouTube ↗</a> · <a href="https://skipcut.com/?v=${esc(id)}&autoplay=1" target="_blank" rel="noopener">bez reklam (SkipCut) ↗</a></div></div>`;
  try{await ytReady()}catch(e){$('playerBox').innerHTML=fb;return}
  player=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:{start:Math.floor(start),rel:0,playsinline:1,modestbranding:1},events:{onReady:e=>{e.target.setPlaybackRate(rate)},onError:()=>{$('playerBox').innerHTML=fb;player=null}}});
  tick=setInterval(()=>{if(!player?.getCurrentTime)return;const t=player.getCurrentTime();if(loop&&(t>=loop[1]||t<loop[0]-1))player.seekTo(loop[0],true);const n=$('nowT');if(n)n.textContent=fmt(t)},250);
@@ -1623,6 +1623,7 @@ function renderCtl(){
   <button class="btn sm" data-back>−5 s</button>
   <button class="btn sm thbtn ${$('detDlg').classList.contains('th')?'on':''}" data-theater title="Tryb kinowy – szeroki film, szczegóły pod spodem">▭ Kinowy</button>
   ${loop?`<button class="btn sm on" data-unloop>Pętla ${fmt(loop[0])}–${fmt(loop[1])} ✕</button>`:''}
+  ${cur?`<a class="btn sm" href="https://skipcut.com/?v=${esc(itemOf(cur.o).ytId)}&autoplay=1" target="_blank" rel="noopener" title="Otwórz ten film w SkipCut (bez reklam YouTube) w nowej karcie">⏵ Bez reklam ↗</a>`:''}
   <span style="margin-left:auto">⏱ <b id="nowT">0:00</b></span>`;
 }
 
