@@ -499,6 +499,7 @@ i.n{background:#c58cff}
 .amorph{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin:4px 0}.amorph input{flex:1}
 .aaitext{background:var(--bg2);border-radius:12px;padding:6px 14px;margin-top:10px;font-size:14.5px;line-height:1.5}.aaitext ul{padding-left:20px}
 .scard+.scard{margin-top:16px}
+.implog{background:var(--bg2);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
 .ains b{display:block}.ains span{color:var(--mute);font-size:13px}.ains p{margin:4px 0 0;font-size:14px}
 .atab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.atab td,.atab th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.atab th{color:var(--mute);font-weight:500}.atab tr.bad td{color:var(--gold)}
 @media(max-width:800px){.agrid{grid-template-columns:1fr}}
@@ -668,9 +669,12 @@ i.n{background:#c58cff}
   <h3 style="margin-top:24px">Notatki z Apple Notes</h3>
   <p class="hint">Wklej notatki – podzielę je na wpisy i przypiszę do stylów (z podglądem przed zapisem).</p>
   <div class="row"><button class="btn" data-nimp data-close>⇪ Importuj notatki</button><button class="btn" data-resimp data-close>🏆 Wczytaj wyniki turnieju</button></div>
-  <h3 style="margin-top:24px">Kopia zapasowa</h3>
-  <p class="hint">Plik kopii możesz trzymać w iCloud Drive (na iPhonie: Pobierz → Zachowaj w Plikach). Wczytanie kopii łączy dane, niczego nie kasuje.</p>
-  <div class="row"><button class="btn" id="expBtn">Pobierz kopię (.json)</button><button class="btn" id="copyBtn">Kopiuj do schowka</button><label class="btn" for="impFile">Wczytaj kopię…</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+  <h3 style="margin-top:24px">Eksport i import danych</h3>
+  <p class="hint">Eksport pobiera <b>wszystko</b> w jednym pliku .zip, ułożone w katalogi: biblioteka (CSV, lista wg stylu, zakładki do przeglądarki), figury, plan (CSV + kalendarz .ics), notatki (Markdown wg stylu), wyniki, wzorce 3D i pełną kopię do przywrócenia. Plik możesz trzymać w iCloud Drive (iPhone: Pobierz → Zachowaj w Plikach).</p>
+  <div class="row"><button class="btn pri" id="expAll">⇩ Eksportuj wszystko (.zip)</button><label class="btn" for="impFile">⇧ Importuj…</label><input type="file" id="impFile" accept=".zip,.json,.csv,.tsv,.txt,.html,.htm,application/zip,application/json,text/csv,text/plain,text/html" multiple hidden></div>
+  <p class="hint" style="margin-top:6px">Import przyjmuje: eksport .zip, kopię .json, tabelę filmów .csv (kolumna z linkiem, opcjonalnie tytuł/style/instruktorzy) albo dowolny plik .txt/.html z linkami do YouTube. Import łączy dane – niczego nie kasuje. Można wybrać kilka plików naraz.</p>
+  <div id="impLog" class="implog" hidden></div>
+  <div class="row"><button class="btn sm" id="expBtn">Sama kopia (.json)</button><button class="btn sm" id="copyBtn">Kopiuj kopię do schowka</button></div>
   <h3 style="margin-top:24px">Porządki w bibliotece</h3>
   <p class="hint">Przejrzę zaimportowane filmy i zaproponuję usunięcie tych, które nie są związane z tańcem. Usunięte filmy nie wrócą przy kolejnym imporcie zakładek.</p>
   <div class="row"><button class="btn pri" id="cleanBtn">Znajdź filmy niezwiązane z tańcem</button></div>
@@ -1811,12 +1815,136 @@ $('addForm').onsubmit=e=>{
 /* Safari bookmarks */
 function addVideoQuiet(id,o){if(db.videos.some(v=>v.ytId===id))return null;const v=norm({id:uid(),ytId:id,url:'https://www.youtube.com/watch?v='+id,title:o.title||'',added:Date.now(),collections:o.collections||[]});db.videos.unshift(v);return v}
 
+/* ---- full export (ZIP, catalogued) & mass import ---- */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function makeZip(files){// files: [[path, string|Uint8Array]] -> Blob (stored, UTF-8 names)
+ const enc=new TextEncoder(),parts=[],cen=[];let off=0;const d=new Date();
+ const dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF,dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF;
+ for(const[p,c]of files){const name=enc.encode(p),data=typeof c==='string'?enc.encode(c):c,crc=crc32(data);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+  parts.push(h.buffer,name,data);
+  const c2=new DataView(new ArrayBuffer(46));c2.setUint32(0,0x02014b50,true);c2.setUint16(4,20,true);c2.setUint16(6,20,true);c2.setUint16(8,0x0800,true);c2.setUint16(12,dt,true);c2.setUint16(14,dd,true);c2.setUint32(16,crc,true);c2.setUint32(20,data.length,true);c2.setUint32(24,data.length,true);c2.setUint16(28,name.length,true);c2.setUint32(42,off,true);
+  cen.push(c2.buffer,name);off+=30+name.length+data.length}
+ const cs=cen.reduce((s,x)=>s+(x.byteLength??x.length),0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
+async function readZip(buf){// -> Map(path -> Uint8Array); supports stored and deflate
+ const u=new Uint8Array(buf),v=new DataView(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('To nie jest plik ZIP');const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const out=new Map;const dec=new TextDecoder();
+ for(let k=0;k<n;k++){if(v.getUint32(p,true)!==0x02014b50)break;const meth=v.getUint16(p+10,true),csz=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+  const name=dec.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;if(name.endsWith('/'))continue;
+  const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);const raw=u.subarray(ds,ds+csz);
+  if(meth===0)out.set(name,raw);else if(meth===8){if(!window.DecompressionStream)throw new Error('Ta przeglądarka nie rozpakuje skompresowanego ZIP');const s=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));out.set(name,new Uint8Array(await new Response(s).arrayBuffer()))}}
+ return out}
+const csvQ=v=>{v=v==null?'':String(v);return/[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCsv=(head,rows)=>'\uFEFF'+[head,...rows].map(r=>r.map(csvQ).join(';')).join('\r\n')+'\r\n';
+function parseCsv(t){t=t.replace(/^\uFEFF/,'');const first=t.split(/\r?\n/)[0]||'';const sep=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?';':(first.includes('\t')?'\t':',');
+ const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c;continue}
+  if(c==='"')q=true;else if(c===sep){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
+ if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(y=>y.trim()))}
+const safeN=s=>String(s||'bez-nazwy').normalize('NFC').replace(/[\\/:*?"<>|\n\r\t]+/g,'-').replace(/\s+/g,' ').trim().slice(0,80);
+const isoD=ts=>ts?new Date(ts).toISOString().slice(0,10):'';
+const ytU=(id,t)=>`https://www.youtube.com/watch?v=${id}${t?'&t='+Math.floor(t)+'s':''}`;
+const icsEsc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+const icsFold=l=>{const out=[];let s=l;while(new TextEncoder().encode(s).length>73){let k=73;while(new TextEncoder().encode(s.slice(0,k)).length>73)k--;out.push(s.slice(0,k));s=' '+s.slice(k)}out.push(s);return out.join('\r\n')};
+function buildIcs(events,name){const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tancoteka//PL','CALSCALE:GREGORIAN','X-WR-CALNAME:'+icsEsc(name)];
+ for(const e of events){const d=e.date.replace(/-/g,'');L.push('BEGIN:VEVENT','UID:'+e.uid+'@tancoteka','DTSTAMP:'+st);
+  if(e.time&&/^\d{1,2}:\d{2}/.test(e.time)){const[h,m]=e.time.split(':');const s=new Date(+e.date.slice(0,4),+e.date.slice(5,7)-1,+e.date.slice(8,10),+h,+m);const en=new Date(s.getTime()+(e.dur||60)*60000);const f=x=>`${x.getFullYear()}${String(x.getMonth()+1).padStart(2,'0')}${String(x.getDate()).padStart(2,'0')}T${String(x.getHours()).padStart(2,'0')}${String(x.getMinutes()).padStart(2,'0')}00`;L.push('DTSTART:'+f(s),'DTEND:'+f(en))}
+  else{const n=new Date(+e.date.slice(0,4),+e.date.slice(5,7)-1,+e.date.slice(8,10)+1);L.push('DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+dS(n).replace(/-/g,''))}
+  L.push('SUMMARY:'+icsEsc(e.title));if(e.loc)L.push('LOCATION:'+icsEsc(e.loc));if(e.desc)L.push('DESCRIPTION:'+icsEsc(e.desc));L.push('END:VEVENT')}
+ L.push('END:VCALENDAR');return L.map(icsFold).join('\r\n')+'\r\n'}
+const dn=c=>c==='GEN'?'Ogólne':DANCES[c]?.[0]||c;
+async function buildExport(){const F=[];const now=new Date();const stamp=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+ const vids=db.videos.slice().sort((a,b)=>(a.title||'').localeCompare(b.title||'','pl'));const items=allItems();
+ // --- biblioteka
+ const cm=o=>(o.comments||[]).map(c=>(c.t!=null?fmt(c.t)+' ':'')+c.text).join(' | ');
+ F.push(['biblioteka/filmy.csv',toCsv(['tytul','link','style','instruktorzy','kolekcje','ulubiony','dodano','ostatnio_ogladany','opis','komentarze','youtube_id'],vids.map(v=>[itemOf(v).title,ytU(v.ytId),v.styles.join(', '),v.instructors.join(', '),v.collections.join(', '),v.fav?'tak':'',isoD(v.added),isoD(v.seen),v.desc,cm(v),v.ytId]))]);
+ F.push(['biblioteka/wycinki.csv',toCsv(['tytul','film','link_od_momentu','od','do','style','kolekcje','ulubiony','opis','komentarze'],db.clips.filter(c=>V(c.videoId)).map(c=>{const it=itemOf(c);return[it.title,it.v.title||it.v.origTitle||'',ytU(it.ytId,c.start),fmt(c.start),fmt(c.end),(it.styles||[]).join(', '),(c.collections||[]).join(', '),c.fav?'tak':'',c.desc,cm(c)]}))]);
+ const byS=new Map;for(const it of items){const ss=it.styles?.length?it.styles:['Bez stylu'];for(const s of ss){if(!byS.has(s))byS.set(s,[]);byS.get(s).push(it)}}
+ const sOrd=[...Object.keys(STYLE2D),...[...byS.keys()].filter(s=>!STYLE2D[s]).sort()].filter(s=>byS.has(s));
+ F.push(['biblioteka/filmy-wg-stylu.md',`# Biblioteka – filmy według stylu\n\nEksport z Tańcoteki, ${stamp}. ${db.videos.length} filmów, ${db.clips.length} wycinków.\n\n`+sOrd.map(s=>`## ${s} (${byS.get(s).length})\n\n`+byS.get(s).map(it=>`- [${it.title.replace(/[\[\]]/g,'')}](${ytU(it.ytId,it.type==='clip'?it.o.start:0)})${it.type==='clip'?` ✂ ${fmt(it.o.start)}–${fmt(it.o.end)}`:''}${it.fav?' ★':''}${it.instructors?.length?` · ${it.instructors.join(', ')}`:''}${it.desc?`\n  ${it.desc.replace(/\n/g,' ')}`:''}`).join('\n')).join('\n\n')+'\n']);
+ const he=s=>esc(s);
+ F.push(['biblioteka/zakladki.html',`<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Tańcoteka</TITLE>\n<H1>Tańcoteka</H1>\n<DL><p>\n<DT><H3>Tańcoteka ${stamp}</H3>\n<DL><p>\n`+sOrd.map(s=>`<DT><H3>${he(s)}</H3>\n<DL><p>\n`+byS.get(s).map(it=>`<DT><A HREF="${he(ytU(it.ytId,it.type==='clip'?it.o.start:0))}" ADD_DATE="${Math.floor((it.added||Date.now())/1000)}">${he(it.title)}</A>`).join('\n')+'\n</DL><p>').join('\n')+'\n</DL><p>\n</DL><p>\n']);
+ // --- figury
+ const figRows=[];let figMd=`# Figury PTT\n\nKlasa: ${db.cls||'D'} · stan z ${stamp}\n`;
+ for(const d of ORDER){const l=FIGS.filter(f=>f.d===d);if(!l.length)continue;figMd+=`\n## ${DANCES[d][0]}\n\n`;
+  for(const f of l){const x=fs(f.k);const tries=(x.tries||[]).map(t=>`${t.d}:${t.sc}`).join(', ');const mats=(x.mat||[]).map(m=>{const[t,id]=m.split(':');const o=t==='clip'?C(id):V(id);return o?itemOf(o).title:''}).filter(Boolean);
+   figRows.push([DANCES[d][0],f.n,f.src,STN[x.s||0],x.notes||'',mats.join(' | '),tries,practiced(f.k).length]);
+   figMd+=`- ${['○','◔','◑','●'][x.s||0]} **${f.n}** – ${STN[x.s||0]}${x.notes?`\n  ${x.notes.replace(/\n/g,'\n  ')}`:''}${mats.length?`\n  Materiały: ${mats.join('; ')}`:''}\n`}}
+ F.push(['figury/figury.csv',toCsv(['taniec','figura','klasa_zrodlo','status','notatki','materialy','proby_analizy','treningi'],figRows)]);F.push(['figury/figury.md',figMd]);
+ // --- plan
+ const ses=db.sessions.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));const fN=k=>FIGS.find(f=>f.k===k)?.n||k.split('|')[1]||k;
+ F.push(['plan/treningi.csv',toCsv(['data','godzina','czas_min','typ','z_kim','tance','figury','cel','odbyty','ocena','notatki'],ses.map(s=>[s.date,s.time,s.dur,s.type,s.who,(s.dances||[]).map(dn).join(', '),(s.figs||[]).map(fN).join(', '),s.goal,s.done?'tak':'nie',s.rate||'',s.notes]))]);
+ F.push(['plan/treningi.ics',buildIcs(ses.map(s=>({uid:s.id,date:s.date,time:s.time,dur:+s.dur||60,title:`${s.type||'Trening'}${s.dances?.length?' – '+s.dances.map(dn).join(', '):''}`,desc:[s.who&&'Z: '+s.who,s.goal&&'Cel: '+s.goal,s.figs?.length&&'Figury: '+s.figs.map(fN).join(', '),s.notes].filter(Boolean).join('\n')})),'Tańcoteka – treningi')]);
+ const tours=(typeof TOURS!=='undefined'?TOURS:[]).filter(t=>t.date>=todayS());
+ F.push(['plan/turnieje-nadchodzace.csv',toCsv(['data','nr','nazwa','miejsce','organizator'],tours.map(t=>[t.date,t.num,t.name,t.place,t.org]))]);
+ F.push(['plan/turnieje-nadchodzace.ics',buildIcs(tours.map(t=>({uid:'ptt-'+t.num,date:t.date,title:'🏆 '+t.name,loc:t.place,desc:t.org?'Organizator: '+t.org:''})),'Turnieje PTT')]);
+ // --- notatki
+ const notes=db.notes.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const nMd=n=>`### ${n.date?n.date+' · ':''}${n.title||'(bez tytułu)'}${n.pin?' 📌':''}\n\n${n.body&&n.body!==n.title?n.body+'\n\n':''}${[(n.tags||[]).length?'Tagi: '+n.tags.join(', '):'',(n.figs||[]).length?'Figury: '+n.figs.map(fN).join(', '):''].filter(Boolean).join(' · ')}${(n.tags||[]).length||(n.figs||[]).length?'\n\n':''}`;
+ for(const c of['GEN',...ORDER]){const l=notes.filter(n=>c==='GEN'?!(n.dances||[]).length:(n.dances||[]).includes(c));if(!l.length)continue;const z=l.filter(n=>n.kind==='zas'),w=l.filter(n=>n.kind!=='zas');
+  F.push([`notatki/${String(ORDER.indexOf(c)+1).padStart(2,'0')} ${safeN(dn(c))}.md`,`# ${dn(c)}\n\n`+(z.length?`## Zasady i stałe notatki\n\n${z.map(nMd).join('')}`:'')+(w.length?`## Wpisy\n\n${w.map(nMd).join('')}`:'')])}
+ F.push(['notatki/dziennik.md',`# Dziennik treningowy\n\n`+notes.filter(n=>n.kind!=='zas').map(n=>nMd(n).replace('### ',`### [${(n.dances||[]).map(dn).join(', ')||'Ogólne'}] `)).join('')]);
+ F.push(['notatki/notatki.csv',toCsv(['data','rodzaj','tytul','tresc','style','tagi','figury','przypiete'],notes.map(n=>[n.date,n.kind==='zas'?'zasada':'wpis',n.title,n.body,(n.dances||[]).map(dn).join(', '),(n.tags||[]).join(', '),(n.figs||[]).map(fN).join(', '),n.pin?'tak':'']))]);
+ // --- wyniki
+ const R=(db.results||[]).slice().sort((a,b)=>resDate(a).localeCompare(resDate(b)));
+ F.push(['wyniki/wyniki.csv',toCsv(['data','turniej','miejscowosc','kategoria','nr','miejsce','liczba_par','ostatnia_runda','para','klub'],R.map(x=>[resDate(x)||x.date,x.tour,x.place,x.cat,x.nr,x.rank,x.n,x.lastRound,(x.names||[]).join(' & '),x.club]))]);
+ F.push(['wyniki/wyniki.md',`# Moje wyniki turniejowe\n\n`+R.map(x=>`## ${x.tour} – ${x.cat}\n\n${x.date}${x.place?', '+x.place:''} · **${x.rank}. miejsce** z ${x.n}${x.lastRound?' · '+x.lastRound:''}\n\n`+x.rounds.map(r=>{const J=r.judges?r.judges.split(''):[];if(r.summary)return`### ${r.name}\n\n| ${r.dances.map(d=>RES_DN[d]||d).join(' | ')} | Suma | Miejsce |\n|${r.dances.map(()=>'---').join('|')}|---|---|\n| ${r.cells.map(c=>c.val).join(' | ')} | ${r.sum} | ${r.place} |\n`;
+  return`### ${r.name}\n\n| Taniec | ${J.join(' | ')} | ${r.final?'Miejsce':'Krzyżyki'} |\n|---|${J.map(()=>'---').join('|')}|---|\n`+r.dances.map((d,i)=>{const c=r.cells[i]||{marks:'',val:''};return`| ${RES_DN[d]||d} | ${J.map((_,k)=>{const v=(c.marks[k]||' ').trim();return r.final?v:(v?'X':'')}).join(' | ')} | ${c.val} |`}).join('\n')+`\n\n${r.final?'Suma miejsc':'Razem krzyżyków'}: ${r.sum}${r.place?` · miejsce w rundzie: ${r.place}`:''}\n`}).join('\n')+(Object.keys(x.judges||{}).length?`\nSędziowie: ${Object.entries(x.judges).map(([j,n])=>j+' – '+n).join(', ')}\n`:'')).join('\n')]);
+ // --- analiza (szkielety 3D, lokalne)
+ let poses=[];try{poses=await idbAll()}catch(e){}
+ F.push(['analiza/wzorce-3d.csv',toCsv(['plik','nazwa','figura','utworzono','klatki','fps'],poses.map(p=>[`wzorce-3d/${safeN(p.name)}-${p.id}.json`,p.name,p.fig?fN(p.fig):'',isoD(p.created),p.seq?.tracks?.[0]?.frames?.length||0,p.seq?.fps]))]);
+ for(const p of poses)F.push([`analiza/wzorce-3d/${safeN(p.name)}-${p.id}.json`,JSON.stringify({app:'tancoteka-pose',v:1,...p})]);
+ // --- full backup + readme
+ F.push(['tancoteka-kopia.json',backup()]);
+ const cnt=`${db.videos.length} filmów, ${db.clips.length} wycinków, ${db.sessions.length} treningów, ${db.notes.length} notatek, ${Object.keys(db.figs).length} figur z postępem, ${R.length} wyników, ${poses.length} wzorców 3D`;
+ F.unshift(['CZYTAJ-MNIE.txt',`TAŃCOTEKA – eksport wszystkich danych (${stamp})\r\n${cnt}\r\n\r\n`+
+ `tancoteka-kopia.json  – pełna kopia do przywrócenia (Ustawienia → Import danych). Wczytanie łączy dane, niczego nie kasuje.\r\n\r\n`+
+ `biblioteka/\r\n  filmy.csv, wycinki.csv   – tabele (Excel/Numbers/Arkusze Google; separator ";", UTF-8)\r\n  filmy-wg-stylu.md        – lista z linkami pogrupowana wg stylu (czytelna w każdym edytorze, Obsidian, GitHub)\r\n  zakladki.html            – zakładki z folderami wg stylu – zaimportujesz do Safari/Chrome/Firefox\r\n\r\n`+
+ `figury/\r\n  figury.csv, figury.md    – status nauki, notatki i materiały do każdej figury PTT\r\n\r\n`+
+ `plan/\r\n  treningi.csv             – wszystkie treningi\r\n  treningi.ics             – kalendarz treningów (Kalendarz Apple/Google/Outlook)\r\n  turnieje-nadchodzace.*   – nadchodzące turnieje PTT (CSV i kalendarz)\r\n\r\n`+
+ `notatki/\r\n  NN Styl.md               – notatnik każdego stylu: zasady + wpisy z datami (Markdown – wklej do Apple Notes/Obsidian)\r\n  dziennik.md              – wszystkie wpisy chronologicznie\r\n  notatki.csv              – wszystko w tabeli\r\n\r\n`+
+ `wyniki/\r\n  wyniki.csv, wyniki.md    – Twoje wyniki turniejowe z notami sędziów\r\n\r\n`+
+ `analiza/\r\n  wzorce-3d/*.json         – zapisane szkielety 3D z analizy ruchu (tylko z tego urządzenia)\r\n\r\n`+
+ `Nie zawiera: tokenu synchronizacji GitHub, klucza API trenera AI ani plików wideo (filmy są linkami do YouTube).\r\n`]);
+ return{blob:makeZip(F),name:`tancoteka-eksport-${stamp}.zip`,files:F.map(f=>f[0]),cnt}}
+async function exportAll(){toast('Przygotowuję eksport…');try{const r=await buildExport();const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=r.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);toast(`Pobrano ${r.name}`)}catch(e){console.error(e);toast('Eksport nie powiódł się: '+(e.message||e))}}
+// ---- mass import ----
+async function importPoses(list){let n=0;let have=[];try{have=await idbAll()}catch(e){}const ids=new Set(have.map(p=>p.id));for(const p of list){if(!p?.id||!p.seq||ids.has(p.id))continue;const{app,v,...rec}=p;await idbPut(rec);POSES.push(rec);n++}return n}
+function importBackupObj(d){if(!d||!Array.isArray(d.videos))throw new Error('To nie jest kopia Tańcoteki');const c0={v:db.videos.length,s:db.sessions.length,n:db.notes.length,r:(db.results||[]).length};
+ d.deleted={};merge(d);stamp(true);for(const[id,x]of allRecs())hc.set(id,hk(x));persist();syncSoon();
+ return`+${db.videos.length-c0.v} filmów, +${db.sessions.length-c0.s} treningów, +${db.notes.length-c0.n} notatek, +${(db.results||[]).length-c0.r} wyników`}
+function importVideoCsv(rows){const h=rows[0].map(x=>normN(x).replace(/ /g,'_'));const col=(...n)=>h.findIndex(x=>n.includes(x));
+ const iL=col('link','url','adres','youtube','youtube_id'),iT=col('tytul','title','nazwa'),iS=col('style','styl','styles'),iI=col('instruktorzy','instructors','trener'),iK=col('kolekcje','collections'),iF=col('ulubiony','fav'),iO=col('opis','desc','description');
+ let add=0,upd=0;const start=iL>=0?1:0;
+ for(const r of rows.slice(start)){const cell=iL>=0?r[iL]:r.find(x=>ytId(x||''));const id=cell&&(ytId(cell)||(/^[\w-]{11}$/.test(cell.trim())?cell.trim():null));if(!id)continue;
+  let v=db.videos.find(x=>x.ytId===id);const split=i=>i>=0&&r[i]?r[i].split(/\s*[,|]\s*/).filter(Boolean):[];
+  if(!v){v=addVideoQuiet(id,{title:iT>=0?r[iT]:''});if(!v)continue;add++}else upd++;
+  const st=split(iS).filter(s=>s!=='Bez stylu');if(st.length)v.styles=[...new Set([...v.styles,...st])];
+  const ins=split(iI);if(ins.length)v.instructors=[...new Set([...v.instructors,...ins])];const kol=split(iK);if(kol.length)v.collections=[...new Set([...v.collections,...kol])];
+  if(iF>=0&&/^(tak|1|true|yes|★)$/i.test((r[iF]||'').trim()))v.fav=true;if(iO>=0&&r[iO]&&!v.desc)v.desc=r[iO];if(!v.styles.length)autoTag(v)}
+ save();for(const v of db.videos.filter(v=>!v.origTitle).slice(0,40))fillMeta(v);return`+${add} filmów${upd?`, ${upd} zaktualizowanych`:''}`}
+function importLinks(text){const ids=[...new Set([...text.matchAll(/(?:youtube\.com\/(?:watch\?(?:[^\s"'<>]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/g)].map(m=>m[1]))];let n=0;for(const id of ids){const v=addVideoQuiet(id,{});if(v){autoTag(v);n++}}save();for(const v of db.videos.filter(v=>!v.origTitle).slice(0,40))fillMeta(v);return`+${n} filmów (znalezione linki: ${ids.length})`}
+async function importFiles(files){const log=[];
+ for(const f of files){try{const nm=f.name.toLowerCase();let msg;
+  if(nm.endsWith('.zip')){const z=await readZip(await f.arrayBuffer());const dec=new TextDecoder();const keyJ=[...z.keys()].find(k=>/(^|\/)tancoteka-kopia\.json$/.test(k))||[...z.keys()].find(k=>/\.json$/.test(k)&&!k.includes('wzorce-3d/'));
+   const parts=[];if(keyJ)parts.push(importBackupObj(JSON.parse(dec.decode(z.get(keyJ)))));
+   const ps=[...z.keys()].filter(k=>/wzorce-3d\/.+\.json$/.test(k)).map(k=>{try{return JSON.parse(dec.decode(z.get(k)))}catch(e){return null}});const np=await importPoses(ps);if(ps.length)parts.push(`+${np} wzorców 3D`);
+   if(!keyJ){const csv=[...z.keys()].find(k=>/filmy\.csv$/.test(k));if(csv)parts.push(importVideoCsv(parseCsv(dec.decode(z.get(csv)))))}
+   if(!parts.length)throw new Error('W archiwum nie ma danych Tańcoteki');msg=parts.join(', ')}
+  else if(nm.endsWith('.json')){const d=JSON.parse(await f.text());if(d?.app==='tancoteka-pose'){msg=`+${await importPoses([d])} wzorców 3D`}else msg=importBackupObj(d)}
+  else if(nm.endsWith('.csv')||nm.endsWith('.tsv')){msg=importVideoCsv(parseCsv(await f.text()))}
+  else msg=importLinks(await f.text());
+  log.push(`✓ ${f.name}: ${msg}`)}catch(e){console.error(e);log.push(`✗ ${f.name}: ${e.message||'nie udało się wczytać'}`)}}
+ refreshAll();return log}
+
 /* backup */
 const backup=()=>JSON.stringify({app:'tancoteka',v:1,date:new Date().toLocaleString('pl-PL'),...db},null,1);
 $('expBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));const d=new Date();a.download=`tancoteka-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(backup());toast('Skopiowano')}catch(e){toast('Schowek niedostępny')}};
-$('impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.videos))throw 0;
- const n0=db.videos.length;d.deleted={};merge(d);stamp(true);for(const[id,x]of allRecs())hc.set(id,hk(x));persist();syncSoon();refreshAll();$('moreDlg').close();toast(`Wczytano kopię (+${db.videos.length-n0} filmów)`)}catch(err){toast('To nie jest poprawna kopia')}e.target.value=''};
+$('expAll').onclick=exportAll;
+$('impFile').onchange=async e=>{const fl=[...e.target.files];if(!fl.length)return;const box=$('impLog');box.hidden=false;box.innerHTML='<p class="hint">Wczytuję…</p>';const log=await importFiles(fl);box.innerHTML=log.map(l=>`<div class="${l[0]==='✓'?'ok':'danger'}">${esc(l)}</div>`).join('');toast(log.every(l=>l[0]==='✓')?'Import zakończony':'Import z błędami – szczegóły w ustawieniach');e.target.value=''};
 $('refetchBtn').onclick=async()=>{const m=db.videos.filter(v=>!v.origTitle);toast(`Pobieram ${m.length}…`);for(const v of m)await fillMeta(v);toast('Gotowe')};
 
 render();
